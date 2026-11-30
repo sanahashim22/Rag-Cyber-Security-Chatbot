@@ -148,7 +148,7 @@ export function SingleModelPanel({
           )}
           {tab === 'reasoning' && <ReasoningView processed={result.processed} />}
           {tab === 'report' && (
-            <ReportView markdown={result.report_markdown} filename={`snort_ranking_report_${model.replace(':', '_')}.md`} />
+            <ReportView markdown={result.report_markdown} filename={`alerts_report_${model.replace(':', '_')}.md`} />
           )}
           {tab === 'timing' && (
             <TimingView

@@ -4,7 +4,7 @@ export function Header() {
   return (
     <div className="hero-card">
       <div className="hero-title-row">
-        <div className="hero-title">🛡️ Snort Alert Severity Ranking Dashboard</div>
+        <div className="hero-title">🛡️ Alert Severity Ranking Dashboard</div>
         <span className="version-pill">{DASHBOARD_VERSION}</span>
       </div>
       <div className="hero-caption">

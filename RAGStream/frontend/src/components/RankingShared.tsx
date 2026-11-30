@@ -254,8 +254,8 @@ export function RunDetailCard({ index, run }: { index: number; run: RunDetail })
       <p style={{ marginTop: 10, marginBottom: 10 }}>{run.model_justification || '(no justification returned)'}</p>
       {run.mismatch_with_snort && run.mismatch_justification && (
         <Callout kind="warn" style={{ marginBottom: 10 }}>
-          ⚠️ Disagrees with Snort priority
-          {run.expected_new_rank_range ? ` (Snort implies rank ${run.expected_new_rank_range[0]}-${run.expected_new_rank_range[1]})` : ''}:{' '}
+          ⚠️ Disagrees with reported priority
+          {run.expected_new_rank_range ? ` (reported priority implies rank ${run.expected_new_rank_range[0]}-${run.expected_new_rank_range[1]})` : ''}:{' '}
           {run.mismatch_justification}
         </Callout>
       )}

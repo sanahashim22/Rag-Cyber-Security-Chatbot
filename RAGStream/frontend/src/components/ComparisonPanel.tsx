@@ -257,7 +257,7 @@ export function ComparisonPanel({
               <ModelTabs models={models} active={activeModel} onChange={setActiveModel} />
               <ReportView
                 markdown={result.per_model[activeModel].report_markdown}
-                filename={`snort_ranking_report_${activeModel.replace(':', '_')}.md`}
+                filename={`alerts_report_${activeModel.replace(':', '_')}.md`}
               />
             </>
           )}

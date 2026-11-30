@@ -1543,7 +1543,11 @@ def build_report_markdown(processed: List[Dict], ranking_model: str) -> str:
     consistent_count = sum(1 for p in processed if p["consistent"])
     repeats = len(processed[0]["runs"]) if processed else 0
 
-    lines = [f"# Snort Alert Severity Ranking Report", ""]
+    # Generic title/labels - this dataset may contain Snort alerts,
+    # Suricata alerts, or a mix of both (see the per-alert "Source" field
+    # already shown below), so the report itself shouldn't claim "Snort"
+    # specifically.
+    lines = [f"# Alert Severity Ranking Report", ""]
     lines.append(f"- **Alerts processed:** {total}")
     lines.append(f"- **Ranking model:** `{ranking_model}` (Ollama, local)")
     lines.append(f"- **Judge model:** `{JUDGE_MODEL}` (Ollama, local, independent)")
@@ -1648,7 +1652,7 @@ def build_report_markdown(processed: List[Dict], ranking_model: str) -> str:
                 expected = r.get("expected_new_rank_range")
                 expected_str = f"{expected[0]}-{expected[1]}" if expected else "?"
                 lines.append(
-                    f"**Run {i} mismatch justification** (disagrees with Snort's priority, which "
+                    f"**Run {i} mismatch justification** (disagrees with the alert's reported priority, which "
                     f"implies rank {expected_str}): {r.get('mismatch_justification')}"
                 )
                 lines.append("")

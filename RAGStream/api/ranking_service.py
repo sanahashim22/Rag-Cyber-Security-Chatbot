@@ -448,7 +448,7 @@ def build_comparison_excel(entries: List[Dict], results: Dict[str, List[Dict]]) 
 
     ws.merge_cells(f"A1:{last_col}1")
     cell = ws["A1"]
-    cell.value = "Snort Alert Severity Ranking: 4-Model Comparison"
+    cell.value = "Alert Severity Ranking: 4-Model Comparison"
     cell.font = Font(name="Arial", size=14, bold=True, color="FFFFFFFF")
     cell.fill = PatternFill("solid", fgColor="FF1F4E78")
     cell.alignment = Alignment(horizontal="center", vertical="center")
