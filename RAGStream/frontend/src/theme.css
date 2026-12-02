@@ -466,6 +466,7 @@ details.expander > summary::before { content: "▸ "; }
 details.expander[open] > summary::before { content: "▾ "; }
 details.expander .expander-body { padding: 6px 20px 20px 20px; }
 details.expander .expander-body > * + * { margin-top: 14px; }
+.expander-title-value { font-weight: 500; color: var(--text-muted); }
 .panel > * + * { margin-top: 14px; }
 
 /* ── Floating chatbot widget ──────────────────────────────────────────── */

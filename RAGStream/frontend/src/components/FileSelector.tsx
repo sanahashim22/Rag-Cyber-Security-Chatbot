@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { ScanResult } from '../api/types'
+import { Expander } from './Common'
 
 const ALL_FILES_CHOICE = 'All files (combined)'
 
@@ -14,20 +15,25 @@ export function FileDropdown({
   value: string
   onChange: (v: string) => void
 }) {
+  const selected = scan.file_summaries.find((f) => f.name === value)
+  const selectedLabel = selected ? `${selected.name} (${selected.count})` : value
   return (
-    <div className="panel dropdown-card">
-      <label>
-        <span className="field-label">📄 Which file do you want to rank?</span>
-        <select value={value} onChange={(e) => onChange(e.target.value)} style={{ minWidth: 320 }}>
-          <option value={ALL_FILES_CHOICE}>{ALL_FILES_CHOICE}</option>
-          {scan.file_summaries.map((f) => (
-            <option key={f.name} value={f.name}>
-              {f.name} ({f.count})
-            </option>
-          ))}
-        </select>
-      </label>
-    </div>
+    <Expander
+      title={
+        <>
+          📄 Which file do you want to rank? <span className="expander-title-value">— {selectedLabel}</span>
+        </>
+      }
+    >
+      <select value={value} onChange={(e) => onChange(e.target.value)} style={{ minWidth: 320, maxWidth: '100%' }}>
+        <option value={ALL_FILES_CHOICE}>{ALL_FILES_CHOICE}</option>
+        {scan.file_summaries.map((f) => (
+          <option key={f.name} value={f.name}>
+            {f.name} ({f.count})
+          </option>
+        ))}
+      </select>
+    </Expander>
   )
 }
 
