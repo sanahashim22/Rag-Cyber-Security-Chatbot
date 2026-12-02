@@ -4,6 +4,7 @@ import { api } from '../api/client'
 import type { AlertEntry, MetaInfo } from '../api/types'
 import { AlertCountField, useAlertCount } from './FileSelector'
 import { Callout, Expander, ProgressBar, Tabs } from './Common'
+import { AlertTypeAnalysis } from './AlertTypeAnalysis'
 import { RankingOverview, ReasoningView, ReportView, TimingView } from './RankingShared'
 
 export function SingleModelPanel({
@@ -126,6 +127,7 @@ export function SingleModelPanel({
               { key: 'reasoning', label: '🧠 Reasoning' },
               { key: 'report', label: '📄 Report & Material' },
               { key: 'timing', label: '⏱️ Timing' },
+              { key: 'analysis', label: '🧩 Analysis' },
             ]}
           />
           {tab === 'ranking' && (
@@ -143,6 +145,7 @@ export function SingleModelPanel({
           {tab === 'report' && (
             <ReportView markdown={result.report_markdown} filename={`alerts_report_${model.replace(':', '_')}.md`} />
           )}
+          {tab === 'analysis' && <AlertTypeAnalysis columns={[{ label: result.model ?? model, rows: result.alert_table }]} />}
           {tab === 'timing' && (
             <TimingView
               processed={result.processed}

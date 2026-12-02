@@ -4,6 +4,7 @@ import { api, downloadBase64 } from '../api/client'
 import type { AlertEntry } from '../api/types'
 import { AlertCountField, useAlertCount } from './FileSelector'
 import { Callout, Expander, ProgressBar, SectionLabel, Tabs, severityRankColor } from './Common'
+import { AlertTypeAnalysis } from './AlertTypeAnalysis'
 import { CorrelationSection, ReasoningView, ReportView, TimingView } from './RankingShared'
 
 export function ComparisonPanel({
@@ -109,6 +110,7 @@ export function ComparisonPanel({
               { key: 'reasoning', label: '🧠 Reasoning' },
               { key: 'report', label: '📄 Report & Material' },
               { key: 'timing', label: '⏱️ Timing' },
+              { key: 'analysis', label: '🧩 Analysis' },
             ]}
           />
 
@@ -257,6 +259,9 @@ export function ComparisonPanel({
             </>
           )}
 
+          {tab === 'analysis' && (
+            <AlertTypeAnalysis columns={models.map((m) => ({ label: m, rows: result.per_model[m].alert_table }))} />
+          )}
           {tab === 'timing' && (
             <>
               <ModelTabs models={models} active={activeModel} onChange={setActiveModel} />
