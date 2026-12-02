@@ -343,7 +343,7 @@ select option { padding: 8px 10px; }
 .ids-pull-row .ids-mode label { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
 .ids-pull-row button { height: 42px; white-space: nowrap; }
 
-.options-card { margin-bottom: 24px; }
+.options-card > * + * { margin-top: 14px; }
 .options-card .field-label { margin-bottom: 10px; }
 .options-card-subtitle { margin: -4px 0 2px 0; }
 

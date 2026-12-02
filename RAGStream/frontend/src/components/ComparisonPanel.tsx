@@ -3,7 +3,7 @@ import { useMutation, useQuery } from '@tanstack/react-query'
 import { api, downloadBase64 } from '../api/client'
 import type { AlertEntry } from '../api/types'
 import { AlertCountField, useAlertCount } from './FileSelector'
-import { Callout, ProgressBar, SectionLabel, Tabs, severityRankColor } from './Common'
+import { Callout, Expander, ProgressBar, SectionLabel, Tabs, severityRankColor } from './Common'
 import { CorrelationSection, ReasoningView, ReportView, TimingView } from './RankingShared'
 
 export function ComparisonPanel({
@@ -11,11 +11,13 @@ export function ComparisonPanel({
   autoRunLimit,
   models,
   onBusyChange,
+  collapseSignal,
 }: {
   entries: AlertEntry[]
   autoRunLimit: number
   models: string[]
   onBusyChange: (busy: boolean) => void
+  collapseSignal?: number
 }) {
   const [runJudge, setRunJudge] = useState(false)
   const [runMismatch, setRunMismatch] = useState(false)
@@ -52,8 +54,8 @@ export function ComparisonPanel({
 
   return (
     <div>
-      <div className="panel options-card">
-        <div className="info-card-title">⚙️ Comparison options</div>
+      <Expander title="⚙️ Comparison options" defaultOpen collapseSignal={collapseSignal}>
+        <div className="options-card">
 
         <button className="btn-primary" onClick={() => start.mutate()} disabled={job?.status === 'running' || start.isPending}>
           ▶ Run all 4 models
@@ -96,7 +98,8 @@ export function ComparisonPanel({
             call, so more runs takes proportionally longer.
           </p>
         </div>
-      </div>
+        </div>
+      </Expander>
 
       {job?.status === 'running' && (
         <ProgressBar current={job.progress.current} total={job.progress.total} label={`⏳ ${job.progress.message}`} />

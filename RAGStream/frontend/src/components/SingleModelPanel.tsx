@@ -3,7 +3,7 @@ import { useMutation, useQuery } from '@tanstack/react-query'
 import { api } from '../api/client'
 import type { AlertEntry, MetaInfo } from '../api/types'
 import { AlertCountField, useAlertCount } from './FileSelector'
-import { Callout, ProgressBar, Tabs } from './Common'
+import { Callout, Expander, ProgressBar, Tabs } from './Common'
 import { RankingOverview, ReasoningView, ReportView, TimingView } from './RankingShared'
 
 export function SingleModelPanel({
@@ -12,6 +12,7 @@ export function SingleModelPanel({
   models,
   meta,
   onBusyChange,
+  collapseSignal,
   onModelChange,
 }: {
   entries: AlertEntry[]
@@ -19,6 +20,7 @@ export function SingleModelPanel({
   models: string[]
   meta: MetaInfo | undefined
   onBusyChange: (busy: boolean) => void
+  collapseSignal?: number
   onModelChange?: (model: string) => void
 }) {
   const [model, setModel] = useState(models[0])
@@ -63,8 +65,8 @@ export function SingleModelPanel({
 
   return (
     <div>
-      <div className="panel options-card">
-        <div className="info-card-title">⚙️ Ranking options</div>
+      <Expander title="⚙️ Ranking options" defaultOpen collapseSignal={collapseSignal}>
+        <div className="options-card">
 
         <div style={{ display: 'flex', gap: 16, alignItems: 'flex-end', flexWrap: 'wrap' }}>
           <label>
@@ -119,7 +121,8 @@ export function SingleModelPanel({
             LLM call, so more runs takes proportionally longer.
           </p>
         </div>
-      </div>
+        </div>
+      </Expander>
 
       {job?.status === 'running' && (
         <ProgressBar current={job.progress.current} total={job.progress.total} label={`⏳ ${job.progress.message}`} />

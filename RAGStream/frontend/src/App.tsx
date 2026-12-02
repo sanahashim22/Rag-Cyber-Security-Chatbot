@@ -104,11 +104,12 @@ export default function App() {
                     models={modelsInfo.models}
                     meta={meta}
                     onBusyChange={setSingleBusy}
+                    collapseSignal={collapseSignal}
                     onModelChange={setChatModel}
                   />
                 </div>
                 <div style={{ display: mainTab === 'compare' ? 'block' : 'none' }}>
-                  <ComparisonPanel entries={rankableEntries} autoRunLimit={autoRunLimit} models={modelsInfo.comparison_models} onBusyChange={setCompareBusy} />
+                  <ComparisonPanel entries={rankableEntries} autoRunLimit={autoRunLimit} models={modelsInfo.comparison_models} onBusyChange={setCompareBusy} collapseSignal={collapseSignal} />
                 </div>
 
                 <ChatWidget model={chatModel} busy={anyBusy} />
