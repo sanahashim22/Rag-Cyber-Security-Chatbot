@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { api } from './api/client'
 import { Header } from './components/Header'
-import { Sidebar } from './components/Sidebar'
 import { AlertInputsStatus } from './components/AlertInputsStatus'
 import { ReceiveFromIdsDashboard } from './components/ReceiveFromIdsDashboard'
 import { IntelDbPanel } from './components/IntelDbPanel'
@@ -17,7 +16,6 @@ export default function App() {
   const { data: modelsInfo } = useQuery({ queryKey: ['models'], queryFn: api.models })
   const { data: scan } = useQuery({ queryKey: ['alerts-scan'], queryFn: api.scanAlerts, refetchInterval: 4000 })
 
-  const [sidebarOpen, setSidebarOpen] = useState(true)
   const [idsBaseUrl, setIdsBaseUrl] = useState('http://172.16.20.142:8501')
   const [idsToken, setIdsToken] = useState('')
   const [fileChoice, setFileChoice] = useState(ALL_FILES_CHOICE)
@@ -45,25 +43,13 @@ export default function App() {
   if (!scan || !modelsInfo) {
     return (
       <div className="app-shell">
-        <div className="app-sidebar" />
         <div className="app-main">
-          <Header />
+          <Header meta={meta} />
           <Callout kind="info">Loading…</Callout>
         </div>
       </div>
     )
   }
-
-  const sidebarToggle = (
-    <button
-      className="sidebar-toggle"
-      onClick={() => setSidebarOpen((v) => !v)}
-      title={sidebarOpen ? 'Hide sidebar' : 'Show sidebar'}
-      type="button"
-    >
-      {sidebarOpen ? '◀' : '▶'}
-    </button>
-  )
 
   const autoRunLimit = modelsInfo.auto_run_limit
   const totalInFile =
@@ -79,12 +65,8 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      <div className={`app-sidebar ${sidebarOpen ? '' : 'collapsed'}`}>
-        <Sidebar meta={meta} />
-      </div>
-      {sidebarToggle}
       <div className="app-main">
-        <Header />
+        <Header meta={meta} />
 
         <AlertInputsStatus />
         <ReceiveFromIdsDashboard baseUrl={idsBaseUrl} token={idsToken} onChange={(b, t) => { setIdsBaseUrl(b); setIdsToken(t) }} />
