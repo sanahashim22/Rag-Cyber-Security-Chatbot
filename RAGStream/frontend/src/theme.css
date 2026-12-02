@@ -347,6 +347,16 @@ select option { padding: 8px 10px; }
 .options-card .field-label { margin-bottom: 10px; }
 .options-card-subtitle { margin: -4px 0 2px 0; }
 
+/* Compact ranking options: row 1 = extra checks (left) + alert count /
+   runs per alert (right); row 2 = model picker + Run button. */
+.options-card .opt-row { display: flex; gap: 16px 24px; align-items: flex-end; flex-wrap: wrap; }
+.options-card .opt-checks { flex: 1 1 auto; }
+.options-card .opt-numbers { display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap; }
+.options-card .field-label { margin-bottom: 6px; font-size: 13px; }
+.options-card input[type="number"], .options-card select { padding: 7px 10px; font-size: 13.5px; }
+.options-card .alert-count-field button { padding: 7px 12px; font-size: 13px; }
+.options-card .opt-run-row button { padding: 8px 18px; }
+
 .toggle-chip {
   display: inline-flex;
   align-items: center;
