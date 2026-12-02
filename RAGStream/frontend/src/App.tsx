@@ -17,7 +17,7 @@ export default function App() {
   const { data: scan } = useQuery({ queryKey: ['alerts-scan'], queryFn: api.scanAlerts, refetchInterval: 4000 })
 
   const [idsBaseUrl, setIdsBaseUrl] = useState('http://172.16.20.142:8501')
-  const [idsToken, setIdsToken] = useState('')
+  const [idsToken, setIdsToken] = useState('waa9-75nh-ahvr-mjdt')
   const [fileChoice, setFileChoice] = useState(ALL_FILES_CHOICE)
   const [confirmedCount, setConfirmedCount] = useState<number | null>(null)
   const [mainTab, setMainTab] = useState('single')
