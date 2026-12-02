@@ -7,10 +7,12 @@ export function ReceiveFromIdsDashboard({
   baseUrl,
   token,
   onChange,
+  collapseSignal,
 }: {
   baseUrl: string
   token: string
   onChange: (baseUrl: string, token: string) => void
+  collapseSignal?: number
 }) {
   const [mode, setMode] = useState<'window' | 'last_n'>('window')
   const [window, setWindowLen] = useState('5 minutes')
@@ -40,7 +42,7 @@ export function ReceiveFromIdsDashboard({
   })
 
   return (
-    <Expander title="📥 Receive from IDS-Dashboard">
+    <Expander title="📥 Receive from IDS-Dashboard" collapseSignal={collapseSignal}>
       <p className="small-muted" style={{ margin: 0 }}>
         Pulls alerts from IDS-Dashboard's export API into <code>alert_inputs/</code> - same as dropping a file in by hand.
       </p>

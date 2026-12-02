@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { api } from './api/client'
 import { Header } from './components/Header'
@@ -24,6 +24,15 @@ export default function App() {
   const [singleBusy, setSingleBusy] = useState(false)
   const [compareBusy, setCompareBusy] = useState(false)
   const anyBusy = singleBusy || compareBusy
+
+  // Close the input boxes (Receive from IDS / file picker) whenever a
+  // ranking run starts or finishes, so the results get the screen space.
+  const [collapseSignal, setCollapseSignal] = useState(0)
+  const prevBusy = useRef(anyBusy)
+  useEffect(() => {
+    if (prevBusy.current !== anyBusy) setCollapseSignal((n) => n + 1)
+    prevBusy.current = anyBusy
+  }, [anyBusy])
 
   const fhash = `${scan?.fhash ?? ''}::${fileChoice}`
   useEffect(() => {
@@ -68,13 +77,13 @@ export default function App() {
         <Header meta={meta} idsBaseUrl={idsBaseUrl} idsToken={idsToken} />
 
         <AlertInputsStatus />
-        <ReceiveFromIdsDashboard baseUrl={idsBaseUrl} token={idsToken} onChange={(b, t) => { setIdsBaseUrl(b); setIdsToken(t) }} />
+        <ReceiveFromIdsDashboard baseUrl={idsBaseUrl} token={idsToken} onChange={(b, t) => { setIdsBaseUrl(b); setIdsToken(t) }} collapseSignal={collapseSignal} />
 
         {scan.file_summaries.length === 0 ? (
           <ChatWidget model={chatModel} busy={anyBusy} />
         ) : (
           <>
-            <FileDropdown scan={scan} value={fileChoice} onChange={setFileChoice} />
+            <FileDropdown scan={scan} value={fileChoice} onChange={setFileChoice} collapseSignal={collapseSignal} />
 
             {totalInFile === 0 ? (
               <>

@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useRef } from 'react'
 import { ACCENT_COLORS, SEVERITY_COLORS } from '../constants'
 
 export function MetricCard({ label, value, accent = 'blue' }: { label: string; value: React.ReactNode; accent?: string }) {
@@ -63,9 +63,25 @@ export function ProgressBar({ current, total, label }: { current: number; total:
   )
 }
 
-export function Expander({ title, children, defaultOpen = false }: { title: React.ReactNode; children: React.ReactNode; defaultOpen?: boolean }) {
+export function Expander({
+  title,
+  children,
+  defaultOpen = false,
+  collapseSignal = 0,
+}: {
+  title: React.ReactNode
+  children: React.ReactNode
+  defaultOpen?: boolean
+  // Bump this number to close the box from outside (e.g. when ranking
+  // results appear, so open input boxes don't push the results down).
+  collapseSignal?: number
+}) {
+  const ref = useRef<HTMLDetailsElement>(null)
+  useEffect(() => {
+    if (collapseSignal > 0 && ref.current) ref.current.open = false
+  }, [collapseSignal])
   return (
-    <details className="expander" open={defaultOpen}>
+    <details className="expander" open={defaultOpen} ref={ref}>
       <summary>{title}</summary>
       <div className="expander-body">{children}</div>
     </details>

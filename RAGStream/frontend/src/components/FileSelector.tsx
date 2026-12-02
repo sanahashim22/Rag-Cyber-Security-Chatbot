@@ -10,15 +10,18 @@ export function FileDropdown({
   scan,
   value,
   onChange,
+  collapseSignal,
 }: {
   scan: ScanResult
   value: string
   onChange: (v: string) => void
+  collapseSignal?: number
 }) {
   const selected = scan.file_summaries.find((f) => f.name === value)
   const selectedLabel = selected ? `${selected.name} (${selected.count})` : value
   return (
     <Expander
+      collapseSignal={collapseSignal}
       title={
         <>
           📄 Which file do you want to rank? <span className="expander-title-value">{selectedLabel}</span>
