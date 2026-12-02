@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { ScanResult } from '../api/types'
 import { Expander } from './Common'
 
@@ -34,53 +34,41 @@ export function FileDropdown({
   )
 }
 
-export function AutoRunLimitConfirm({
-  fileChoice,
-  totalParsed,
-  autoRunLimit,
-  onConfirm,
+/** "How many alerts to process" state for a ranking panel. Defaults to
+ * min(autoRunLimit, total) and resets whenever the alert list changes
+ * (e.g. a different file is picked). Kept as a raw string while editing -
+ * a controlled number input coerced through Number() on every keystroke
+ * snaps an emptied field to "0" and then produces "02" etc. */
+export function useAlertCount(total: number, autoRunLimit: number) {
+  const defaultCount = Math.min(autoRunLimit, total)
+  const [text, setText] = useState(String(defaultCount))
+  useEffect(() => {
+    setText(String(defaultCount))
+  }, [defaultCount, total])
+  const parsed = Number(text)
+  const count = !text || Number.isNaN(parsed) ? 1 : Math.min(Math.max(1, Math.trunc(parsed)), Math.max(total, 1))
+  return { text, setText, count }
+}
+
+export function AlertCountField({
+  total,
+  text,
+  setText,
 }: {
-  fileChoice: string
-  totalParsed: number
-  autoRunLimit: number
-  onConfirm: (n: number) => void
+  total: number
+  text: string
+  setText: (v: string) => void
 }) {
-  // Kept as a raw string, not a number, while the field is being edited -
-  // a controlled <input type="number"> whose value is coerced through
-  // Number() on every keystroke snaps an emptied field straight to "0"
-  // (Number("") === 0), and typing after that produces "02" etc: the DOM
-  // silently ignores value updates that parse to the same number as what's
-  // already displayed (e.g. assigning "2" onto a field showing "02" is a
-  // no-op, since both parse to 2). Parsing only happens when the value is
-  // actually used (onConfirm), with a clamp as a fallback for "" or NaN.
-  const [nText, setNText] = useState(String(Math.min(autoRunLimit, totalParsed)))
-
-  const clamp = (raw: string) => {
-    const parsed = Number(raw)
-    if (!raw || Number.isNaN(parsed)) return 1
-    return Math.min(Math.max(1, Math.trunc(parsed)), totalParsed)
-  }
-
   return (
-    <div className="panel alert-count-row">
-      <span
-        className="alert-count-text"
-        title="Ranking many alerts (multiple runs per alert, x4 models in the 4-Model Comparison tab) can take a while on local models."
-      >
-        ⚠️ <b>{totalParsed} alerts</b> in <b>{fileChoice}</b> - how many to process?
+    <label title="Ranking many alerts (multiple runs per alert, x4 models in the 4-Model Comparison tab) can take a while on local models.">
+      <span className="field-label">Alerts to process</span>
+      <span className="alert-count-field">
+        <input type="number" min={1} max={total} value={text} onChange={(e) => setText(e.target.value)} style={{ width: 100 }} />
+        <span className="small-muted">of {total}</span>
+        <button type="button" onClick={() => setText(String(total))} disabled={Number(text) === total}>
+          All {total}
+        </button>
       </span>
-      <input
-        type="number"
-        min={1}
-        max={totalParsed}
-        value={nText}
-        onChange={(e) => setNText(e.target.value)}
-        style={{ width: 100 }}
-      />
-      <button className="btn-primary" onClick={() => onConfirm(clamp(nText))}>
-        ▶ Process
-      </button>
-      <button onClick={() => onConfirm(totalParsed)}>All {totalParsed}</button>
-    </div>
+    </label>
   )
 }

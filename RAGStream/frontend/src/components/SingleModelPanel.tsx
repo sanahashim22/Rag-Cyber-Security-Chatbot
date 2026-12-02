@@ -2,17 +2,20 @@ import { useEffect, useState } from 'react'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { api } from '../api/client'
 import type { AlertEntry, MetaInfo } from '../api/types'
+import { AlertCountField, useAlertCount } from './FileSelector'
 import { Callout, ProgressBar, Tabs } from './Common'
 import { RankingOverview, ReasoningView, ReportView, TimingView } from './RankingShared'
 
 export function SingleModelPanel({
   entries,
+  autoRunLimit,
   models,
   meta,
   onBusyChange,
   onModelChange,
 }: {
   entries: AlertEntry[]
+  autoRunLimit: number
   models: string[]
   meta: MetaInfo | undefined
   onBusyChange: (busy: boolean) => void
@@ -33,12 +36,13 @@ export function SingleModelPanel({
   const [repeatsText, setRepeatsText] = useState('1')
   const repeats = Math.max(1, Math.trunc(Number(repeatsText)) || 1)
   const [jobId, setJobId] = useState<string | null>(null)
+  const alertCount = useAlertCount(entries.length, autoRunLimit)
   const [tab, setTab] = useState('ranking')
 
   const start = useMutation({
     mutationFn: () =>
       api.runRanking({
-        entries, model, run_judge: runJudge, run_mismatch: runMismatch, run_correlation: runCorrelation, repeats,
+        entries: entries.slice(0, alertCount.count), model, run_judge: runJudge, run_mismatch: runMismatch, run_correlation: runCorrelation, repeats,
       }),
     onSuccess: (r) => setJobId(r.job_id),
   })
@@ -97,16 +101,19 @@ export function SingleModelPanel({
         </div>
 
         <div>
-          <label>
-            <span className="field-label">Runs per alert</span>
-            <input
-              type="number"
-              min={1}
-              value={repeatsText}
-              onChange={(e) => setRepeatsText(e.target.value)}
-              style={{ width: 120 }}
-            />
-          </label>
+          <div className="control-row">
+            <AlertCountField total={entries.length} text={alertCount.text} setText={alertCount.setText} />
+            <label>
+              <span className="field-label">Runs per alert</span>
+              <input
+                type="number"
+                min={1}
+                value={repeatsText}
+                onChange={(e) => setRepeatsText(e.target.value)}
+                style={{ width: 120 }}
+              />
+            </label>
+          </div>
           <p className="small-muted" style={{ marginTop: 6 }}>
             How many times to re-rank each alert with the same model, to check consistency. Each run is a separate
             LLM call, so more runs takes proportionally longer.

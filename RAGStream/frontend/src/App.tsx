@@ -4,7 +4,7 @@ import { api } from './api/client'
 import { Header } from './components/Header'
 import { AlertInputsStatus } from './components/AlertInputsStatus'
 import { ReceiveFromIdsDashboard } from './components/ReceiveFromIdsDashboard'
-import { ALL_FILES_CHOICE, AutoRunLimitConfirm, FileDropdown } from './components/FileSelector'
+import { ALL_FILES_CHOICE, FileDropdown } from './components/FileSelector'
 import { Tabs, Callout } from './components/Common'
 import { SingleModelPanel } from './components/SingleModelPanel'
 import { ComparisonPanel } from './components/ComparisonPanel'
@@ -18,7 +18,6 @@ export default function App() {
   const [idsBaseUrl, setIdsBaseUrl] = useState('http://172.16.20.142:8501')
   const [idsToken, setIdsToken] = useState('waa9-75nh-ahvr-mjdt')
   const [fileChoice, setFileChoice] = useState(ALL_FILES_CHOICE)
-  const [confirmedCount, setConfirmedCount] = useState<number | null>(null)
   const [mainTab, setMainTab] = useState('single')
 
   const [singleBusy, setSingleBusy] = useState(false)
@@ -33,12 +32,6 @@ export default function App() {
     if (prevBusy.current !== anyBusy) setCollapseSignal((n) => n + 1)
     prevBusy.current = anyBusy
   }, [anyBusy])
-
-  const fhash = `${scan?.fhash ?? ''}::${fileChoice}`
-  useEffect(() => {
-    setConfirmedCount(null)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [fhash])
 
   const { data: entriesResult } = useQuery({
     queryKey: ['alert-entries', fileChoice],
@@ -65,11 +58,7 @@ export default function App() {
       ? scan.total_parsed
       : scan.file_summaries.find((f) => f.name === fileChoice)?.count ?? 0
 
-  let rankableEntries = entriesResult?.entries ?? []
-  const needsConfirm = totalInFile > autoRunLimit && confirmedCount === null
-  if (!needsConfirm && confirmedCount != null) {
-    rankableEntries = rankableEntries.slice(0, confirmedCount)
-  }
+  const rankableEntries = entriesResult?.entries ?? []
 
   return (
     <div className="app-shell">
@@ -90,26 +79,10 @@ export default function App() {
                 <Callout kind="warn">No valid alerts found in `{fileChoice}`.</Callout>
                 <ChatWidget model={chatModel} busy={anyBusy} />
               </>
-            ) : needsConfirm ? (
-              <>
-                <AutoRunLimitConfirm
-                  fileChoice={fileChoice}
-                  totalParsed={totalInFile}
-                  autoRunLimit={autoRunLimit}
-                  onConfirm={setConfirmedCount}
-                />
-                <ChatWidget model={chatModel} busy={anyBusy} />
-              </>
             ) : !entriesResult ? (
               <Callout kind="info">Loading alerts…</Callout>
             ) : (
               <>
-                {confirmedCount != null && confirmedCount < totalInFile && (
-                  <p className="small-muted">
-                    Processing the first {confirmedCount} of {totalInFile} alerts (as selected above).
-                  </p>
-                )}
-
                 <Tabs
                   active={mainTab}
                   onChange={setMainTab}
@@ -127,6 +100,7 @@ export default function App() {
                 <div style={{ display: mainTab === 'single' ? 'block' : 'none' }}>
                   <SingleModelPanel
                     entries={rankableEntries}
+                    autoRunLimit={autoRunLimit}
                     models={modelsInfo.models}
                     meta={meta}
                     onBusyChange={setSingleBusy}
@@ -134,7 +108,7 @@ export default function App() {
                   />
                 </div>
                 <div style={{ display: mainTab === 'compare' ? 'block' : 'none' }}>
-                  <ComparisonPanel entries={rankableEntries} models={modelsInfo.comparison_models} onBusyChange={setCompareBusy} />
+                  <ComparisonPanel entries={rankableEntries} autoRunLimit={autoRunLimit} models={modelsInfo.comparison_models} onBusyChange={setCompareBusy} />
                 </div>
 
                 <ChatWidget model={chatModel} busy={anyBusy} />
