@@ -44,7 +44,7 @@ function RankDistribution({ values }: { values: unknown[] }) {
       {distribution(values).map(([rank, n]) => (
         <span key={rank} className="rank-dist-chip" style={{ borderColor: SEVERITY_COLORS[Number(rank)] ?? 'var(--border-card)' }}>
           <span className="legend-dot" style={{ background: SEVERITY_COLORS[Number(rank)] ?? '#8b949e' }} />
-          {n} × rank {rank}
+          {n} {n === 1 ? "alert" : "alerts"}: rank {rank}
         </span>
       ))}
     </div>
