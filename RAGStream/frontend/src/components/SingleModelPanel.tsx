@@ -85,15 +85,11 @@ export function SingleModelPanel({
                 </label>
               </div>
             </div>
-            <div className="opt-numbers">
-              <AlertCountField total={entries.length} text={alertCount.text} setText={alertCount.setText} />
-              <label title="How many times to re-rank each alert, to check consistency. Each run is a separate LLM call, so more runs take proportionally longer.">
-                <span className="field-label">Runs per alert</span>
-                <input type="number" min={1} value={repeatsText} onChange={(e) => setRepeatsText(e.target.value)} style={{ width: 80 }} />
-              </label>
-            </div>
-          </div>
-          <div className="opt-row opt-run-row">
+            <AlertCountField total={entries.length} text={alertCount.text} setText={alertCount.setText} />
+            <label title="How many times to re-rank each alert, to check consistency. Each run is a separate LLM call, so more runs take proportionally longer.">
+              <span className="field-label">Runs per alert</span>
+              <input type="number" min={1} value={repeatsText} onChange={(e) => setRepeatsText(e.target.value)} style={{ width: 80 }} />
+            </label>
             <label>
               <span className="field-label">Ranking model</span>
               <select value={model} onChange={(e) => setModel(e.target.value)}>
