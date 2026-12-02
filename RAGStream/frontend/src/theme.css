@@ -106,12 +106,12 @@ a { color: var(--accent-blue); }
   background: linear-gradient(135deg, #111b2e 0%, #0d1117 100%);
   border: 1px solid var(--border-card);
   border-radius: 20px;
-  padding: 28px 32px;
+  padding: 20px 28px;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.03);
 }
 .hero-title-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .hero-title { font-size: 30px; font-weight: 850; color: var(--text-strong); margin: 0; }
-.hero-caption { color: var(--text-muted); font-size: 15px; margin-top: 10px; max-width: 70ch; }
+.hero-caption { color: var(--text-muted); font-size: 15px; margin-top: 8px; }
 
 .version-pill {
   display: inline-block;
