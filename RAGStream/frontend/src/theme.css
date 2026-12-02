@@ -550,3 +550,8 @@ details.expander .expander-body > * + * { margin-top: 14px; }
   font-size: 12.5px; font-weight: 600; white-space: nowrap; background: rgba(255, 255, 255, 0.03);
 }
 .analysis-table td { vertical-align: top; }
+.match-badge { display: inline-block; padding: 3px 10px; border-radius: 8px; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+.match-badge.same { background: rgba(46, 160, 67, 0.15); color: #3fb950; border: 1px solid rgba(46, 160, 67, 0.5); }
+.match-badge.different { background: rgba(248, 81, 73, 0.12); color: #f85149; border: 1px solid rgba(248, 81, 73, 0.45); }
+.match-list { display: flex; flex-direction: column; gap: 4px; }
+.match-list-item { white-space: nowrap; font-size: 12.5px; }

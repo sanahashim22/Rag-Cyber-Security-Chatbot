@@ -51,6 +51,18 @@ function RankDistribution({ values }: { values: unknown[] }) {
   )
 }
 
+/** "Same" only if every alert in the group got exactly its actual rank. */
+function allSame(indexes: number[], base: AlertTableRow[], rows: AlertTableRow[]): boolean {
+  return indexes.every((i) => {
+    const actual = Number(base[i]?.actual_ranking)
+    return !Number.isNaN(actual) && actual === rows[i]?.majority_rank
+  })
+}
+
+function MatchBadge({ same }: { same: boolean }) {
+  return <span className={`match-badge ${same ? 'same' : 'different'}`}>{same ? 'Same' : 'Different'}</span>
+}
+
 export function AlertTypeAnalysis({ columns }: { columns: AnalysisColumn[] }) {
   const base = columns[0]?.rows ?? []
   const groups = groupAlerts(base)
@@ -62,7 +74,8 @@ export function AlertTypeAnalysis({ columns }: { columns: AnalysisColumn[] }) {
       <p className="small-muted" style={{ marginTop: 0 }}>
         Alerts with the same name and SID are grouped together. Each cell shows how many of that group's alerts got
         each rank - the actual (reported) ranking next to {columns.length > 1 ? "each model's" : "the model's"} ranking
-        {multiRun ? ' (the majority rank across runs, per alert)' : ''}.
+        {multiRun ? ' (the majority rank across runs, per alert)' : ''}. "Actual vs model" is <b>Same</b> only when
+        every alert in the group got exactly its actual rank, otherwise <b>Different</b>.
       </p>
       <div className="table-scroll">
         <table className="data-table analysis-table">
@@ -75,6 +88,7 @@ export function AlertTypeAnalysis({ columns }: { columns: AnalysisColumn[] }) {
               {columns.map((c) => (
                 <th key={c.label}>{columns.length > 1 ? c.label : `Model ranking (${c.label})`}</th>
               ))}
+              <th>Actual vs model</th>
             </tr>
           </thead>
           <tbody>
@@ -91,6 +105,19 @@ export function AlertTypeAnalysis({ columns }: { columns: AnalysisColumn[] }) {
                     <RankDistribution values={g.indexes.map((i) => c.rows[i]?.majority_rank)} />
                   </td>
                 ))}
+                <td>
+                  {columns.length === 1 ? (
+                    <MatchBadge same={allSame(g.indexes, base, columns[0].rows)} />
+                  ) : (
+                    <div className="match-list">
+                      {columns.map((c) => (
+                        <span key={c.label} className="match-list-item">
+                          <span className="small-muted">{c.label}:</span> <MatchBadge same={allSame(g.indexes, base, c.rows)} />
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </td>
               </tr>
             ))}
           </tbody>
