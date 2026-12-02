@@ -51,11 +51,19 @@ function RankDistribution({ values }: { values: unknown[] }) {
   )
 }
 
+/** The actual ranking can be a plain number (4) or a label with the number
+ * at the end ("Low - 4", "Critical - 1") - take that trailing number. */
+function actualRankNumber(value: unknown): number | null {
+  if (typeof value === 'number') return value
+  const m = String(value ?? '').match(/(\d+)\s*$/)
+  return m ? Number(m[1]) : null
+}
+
 /** "Same" only if every alert in the group got exactly its actual rank. */
 function allSame(indexes: number[], base: AlertTableRow[], rows: AlertTableRow[]): boolean {
   return indexes.every((i) => {
-    const actual = Number(base[i]?.actual_ranking)
-    return !Number.isNaN(actual) && actual === rows[i]?.majority_rank
+    const actual = actualRankNumber(base[i]?.actual_ranking)
+    return actual !== null && actual === rows[i]?.majority_rank
   })
 }
 
