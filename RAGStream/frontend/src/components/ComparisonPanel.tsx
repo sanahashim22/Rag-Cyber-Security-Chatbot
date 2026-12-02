@@ -260,7 +260,10 @@ export function ComparisonPanel({
           )}
 
           {tab === 'analysis' && (
-            <AlertTypeAnalysis columns={models.map((m) => ({ label: m, rows: result.per_model[m].alert_table }))} />
+            <AlertTypeAnalysis
+              columns={models.map((m) => ({ label: m, rows: result.per_model[m].alert_table }))}
+              filename="alert_type_analysis_4_models.csv"
+            />
           )}
           {tab === 'timing' && (
             <>

@@ -145,7 +145,10 @@ export function SingleModelPanel({
           {tab === 'report' && (
             <ReportView markdown={result.report_markdown} filename={`alerts_report_${model.replace(':', '_')}.md`} />
           )}
-          {tab === 'analysis' && <AlertTypeAnalysis columns={[{ label: result.model ?? model, rows: result.alert_table }]} />}
+          {tab === 'analysis' && <AlertTypeAnalysis
+              columns={[{ label: result.model ?? model, rows: result.alert_table }]}
+              filename={`alert_type_analysis_${(result.model ?? model).replace(':', '_')}.csv`}
+            />}
           {tab === 'timing' && (
             <TimingView
               processed={result.processed}

@@ -1,6 +1,7 @@
 import type { AlertTableRow } from '../api/types'
 import { SEVERITY_COLORS } from '../constants'
 import { SectionLabel } from './Common'
+import { downloadBlob } from '../api/client'
 
 /** One column of model results to compare against the actual ranking.
  * Every column's rows must be in the same alert order (they are: each
@@ -71,7 +72,47 @@ function MatchBadge({ same }: { same: boolean }) {
   return <span className={`match-badge ${same ? 'same' : 'different'}`}>{same ? 'Same' : 'Different'}</span>
 }
 
-export function AlertTypeAnalysis({ columns }: { columns: AnalysisColumn[] }) {
+function distributionText(values: unknown[]): string {
+  return distribution(values)
+    .map(([rank, n]) => `${n} ${n === 1 ? 'alert' : 'alerts'}: rank ${rank}`)
+    .join('; ')
+}
+
+function csvCell(v: unknown): string {
+  const s = String(v ?? '')
+  return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s
+}
+
+function buildCsv(groups: Group[], base: AlertTableRow[], columns: AnalysisColumn[]): string {
+  const multi = columns.length > 1
+  const header = [
+    'Alert name',
+    'SID',
+    'Alerts',
+    'Actual ranking',
+    ...columns.map((c) => (multi ? c.label : `Model ranking (${c.label})`)),
+    ...columns.map((c) => (multi ? `Actual vs ${c.label}` : 'Actual vs model')),
+  ]
+  const lines = [header.map(csvCell).join(',')]
+  for (const g of groups) {
+    lines.push(
+      [
+        g.name,
+        g.sid,
+        g.indexes.length,
+        distributionText(g.indexes.map((i) => base[i]?.actual_ranking)),
+        ...columns.map((c) => distributionText(g.indexes.map((i) => c.rows[i]?.majority_rank))),
+        ...columns.map((c) => (allSame(g.indexes, base, c.rows) ? 'Same' : 'Different')),
+      ]
+        .map(csvCell)
+        .join(','),
+    )
+  }
+  // Leading BOM so Excel opens it as UTF-8 (alert names can contain non-ASCII)
+  return '﻿' + lines.join('\r\n')
+}
+
+export function AlertTypeAnalysis({ columns, filename }: { columns: AnalysisColumn[]; filename: string }) {
   const base = columns[0]?.rows ?? []
   const groups = groupAlerts(base)
   const multiRun = base.some((r) => (r.ranks?.length ?? 0) > 1)
@@ -130,6 +171,11 @@ export function AlertTypeAnalysis({ columns }: { columns: AnalysisColumn[] }) {
             ))}
           </tbody>
         </table>
+      </div>
+      <div style={{ marginTop: 10 }}>
+        <button onClick={() => downloadBlob(filename, buildCsv(groups, base, columns), 'text/csv;charset=utf-8')}>
+          ⬇ Download analysis (.csv)
+        </button>
       </div>
     </>
   )
