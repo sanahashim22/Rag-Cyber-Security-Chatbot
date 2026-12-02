@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { api } from './api/client'
 import { Header } from './components/Header'
-import { AlertInputsStatus } from './components/AlertInputsStatus'
 import { ReceiveFromIdsDashboard } from './components/ReceiveFromIdsDashboard'
 import { ALL_FILES_CHOICE, FileDropdown } from './components/FileSelector'
 import { Tabs, Callout } from './components/Common'
@@ -65,7 +64,6 @@ export default function App() {
       <div className="app-main">
         <Header meta={meta} idsBaseUrl={idsBaseUrl} idsToken={idsToken} />
 
-        <AlertInputsStatus />
         <ReceiveFromIdsDashboard baseUrl={idsBaseUrl} token={idsToken} onChange={(b, t) => { setIdsBaseUrl(b); setIdsToken(t) }} collapseSignal={collapseSignal} />
 
         {scan.file_summaries.length === 0 ? (

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { api } from '../api/client'
 import { Callout, Expander } from './Common'
+import { AlertInputsStatus } from './AlertInputsStatus'
 
 export function ReceiveFromIdsDashboard({
   baseUrl,
@@ -46,6 +47,7 @@ export function ReceiveFromIdsDashboard({
       <p className="small-muted" style={{ margin: 0 }}>
         Pulls alerts from IDS-Dashboard's export API into <code>alert_inputs/</code> - same as dropping a file in by hand.
       </p>
+      <AlertInputsStatus />
       <div className="ids-pull-row">
         <label className="ids-field-grow">
           <span className="field-label">IDS-Dashboard base URL</span>
