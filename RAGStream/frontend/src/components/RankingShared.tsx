@@ -568,7 +568,7 @@ export function TimingView({
           <CartesianGrid strokeDasharray="3 3" stroke="#27354a" />
           <XAxis type="number" stroke="#8b949e" />
           <YAxis type="category" dataKey="stage" width={220} stroke="#8b949e" />
-          <Tooltip contentStyle={{ background: '#111826', border: '1px solid #27354a' }} />
+          <Tooltip contentStyle={{ background: '#111826', border: '1px solid #27354a' }} formatter={(v: number, name: string) => [`${v}s`, name]} />
           {kaggleSplit && <Bar dataKey="kaggle" stackId="t" name="Kaggle GPU (JevK5)" fill={KAGGLE_COLOR} />}
           <Bar dataKey="local" stackId="t" name={kaggleSplit ? 'Local system + network' : 'Seconds'} fill={LOCAL_COLOR}>
             <LabelList dataKey="seconds" position="right" formatter={(v: number) => `${v}s`} fill="#c9d1d9" fontSize={12} />
