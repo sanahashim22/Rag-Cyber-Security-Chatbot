@@ -21,7 +21,7 @@ export function FileDropdown({
     <Expander
       title={
         <>
-          📄 Which file do you want to rank? <span className="expander-title-value">— {selectedLabel}</span>
+          📄 Which file do you want to rank? <span className="expander-title-value">{selectedLabel}</span>
         </>
       }
     >
