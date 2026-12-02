@@ -8,7 +8,7 @@ export function Header({ meta }: { meta?: MetaInfo }) {
       <div className="hero-title-row">
         <div className="hero-title">🛡️ Alert Severity Ranking Dashboard</div>
         <span className="version-pill">{DASHBOARD_VERSION}</span>
-        <div style={{ marginLeft: 'auto' }}>
+        <div className="hero-menu">
           <SettingsMenu meta={meta} />
         </div>
       </div>
