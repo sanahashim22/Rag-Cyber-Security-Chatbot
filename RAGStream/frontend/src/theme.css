@@ -315,6 +315,16 @@ select option { padding: 8px 10px; }
 .checkbox-row input { width: 16px; height: 16px; }
 .checkbox-group { display: flex; gap: 14px; flex-wrap: wrap; }
 
+/* Receive-from-IDS box: every control on one row that fills the width,
+   wrapping only on narrow screens. */
+.ids-pull-row { display: flex; gap: 14px; align-items: flex-end; flex-wrap: wrap; }
+.ids-pull-row .field-label { margin-bottom: 6px; font-size: 13px; }
+.ids-pull-row .ids-field-grow { flex: 1 1 200px; min-width: 0; }
+.ids-pull-row .ids-field-grow input { width: 100%; box-sizing: border-box; }
+.ids-pull-row .ids-mode { height: 42px; gap: 14px; }
+.ids-pull-row .ids-mode label { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.ids-pull-row button { height: 42px; white-space: nowrap; }
+
 .options-card { margin-bottom: 24px; }
 .options-card .field-label { margin-bottom: 10px; }
 .options-card-subtitle { margin: -4px 0 2px 0; }

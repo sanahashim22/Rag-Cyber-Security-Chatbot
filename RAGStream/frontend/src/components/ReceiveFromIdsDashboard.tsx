@@ -41,56 +41,53 @@ export function ReceiveFromIdsDashboard({
 
   return (
     <Expander title="📥 Receive from IDS-Dashboard">
-      <p className="small-muted">
-        Pulls alerts from IDS-Dashboard's export API and saves them into <code>alert_inputs/</code> - same as
-        dropping a file in by hand.
+      <p className="small-muted" style={{ margin: 0 }}>
+        Pulls alerts from IDS-Dashboard's export API into <code>alert_inputs/</code> - same as dropping a file in by hand.
       </p>
-      <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginBottom: 10 }}>
-        <label>
+      <div className="ids-pull-row">
+        <label className="ids-field-grow">
           <span className="field-label">IDS-Dashboard base URL</span>
-          <input type="text" value={baseUrl} onChange={(e) => onChange(e.target.value, token)} style={{ width: 280 }} />
+          <input type="text" value={baseUrl} onChange={(e) => onChange(e.target.value, token)} />
         </label>
-        <label>
+        <label className="ids-field-grow">
           <span className="field-label">IDS_API_TOKEN</span>
-          <input type="password" value={token} onChange={(e) => onChange(baseUrl, e.target.value)} style={{ width: 200 }} />
+          <input type="password" value={token} onChange={(e) => onChange(baseUrl, e.target.value)} />
         </label>
-      </div>
-
-      <div className="checkbox-row" style={{ marginBottom: 10 }}>
-        <label>
-          <input type="radio" checked={mode === 'window'} onChange={() => setMode('window')} /> Time window
-        </label>
-        <label>
-          <input type="radio" checked={mode === 'last_n'} onChange={() => setMode('last_n')} /> Last N alerts
-        </label>
-      </div>
-
-      {mode === 'window' ? (
-        <label>
-          <span className="field-label">Time window length</span>
-          <select value={window} onChange={(e) => setWindowLen(e.target.value)}>
-            {(lengths?.lengths ?? ['5 minutes']).map((l) => (
-              <option key={l} value={l}>
-                {l}
-              </option>
-            ))}
-          </select>
-        </label>
-      ) : (
-        <label>
-          <span className="field-label">Number of most-recent alerts</span>
-          <input
-            type="number"
-            min={1}
-            max={150000}
-            value={lastNText}
-            onChange={(e) => setLastNText(e.target.value)}
-            style={{ width: 120 }}
-          />
-        </label>
-      )}
-
-      <div style={{ marginTop: 12 }}>
+        <div>
+          <span className="field-label">Pull by</span>
+          <div className="checkbox-row ids-mode">
+            <label>
+              <input type="radio" checked={mode === 'window'} onChange={() => setMode('window')} /> Time window
+            </label>
+            <label>
+              <input type="radio" checked={mode === 'last_n'} onChange={() => setMode('last_n')} /> Last N
+            </label>
+          </div>
+        </div>
+        {mode === 'window' ? (
+          <label>
+            <span className="field-label">Window length</span>
+            <select value={window} onChange={(e) => setWindowLen(e.target.value)}>
+              {(lengths?.lengths ?? ['5 minutes']).map((l) => (
+                <option key={l} value={l}>
+                  {l}
+                </option>
+              ))}
+            </select>
+          </label>
+        ) : (
+          <label>
+            <span className="field-label">Most-recent alerts</span>
+            <input
+              type="number"
+              min={1}
+              max={150000}
+              value={lastNText}
+              onChange={(e) => setLastNText(e.target.value)}
+              style={{ width: 120 }}
+            />
+          </label>
+        )}
         <button className="btn-primary" onClick={() => pull.mutate()} disabled={pull.isPending}>
           {pull.isPending ? 'Pulling…' : '▶ Pull alerts now'}
         </button>
