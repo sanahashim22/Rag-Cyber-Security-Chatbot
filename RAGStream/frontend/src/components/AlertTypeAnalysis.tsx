@@ -6,6 +6,8 @@ import { downloadBlob } from '../api/client'
 /** One column of model results to compare against the actual ranking.
  * Every column's rows must be in the same alert order (they are: each
  * model ranks the same entries list). */
+const BOM = String.fromCharCode(0xfeff)
+
 export interface AnalysisColumn {
   label: string
   rows: AlertTableRow[]
@@ -72,44 +74,61 @@ function MatchBadge({ same }: { same: boolean }) {
   return <span className={`match-badge ${same ? 'same' : 'different'}`}>{same ? 'Same' : 'Different'}</span>
 }
 
-function distributionText(values: unknown[]): string {
-  return distribution(values)
-    .map(([rank, n]) => `${n} ${n === 1 ? 'alert' : 'alerts'}: rank ${rank}`)
-    .join('; ')
-}
-
 function csvCell(v: unknown): string {
   const s = String(v ?? '')
   return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s
 }
 
+/** How many of a group's alerts got each numeric rank (unparseable ranks
+ * are counted under "?"). */
+function rankCounts(values: unknown[]): Map<string, number> {
+  const counts = new Map<string, number>()
+  for (const v of values) {
+    const n = actualRankNumber(v)
+    const k = n === null ? '?' : String(n)
+    counts.set(k, (counts.get(k) ?? 0) + 1)
+  }
+  return counts
+}
+
+/** Grid layout for Excel: one column per rank holding a count, e.g.
+ *   Alert name | SID | Alerts | Actual rank 1 | ... | llama3.2 rank 1 | ... | Actual vs llama3.2
+ * Only ranks that actually occur get a column. */
 function buildCsv(groups: Group[], base: AlertTableRow[], columns: AnalysisColumn[]): string {
   const multi = columns.length > 1
+  const actualCounts = groups.map((g) => rankCounts(g.indexes.map((i) => base[i]?.actual_ranking)))
+  const modelCounts = columns.map((c) => groups.map((g) => rankCounts(g.indexes.map((i) => c.rows[i]?.majority_rank))))
+
+  const rankKeys = new Set<string>()
+  for (const m of [...actualCounts, ...modelCounts.flat()]) for (const k of m.keys()) rankKeys.add(k)
+  const ranks = [...rankKeys].sort((a, b) => (a === '?' ? 1 : b === '?' ? -1 : Number(a) - Number(b)))
+  const rankName = (r: string) => (r === '?' ? 'unknown rank' : `rank ${r}`)
+
   const header = [
     'Alert name',
     'SID',
     'Alerts',
-    'Actual ranking',
-    ...columns.map((c) => (multi ? c.label : `Model ranking (${c.label})`)),
+    ...ranks.map((r) => `Actual ${rankName(r)}`),
+    ...columns.flatMap((c) => ranks.map((r) => `${multi ? c.label : `Model (${c.label})`} ${rankName(r)}`)),
     ...columns.map((c) => (multi ? `Actual vs ${c.label}` : 'Actual vs model')),
   ]
   const lines = [header.map(csvCell).join(',')]
-  for (const g of groups) {
+  groups.forEach((g, gi) => {
     lines.push(
       [
         g.name,
         g.sid,
         g.indexes.length,
-        distributionText(g.indexes.map((i) => base[i]?.actual_ranking)),
-        ...columns.map((c) => distributionText(g.indexes.map((i) => c.rows[i]?.majority_rank))),
+        ...ranks.map((r) => actualCounts[gi].get(r) ?? 0),
+        ...columns.flatMap((_, ci) => ranks.map((r) => modelCounts[ci][gi].get(r) ?? 0)),
         ...columns.map((c) => (allSame(g.indexes, base, c.rows) ? 'Same' : 'Different')),
       ]
         .map(csvCell)
         .join(','),
     )
-  }
+  })
   // Leading BOM so Excel opens it as UTF-8 (alert names can contain non-ASCII)
-  return '﻿' + lines.join('\r\n')
+  return BOM + lines.join('\r\n')
 }
 
 export function AlertTypeAnalysis({ columns, filename }: { columns: AnalysisColumn[]; filename: string }) {
