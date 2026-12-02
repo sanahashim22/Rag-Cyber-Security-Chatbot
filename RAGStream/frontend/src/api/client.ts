@@ -59,6 +59,13 @@ export const api = {
     run_correlation: boolean
     repeats: number
   }) => req<{ job_id: string }>('/ranking/run', { method: 'POST', body: JSON.stringify(body) }),
+  tableXlsx: (body: {
+    title: string
+    sheet_name: string
+    header_groups: { label: string; span: number }[]
+    headers: string[]
+    rows: (string | number)[][]
+  }) => req<{ excel_base64: string }>('/ranking/table-xlsx', { method: 'POST', body: JSON.stringify(body) }),
   runComparison: (body: {
     entries: AlertEntry[]
     run_judge: boolean

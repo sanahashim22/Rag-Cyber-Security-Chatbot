@@ -7,7 +7,7 @@ from fastapi import APIRouter, HTTPException
 
 import snort_ranking
 from . import jobs, ranking_service, state
-from .schemas import RunComparisonRequest, RunRankingRequest
+from .schemas import RunComparisonRequest, RunRankingRequest, TableExcelRequest
 
 router = APIRouter(prefix="/api/ranking", tags=["ranking"])
 
@@ -135,6 +135,17 @@ def compare(req: RunComparisonRequest):
 
     job_id = jobs.start_job(_job)
     return {"job_id": job_id}
+
+
+@router.post("/table-xlsx")
+def table_xlsx(req: TableExcelRequest):
+    """Formats a table the frontend already computed (the Analysis tab's
+    alert-type summary) as an .xlsx, so it opens with every value in its
+    own cell regardless of the viewer's CSV/locale settings."""
+    data = ranking_service.build_table_excel(
+        req.title, req.sheet_name, [g.model_dump() for g in req.header_groups], req.headers, req.rows,
+    )
+    return {"excel_base64": base64.b64encode(data).decode("ascii")}
 
 
 @router.get("/jobs/{job_id}")

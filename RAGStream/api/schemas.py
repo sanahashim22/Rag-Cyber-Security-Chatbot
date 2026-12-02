@@ -28,6 +28,22 @@ class RunComparisonRequest(BaseModel):
     repeats: int = 1
 
 
+class TableHeaderGroup(BaseModel):
+    label: str
+    span: int
+
+
+class TableExcelRequest(BaseModel):
+    """A plain table to turn into a formatted .xlsx (used by the Analysis
+    tab's download). header_groups is an optional top header row whose
+    cells each span `span` columns of `headers`."""
+    title: str = ""
+    sheet_name: str = "Analysis"
+    header_groups: List[TableHeaderGroup] = []
+    headers: List[str]
+    rows: List[List[Any]]
+
+
 class PullAlertsRequest(BaseModel):
     base_url: str
     token: str = ""

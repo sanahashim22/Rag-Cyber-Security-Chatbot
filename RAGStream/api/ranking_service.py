@@ -18,6 +18,7 @@ from datetime import datetime
 from io import BytesIO
 from typing import Any, Dict, List, Optional
 
+import io
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
@@ -472,6 +473,79 @@ def build_comparison_timing_report_text(entries: List[Dict], results: Dict[str, 
             for sl in sub_lines:
                 lines.append(f"  {sl}" if sl else "")
     return "\n".join(lines)
+
+
+def build_table_excel(title: str, sheet_name: str, header_groups: List[Dict],
+                      headers: List[str], rows: List[List[Any]]) -> bytes:
+    """Formatted .xlsx for a plain table: optional title row, an optional
+    merged group-header row (each group spanning `span` columns), the
+    column headers, then one data row per entry. "Same"/"Different" cells
+    get a green/red fill so the match column reads at a glance."""
+    wb = Workbook()
+    ws = wb.active
+    ws.title = (sheet_name or "Sheet1")[:31]
+    thin = Side(style="thin", color="FFBFBFBF")
+    border = Border(left=thin, right=thin, top=thin, bottom=thin)
+    center = Alignment(horizontal="center", vertical="center", wrap_text=True)
+    n_cols = max(len(headers), 1)
+
+    r = 1
+    if title:
+        ws.cell(row=r, column=1, value=title).font = Font(bold=True, size=13)
+        ws.merge_cells(start_row=r, start_column=1, end_row=r, end_column=n_cols)
+        r += 2
+
+    if header_groups:
+        col = 1
+        for g in header_groups:
+            span = max(int(g.get("span", 1)), 1)
+            cell = ws.cell(row=r, column=col, value=g.get("label", ""))
+            cell.font = Font(bold=True, color="FFFFFFFF")
+            cell.fill = PatternFill("solid", fgColor="FF1F4E78")
+            cell.alignment = center
+            for c in range(col, col + span):
+                ws.cell(row=r, column=c).border = border
+                ws.cell(row=r, column=c).fill = PatternFill("solid", fgColor="FF1F4E78")
+            if span > 1:
+                ws.merge_cells(start_row=r, start_column=col, end_row=r, end_column=col + span - 1)
+            col += span
+        r += 1
+
+    header_row = r
+    for c, h in enumerate(headers, 1):
+        cell = ws.cell(row=r, column=c, value=h)
+        cell.font = Font(bold=True)
+        cell.fill = PatternFill("solid", fgColor="FFD9E1F2")
+        cell.alignment = center
+        cell.border = border
+    r += 1
+
+    for row in rows:
+        for c, v in enumerate(row, 1):
+            cell = ws.cell(row=r, column=c, value=v)
+            cell.border = border
+            if isinstance(v, (int, float)):
+                cell.alignment = Alignment(horizontal="center", vertical="center")
+            else:
+                cell.alignment = Alignment(vertical="center", wrap_text=True)
+            if v == "Same":
+                cell.fill = PatternFill("solid", fgColor="FFC6EFCE")
+                cell.font = Font(bold=True, color="FF006100")
+                cell.alignment = center
+            elif v == "Different":
+                cell.fill = PatternFill("solid", fgColor="FFFFC7CE")
+                cell.font = Font(bold=True, color="FF9C0006")
+                cell.alignment = center
+        r += 1
+
+    for c, h in enumerate(headers, 1):
+        longest = max([len(str(h))] + [len(str(row[c - 1])) for row in rows if len(row) >= c])
+        ws.column_dimensions[get_column_letter(c)].width = min(max(longest + 2, 8), 60 if c == 1 else 22)
+    ws.freeze_panes = ws.cell(row=header_row + 1, column=2)
+
+    buf = io.BytesIO()
+    wb.save(buf)
+    return buf.getvalue()
 
 
 def build_comparison_excel(entries: List[Dict], results: Dict[str, List[Dict]]) -> bytes:

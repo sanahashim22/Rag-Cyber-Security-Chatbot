@@ -147,7 +147,7 @@ export function SingleModelPanel({
           )}
           {tab === 'analysis' && <AlertTypeAnalysis
               columns={[{ label: result.model ?? model, rows: result.alert_table }]}
-              filename={`alert_type_analysis_${(result.model ?? model).replace(':', '_')}.csv`}
+              filename={`alert_type_analysis_${(result.model ?? model).replace(':', '_')}.xlsx`}
             />}
           {tab === 'timing' && (
             <TimingView

@@ -1,13 +1,12 @@
 import type { AlertTableRow } from '../api/types'
 import { SEVERITY_COLORS } from '../constants'
 import { SectionLabel } from './Common'
-import { downloadBlob } from '../api/client'
+import { useState } from 'react'
+import { api, downloadBase64 } from '../api/client'
 
 /** One column of model results to compare against the actual ranking.
  * Every column's rows must be in the same alert order (they are: each
  * model ranks the same entries list). */
-const BOM = String.fromCharCode(0xfeff)
-
 export interface AnalysisColumn {
   label: string
   rows: AlertTableRow[]
@@ -74,11 +73,6 @@ function MatchBadge({ same }: { same: boolean }) {
   return <span className={`match-badge ${same ? 'same' : 'different'}`}>{same ? 'Same' : 'Different'}</span>
 }
 
-function csvCell(v: unknown): string {
-  const s = String(v ?? '')
-  return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s
-}
-
 /** How many of a group's alerts got each numeric rank (unparseable ranks
  * are counted under "?"). */
 function rankCounts(values: unknown[]): Map<string, number> {
@@ -91,10 +85,11 @@ function rankCounts(values: unknown[]): Map<string, number> {
   return counts
 }
 
-/** Grid layout for Excel: one column per rank holding a count, e.g.
- *   Alert name | SID | Alerts | Actual rank 1 | ... | llama3.2 rank 1 | ... | Actual vs llama3.2
- * Only ranks that actually occur get a column. */
-function buildCsv(groups: Group[], base: AlertTableRow[], columns: AnalysisColumn[]): string {
+/** Spreadsheet layout for the download: a group header row ("Actual
+ * ranking", then each model) spanning one column per rank, with each
+ * group's count for that rank directly underneath. Only ranks that
+ * actually occur get a column. */
+function buildGrid(groups: Group[], base: AlertTableRow[], columns: AnalysisColumn[]) {
   const multi = columns.length > 1
   const actualCounts = groups.map((g) => rankCounts(g.indexes.map((i) => base[i]?.actual_ranking)))
   const modelCounts = columns.map((c) => groups.map((g) => rankCounts(g.indexes.map((i) => c.rows[i]?.majority_rank))))
@@ -102,39 +97,54 @@ function buildCsv(groups: Group[], base: AlertTableRow[], columns: AnalysisColum
   const rankKeys = new Set<string>()
   for (const m of [...actualCounts, ...modelCounts.flat()]) for (const k of m.keys()) rankKeys.add(k)
   const ranks = [...rankKeys].sort((a, b) => (a === '?' ? 1 : b === '?' ? -1 : Number(a) - Number(b)))
-  const rankName = (r: string) => (r === '?' ? 'unknown rank' : `rank ${r}`)
+  const rankName = (r: string) => (r === '?' ? 'Unknown' : `Rank ${r}`)
 
-  const header = [
+  const header_groups = [
+    { label: '', span: 3 },
+    { label: 'Actual ranking', span: ranks.length },
+    ...columns.map((c) => ({ label: multi ? c.label : `Model ranking (${c.label})`, span: ranks.length })),
+    { label: 'Actual vs model', span: columns.length },
+  ]
+  const headers = [
     'Alert name',
     'SID',
     'Alerts',
-    ...ranks.map((r) => `Actual ${rankName(r)}`),
-    ...columns.flatMap((c) => ranks.map((r) => `${multi ? c.label : `Model (${c.label})`} ${rankName(r)}`)),
-    ...columns.map((c) => (multi ? `Actual vs ${c.label}` : 'Actual vs model')),
+    ...ranks.map(rankName),
+    ...columns.flatMap(() => ranks.map(rankName)),
+    ...columns.map((c) => (multi ? c.label : 'Result')),
   ]
-  const lines = [header.map(csvCell).join(',')]
-  groups.forEach((g, gi) => {
-    lines.push(
-      [
-        g.name,
-        g.sid,
-        g.indexes.length,
-        ...ranks.map((r) => actualCounts[gi].get(r) ?? 0),
-        ...columns.flatMap((_, ci) => ranks.map((r) => modelCounts[ci][gi].get(r) ?? 0)),
-        ...columns.map((c) => (allSame(g.indexes, base, c.rows) ? 'Same' : 'Different')),
-      ]
-        .map(csvCell)
-        .join(','),
-    )
-  })
-  // Leading BOM so Excel opens it as UTF-8 (alert names can contain non-ASCII)
-  return BOM + lines.join('\r\n')
+  const rows = groups.map((g, gi) => [
+    g.name,
+    /^\d+$/.test(g.sid) ? Number(g.sid) : g.sid,
+    g.indexes.length,
+    ...ranks.map((r) => actualCounts[gi].get(r) ?? 0),
+    ...columns.flatMap((_, ci) => ranks.map((r) => modelCounts[ci][gi].get(r) ?? 0)),
+    ...columns.map((c) => (allSame(g.indexes, base, c.rows) ? 'Same' : 'Different')),
+  ])
+  return { header_groups, headers, rows }
 }
 
 export function AlertTypeAnalysis({ columns, filename }: { columns: AnalysisColumn[]; filename: string }) {
+  const [downloading, setDownloading] = useState(false)
+  const [downloadError, setDownloadError] = useState<string | null>(null)
   const base = columns[0]?.rows ?? []
   const groups = groupAlerts(base)
   const multiRun = base.some((r) => (r.ranks?.length ?? 0) > 1)
+
+  const download = async () => {
+    setDownloading(true)
+    setDownloadError(null)
+    try {
+      const grid = buildGrid(groups, base, columns)
+      const title = `Alert-type analysis - ${columns.map((c) => c.label).join(', ')}`
+      const { excel_base64 } = await api.tableXlsx({ title, sheet_name: 'Analysis', ...grid })
+      downloadBase64(filename, excel_base64, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+    } catch (e) {
+      setDownloadError(`Download failed: ${e instanceof Error ? e.message : String(e)}`)
+    } finally {
+      setDownloading(false)
+    }
+  }
 
   return (
     <>
@@ -192,9 +202,10 @@ export function AlertTypeAnalysis({ columns, filename }: { columns: AnalysisColu
         </table>
       </div>
       <div style={{ marginTop: 10 }}>
-        <button onClick={() => downloadBlob(filename, buildCsv(groups, base, columns), 'text/csv;charset=utf-8')}>
-          ⬇ Download analysis (.csv)
+        <button onClick={download} disabled={downloading}>
+          {downloading ? 'Preparing…' : '⬇ Download analysis (.xlsx)'}
         </button>
+        {downloadError && <p className="intel-note error">{downloadError}</p>}
       </div>
     </>
   )
