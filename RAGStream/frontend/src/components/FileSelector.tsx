@@ -62,26 +62,25 @@ export function AutoRunLimitConfirm({
   }
 
   return (
-    <div className="panel">
-      <div className="info-card-title">⚠️ {totalParsed} alerts found</div>
-      <p>
-        <b>{fileChoice}</b> has <b>{totalParsed} alerts</b>. Ranking all of them (multiple runs per alert, x4
-        models in the 4-Model Comparison tab) can take a while on local models. Choose how many to process below.
-      </p>
-      <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
-        <input
-          type="number"
-          min={1}
-          max={totalParsed}
-          value={nText}
-          onChange={(e) => setNText(e.target.value)}
-          style={{ width: 120 }}
-        />
-        <button className="btn-primary" onClick={() => onConfirm(clamp(nText))}>
-          ▶ Process entered number
-        </button>
-        <button onClick={() => onConfirm(totalParsed)}>Process all {totalParsed}</button>
-      </div>
+    <div className="panel alert-count-row">
+      <span
+        className="alert-count-text"
+        title="Ranking many alerts (multiple runs per alert, x4 models in the 4-Model Comparison tab) can take a while on local models."
+      >
+        ⚠️ <b>{totalParsed} alerts</b> in <b>{fileChoice}</b> - how many to process?
+      </span>
+      <input
+        type="number"
+        min={1}
+        max={totalParsed}
+        value={nText}
+        onChange={(e) => setNText(e.target.value)}
+        style={{ width: 100 }}
+      />
+      <button className="btn-primary" onClick={() => onConfirm(clamp(nText))}>
+        ▶ Process
+      </button>
+      <button onClick={() => onConfirm(totalParsed)}>All {totalParsed}</button>
     </div>
   )
 }
