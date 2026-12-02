@@ -224,6 +224,22 @@ def timing_stage_totals(processed: List[Dict]) -> Dict[str, float]:
     return totals
 
 
+def kaggle_split_totals(processed: List[Dict]) -> Optional[Dict[str, float]]:
+    """Sums the JevK5 Kaggle-vs-local split of ranking calls (only stages
+    that carry kaggle_sec - i.e. jevk5-gguf runs against a server that
+    reports its own timing). None when no stage has it."""
+    kaggle = local = 0.0
+    found = False
+    for item in processed:
+        for stage_list in (item.get("timings") or {}).get("runs", []):
+            for s in stage_list:
+                if s.get("kaggle_sec") is not None:
+                    found = True
+                    kaggle += s["kaggle_sec"]
+                    local += s.get("local_sec") or 0.0
+    return {"kaggle_sec": kaggle, "local_sec": local} if found else None
+
+
 def correlation_timing_total(correlation: Optional[Dict]) -> float:
     if not correlation:
         return 0.0
@@ -305,6 +321,9 @@ def _append_alert_timing_text(lines: List[str], item: Dict) -> None:
             lines.append(
                 f"    {label:<32} {s['start_ts']} -> {s['end_ts']}  ({format_duration(s['duration_sec'])})"
             )
+            if s.get("kaggle_sec") is not None:
+                lines.append(f"      - Kaggle GPU (JevK5):          {format_duration(s['kaggle_sec'])}")
+                lines.append(f"      - Local system + network:     {format_duration(s.get('local_sec'))}")
             attempts = s.get("attempts")
             if attempts:
                 lines.append(f"      {len(attempts)} attempt(s):")
@@ -363,9 +382,13 @@ def build_timing_report_text(processed: List[Dict], label: str, correlation: Opt
         "",
         "TIME SPENT PER STAGE (summed across all alerts & runs)",
     ]
+    kaggle_totals = kaggle_split_totals(processed)
     for s in STAGE_ORDER:
         if s in totals:
             lines.append(f"  {STAGE_LABELS[s]:<32} {format_duration(totals[s])}")
+            if s == "ranking_llm_call" and kaggle_totals:
+                lines.append(f"    - Kaggle GPU (JevK5):          {format_duration(kaggle_totals['kaggle_sec'])}")
+                lines.append(f"    - Local system + network:     {format_duration(kaggle_totals['local_sec'])}")
     lines.append("")
     lines.append("MODEL LOAD / PREFILL / DECODE (summed across every LLM call attempt)")
     lines.append(f"  Model load time:     {format_duration(load_totals['model_load_sec'])}")

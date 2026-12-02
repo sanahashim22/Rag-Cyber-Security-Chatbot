@@ -930,15 +930,34 @@ def _rank_one_alert_jevk5(context: str, relevance_score: float, ground_truth_sid
         if rank not in (1, 2, 3, 4, 5):
             rank = None
 
-    timings.append(_stage_timing("ranking_llm_call", _t0, _t1, attempts=[{
+    call_sec = round((_t1 - _t0).total_seconds(), 3)
+    # Split the round-trip into time spent ON Kaggle (JevK5 compute + lock
+    # wait, as reported by the server) vs everything else (this machine
+    # building/parsing the request + network/tunnel transit).
+    kaggle_sec = None
+    try:
+        kc = decision.get("_kaggle_compute_sec")
+        kq = decision.get("_kaggle_queue_sec") or 0.0
+        if kc is not None:
+            kaggle_sec = round(min(float(kc) + float(kq), call_sec), 3)
+    except (TypeError, ValueError):
+        kaggle_sec = None
+    attempt = {
         "attempt": 1,
         "start_ts": _fmt_ts(_t0),
         "end_ts": _fmt_ts(_t1),
-        "duration_sec": round((_t1 - _t0).total_seconds(), 3),
+        "duration_sec": call_sec,
         "outcome": "success" if rank is not None else f"error: {error or 'no usable choice in response'}",
         "confidence": confidence,
         "probabilities": probabilities,
-    }]))
+    }
+    stage = _stage_timing("ranking_llm_call", _t0, _t1, attempts=[attempt])
+    if kaggle_sec is not None:
+        local_sec = round(max(call_sec - kaggle_sec, 0.0), 3)
+        for d in (attempt, stage):
+            d["kaggle_sec"] = kaggle_sec
+            d["local_sec"] = local_sec
+    timings.append(stage)
 
     if rank is None:
         return {

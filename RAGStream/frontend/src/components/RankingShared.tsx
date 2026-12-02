@@ -1,6 +1,7 @@
+import React from 'react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
-import { Bar, BarChart, CartesianGrid, LabelList, Tooltip, XAxis, YAxis } from 'recharts'
+import { Bar, BarChart, CartesianGrid, LabelList, Legend, Tooltip, XAxis, YAxis } from 'recharts'
 import type {
   AggregateStats,
   AlertTableRow,
@@ -24,6 +25,29 @@ const STAGE_LABELS: Record<string, string> = {
   correlation_verify_llm_call: 'Combined-event self-check (per group)',
 }
 const STAGE_ORDER = Object.keys(STAGE_LABELS)
+
+// Kaggle-side share of a jevk5-gguf ranking call, drawn in its own color
+// inside the Ranking LLM call bar/row.
+const KAGGLE_COLOR = '#20beff'
+const LOCAL_COLOR = SEVERITY_COLORS[1]
+
+function kaggleSplitTotals(processed: ProcessedAlert[]): { kaggle: number; local: number } | null {
+  let kaggle = 0
+  let local = 0
+  let found = false
+  for (const item of processed) {
+    for (const stageList of item.timings.runs) {
+      for (const s of stageList) {
+        if (s.kaggle_sec != null) {
+          found = true
+          kaggle += s.kaggle_sec
+          local += s.local_sec ?? 0
+        }
+      }
+    }
+  }
+  return found ? { kaggle, local } : null
+}
 
 export function modeRank(ranks: number[]): number {
   const counts: Record<number, number> = {}
@@ -362,6 +386,7 @@ function mergeCorrelationIntoTotals(totals: Record<string, number>, correlation:
 
 function AttemptsTable({ attempts }: { attempts: TimingAttempt[] }) {
   const hasRound = attempts.some((a) => a.round != null)
+  const hasKaggle = attempts.some((a) => a.kaggle_sec != null)
   return (
     <div className="table-scroll">
       <table className="data-table">
@@ -372,6 +397,8 @@ function AttemptsTable({ attempts }: { attempts: TimingAttempt[] }) {
             <th>Start</th>
             <th>End</th>
             <th>Duration</th>
+            {hasKaggle && <th style={{ color: KAGGLE_COLOR }}>Kaggle GPU</th>}
+            {hasKaggle && <th>Local + network</th>}
             <th>Model load</th>
             <th>Prompt tokens</th>
             <th>Reading prompt (prefill)</th>
@@ -387,6 +414,8 @@ function AttemptsTable({ attempts }: { attempts: TimingAttempt[] }) {
               <td>{a.start_ts}</td>
               <td>{a.end_ts}</td>
               <td>{formatDuration(a.duration_sec)}</td>
+              {hasKaggle && <td style={{ color: KAGGLE_COLOR }}>{a.kaggle_sec != null ? formatDuration(a.kaggle_sec) : '-'}</td>}
+              {hasKaggle && <td>{a.local_sec != null ? formatDuration(a.local_sec) : '-'}</td>}
               <td>{a.model_load_sec ? formatDuration(a.model_load_sec) : '-'}</td>
               <td>{a.prompt_tokens != null ? String(a.prompt_tokens) : '-'}</td>
               <td>{a.prompt_eval_sec != null ? formatDuration(a.prompt_eval_sec) : '-'}</td>
@@ -415,12 +444,30 @@ function StageTable({ stageList }: { stageList: TimingStage[] }) {
           </thead>
           <tbody>
             {stageList.map((s, si) => (
-              <tr key={si}>
-                <td>{STAGE_LABELS[s.stage] ?? s.stage}</td>
-                <td>{s.start_ts}</td>
-                <td>{s.end_ts}</td>
-                <td>{formatDuration(s.duration_sec)}</td>
-              </tr>
+              <React.Fragment key={si}>
+                <tr>
+                  <td>{STAGE_LABELS[s.stage] ?? s.stage}</td>
+                  <td>{s.start_ts}</td>
+                  <td>{s.end_ts}</td>
+                  <td>{formatDuration(s.duration_sec)}</td>
+                </tr>
+                {s.kaggle_sec != null && (
+                  <>
+                    <tr className="timing-subrow">
+                      <td style={{ color: KAGGLE_COLOR }}>↳ Kaggle GPU (JevK5)</td>
+                      <td />
+                      <td />
+                      <td style={{ color: KAGGLE_COLOR }}>{formatDuration(s.kaggle_sec)}</td>
+                    </tr>
+                    <tr className="timing-subrow">
+                      <td>↳ Local system + network</td>
+                      <td />
+                      <td />
+                      <td>{formatDuration(s.local_sec ?? 0)}</td>
+                    </tr>
+                  </>
+                )}
+              </React.Fragment>
             ))}
           </tbody>
         </table>
@@ -465,6 +512,13 @@ export function AlertTimingDetail({ item }: { item: ProcessedAlert }) {
         producing the response (decode) - straight from Ollama's own response metadata, not estimated. "Model
         load" only shows up when Ollama had to load the model fresh (usually just the very first call).
       </p>
+      {t.runs.some((r) => r.some((s) => s.kaggle_sec != null)) && (
+        <p className="small-muted">
+          <span style={{ color: KAGGLE_COLOR }}>Kaggle GPU</span> = time the request spent on Kaggle (JevK5 compute +
+          waiting for the model), as reported by the Kaggle server. "Local system + network" = the rest of the ranking
+          call: this machine building/parsing the request plus the trip through the tunnel.
+        </p>
+      )}
     </>
   )
 }
@@ -492,10 +546,13 @@ export function TimingView({
   const avgDuration = processed.length ? alertDurations.reduce((a, b) => a + b, 0) / processed.length : 0
   const totals = mergeCorrelationIntoTotals(timingStageTotals(processed), correlation)
 
-  const chartData = STAGE_ORDER.filter((s) => totals[s] != null).map((s) => ({
-    stage: STAGE_LABELS[s],
-    seconds: Math.round(totals[s] * 100) / 100,
-  }))
+  const kaggleSplit = kaggleSplitTotals(processed)
+  const r2 = (n: number) => Math.round(n * 100) / 100
+  const chartData = STAGE_ORDER.filter((s) => totals[s] != null).map((s) => {
+    const seconds = r2(totals[s])
+    const kaggle = s === 'ranking_llm_call' && kaggleSplit ? r2(kaggleSplit.kaggle) : 0
+    return { stage: STAGE_LABELS[s], seconds, kaggle, local: r2(Math.max(seconds - kaggle, 0)) }
+  })
 
   return (
     <>
@@ -512,9 +569,11 @@ export function TimingView({
           <XAxis type="number" stroke="#8b949e" />
           <YAxis type="category" dataKey="stage" width={220} stroke="#8b949e" />
           <Tooltip contentStyle={{ background: '#111826', border: '1px solid #27354a' }} />
-          <Bar dataKey="seconds" fill={SEVERITY_COLORS[1]}>
+          {kaggleSplit && <Bar dataKey="kaggle" stackId="t" name="Kaggle GPU (JevK5)" fill={KAGGLE_COLOR} />}
+          <Bar dataKey="local" stackId="t" name={kaggleSplit ? 'Local system + network' : 'Seconds'} fill={LOCAL_COLOR}>
             <LabelList dataKey="seconds" position="right" formatter={(v: number) => `${v}s`} fill="#c9d1d9" fontSize={12} />
           </Bar>
+          {kaggleSplit && <Legend wrapperStyle={{ fontSize: 12 }} />}
         </BarChart>
       </div>
 
@@ -522,6 +581,8 @@ export function TimingView({
         <MetricCard label="Total batch time" value={formatDuration(totalDuration)} accent="blue" />
         <MetricCard label="Avg time / alert" value={formatDuration(avgDuration)} accent="purple" />
         <MetricCard label="Alerts timed" value={processed.length} accent="green" />
+        {kaggleSplit && <MetricCard label="Kaggle GPU time (JevK5)" value={formatDuration(kaggleSplit.kaggle)} accent={KAGGLE_COLOR} />}
+        {kaggleSplit && <MetricCard label="Local + network time" value={formatDuration(kaggleSplit.local)} accent="orange" />}
         <MetricCard
           label="Combined/correlated check"
           value={correlation !== null ? formatDuration(corrTotal) : 'Skipped'}

@@ -540,3 +540,4 @@ details.expander .expander-body > * + * { margin-top: 14px; }
   .app-shell { flex-direction: column; }
   .app-main { padding: 16px; }
 }
+.timing-subrow td { font-size: 13px; padding-top: 4px !important; padding-bottom: 4px !important; background: rgba(32, 190, 255, 0.04); }

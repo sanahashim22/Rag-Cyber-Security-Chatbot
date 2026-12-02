@@ -52,6 +52,11 @@ export interface TimingStage {
   end_ts: string
   duration_sec: number
   attempts?: TimingAttempt[]
+  // jevk5-gguf only: the ranking call split into time spent on Kaggle
+  // (JevK5 compute + queue wait, reported by the server) vs this machine +
+  // network/tunnel. Absent for every other model.
+  kaggle_sec?: number
+  local_sec?: number
 }
 
 export interface TimingAttempt {
@@ -64,6 +69,8 @@ export interface TimingAttempt {
   prompt_tokens?: number
   prompt_eval_sec?: number
   response_eval_sec?: number
+  kaggle_sec?: number
+  local_sec?: number
   outcome: string
 }
 

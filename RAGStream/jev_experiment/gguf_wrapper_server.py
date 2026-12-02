@@ -28,6 +28,7 @@ from __future__ import annotations
 import json
 import os
 import threading
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from jevk5.gguf import JevK5GGUF
@@ -66,14 +67,27 @@ class Handler(BaseHTTPRequestHandler):
             length = int(self.headers.get("Content-Length", 0))
             body = json.loads(self.rfile.read(length))
             answers = {}
+            # Time spent on Kaggle itself: waiting for the model lock (other
+            # requests in flight) + the actual JevK5 decide() compute. The
+            # client subtracts this from its own round-trip time to get the
+            # local-system + network share of each ranking call.
+            t_arrived = time.perf_counter()
             with lock:
+                t_start = time.perf_counter()
                 for qid, question in body["questions"].items():
                     answers[qid] = model.decide(body["state"], question)
+                t_end = time.perf_counter()
         except (ValueError, KeyError, TypeError) as e:
             return self._send(400, {"error": str(e)})
         except Exception as e:
             return self._send(500, {"error": str(e)})
-        self._send(200, {"answers": answers})
+        self._send(200, {
+            "answers": answers,
+            "server_timing": {
+                "compute_sec": round(t_end - t_start, 4),
+                "queue_wait_sec": round(t_start - t_arrived, 4),
+            },
+        })
 
     def log_message(self, fmt, *args):
         print(f"[gguf_wrapper_server] {self.address_string()} - {fmt % args}")

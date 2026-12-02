@@ -91,4 +91,11 @@ def ask_severity(state: str, severity_meanings: Dict[str, str], timeout: float =
 
     decision = dict(parse_decision("severity_rank", body))
     decision["_raw_response"] = body
+    # Kaggle-side time (model compute + lock wait), reported by
+    # gguf_wrapper_server.py. Missing on an older server build - callers
+    # then just can't split the call into Kaggle vs local/network time.
+    server_timing = body.get("server_timing") if isinstance(body, dict) else None
+    if isinstance(server_timing, dict):
+        decision["_kaggle_compute_sec"] = server_timing.get("compute_sec")
+        decision["_kaggle_queue_sec"] = server_timing.get("queue_wait_sec")
     return decision
