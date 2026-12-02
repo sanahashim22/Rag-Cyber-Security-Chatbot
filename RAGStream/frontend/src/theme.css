@@ -352,9 +352,16 @@ select option { padding: 8px 10px; }
    wrapping onto a second line only when the screen is too narrow. */
 .options-card .opt-row { display: flex; gap: 16px 20px; align-items: flex-end; flex-wrap: wrap; justify-content: space-between; }
 .options-card .field-label { margin-bottom: 6px; font-size: 13px; }
-.options-card input[type="number"], .options-card select { padding: 7px 10px; font-size: 13.5px; }
-.options-card .alert-count-field button { padding: 7px 12px; font-size: 13px; }
-.options-card .opt-row > button { padding: 8px 18px; white-space: nowrap; }
+/* Every control in the row is the same height */
+.options-card .toggle-chip,
+.options-card input[type="number"],
+.options-card select,
+.options-card button { height: 36px; box-sizing: border-box; font-size: 13.5px; }
+.options-card .toggle-chip { padding: 0 12px; gap: 7px; }
+.options-card input[type="number"], .options-card select { padding: 0 10px; }
+.options-card .alert-count-field button { padding: 0 12px; font-size: 13px; }
+.options-card .opt-row > button { padding: 0 18px; white-space: nowrap; }
+.options-card .checkbox-group { gap: 8px; }
 
 .toggle-chip {
   display: inline-flex;
