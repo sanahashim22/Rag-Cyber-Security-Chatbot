@@ -1,8 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
 import type { MetaInfo } from '../api/types'
 import { SeverityLegend } from './Common'
+import { IntelDbPanel } from './IntelDbPanel'
 
-export function SettingsMenu({ meta }: { meta: MetaInfo | undefined }) {
+export function SettingsMenu({
+  meta,
+  idsBaseUrl,
+  idsToken,
+}: {
+  meta: MetaInfo | undefined
+  idsBaseUrl: string
+  idsToken: string
+}) {
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
 
@@ -27,8 +36,11 @@ export function SettingsMenu({ meta }: { meta: MetaInfo | undefined }) {
       <button className="settings-menu-trigger" onClick={() => setOpen((v) => !v)} title="Settings" aria-label="Settings" aria-haspopup="true" aria-expanded={open} type="button">
         ⋮
       </button>
-      {open && (
-        <div className="settings-menu-panel">
+      {/* Always mounted, just hidden when closed - the intel.db download job
+          is tracked in IntelDbPanel's local state, so unmounting on close
+          would lose its progress while it's still running on the backend. */}
+      <div className="settings-menu-panel" style={{ display: open ? 'block' : 'none' }}>
+          <IntelDbPanel baseUrl={idsBaseUrl} token={idsToken} />
           {!meta ? (
             <p className="small-muted" style={{ margin: 0 }}>
               Loading…
@@ -45,8 +57,7 @@ export function SettingsMenu({ meta }: { meta: MetaInfo | undefined }) {
               <SeverityLegend meanings={meta.severity_meanings} />
             </>
           )}
-        </div>
-      )}
+      </div>
     </div>
   )
 }

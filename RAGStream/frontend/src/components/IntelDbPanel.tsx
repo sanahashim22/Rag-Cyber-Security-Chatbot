@@ -1,7 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { api } from '../api/client'
-import { Callout, Expander, formatPKT } from './Common'
+import { formatPKT } from './Common'
 
 export function IntelDbPanel({ baseUrl, token }: { baseUrl: string; token: string }) {
   const queryClient = useQueryClient()
@@ -27,63 +27,59 @@ export function IntelDbPanel({ baseUrl, token }: { baseUrl: string; token: strin
     refetchInterval: (query) => (query.state.data?.status === 'running' ? 1000 : false),
   })
 
-  if (downloadJob?.status === 'done' && downloadJobId) {
-    // one-shot: refresh local status, then stop tracking this job
-    queryClient.invalidateQueries({ queryKey: ['intel-local'] })
-  }
+  // Refresh the local status once when a download finishes (not on every
+  // render - this panel stays mounted inside the settings menu).
+  const downloadDone = downloadJob?.status === 'done'
+  useEffect(() => {
+    if (downloadDone) queryClient.invalidateQueries({ queryKey: ['intel-local'] })
+  }, [downloadDone, queryClient])
+
+  const mb = (b?: number) => `${Math.round((b ?? 0) / (1 << 20))} MB`
+  const sources = local?.status ? Object.entries(local.status.sources).map(([n, d]) => `${n} (${d})`).join(', ') : ''
 
   return (
-    <Expander title="🗄️ Threat-intel database (intel.db)">
-      <p className="small-muted">
-        Shared database from the IDS sensor PC (Talos/Snort rule docs, CVEs with CVSS/EPSS/CISA-KEV, MITRE
-        ATT&CK). When present, ranking looks up each alert's rule here FIRST, falling back to{' '}
-        <code>rule_docs_preprocessed_by_sid.json</code> only for a sid intel.db doesn't have.
+    <div className="intel-section">
+      <div
+        className="info-card-title"
+        title="Shared DB from the IDS sensor PC (Talos rule docs, CVEs, MITRE ATT&CK). Ranking checks it first, then falls back to rule_docs_preprocessed_by_sid.json."
+      >
+        🗄️ Threat-intel DB
+      </div>
+      <p className="intel-status" title={sources || undefined}>
+        {!local?.downloaded ? (
+          <>Not downloaded - using local rule docs only</>
+        ) : (
+          <>
+            ✅ {mb(local.status!.bytes)} · {formatPKT(local.status!.modified)}
+          </>
+        )}
       </p>
 
-      {!local?.downloaded ? (
-        <Callout kind="info">
-          Not downloaded yet - ranking will use <code>rule_docs_preprocessed_by_sid.json</code> only until you
-          download it.
-        </Callout>
-      ) : (
-        <Callout kind="success">
-          Local copy: <b>{Math.round((local.status!.bytes ?? 0) / (1 << 20))} MB</b>, downloaded{' '}
-          {formatPKT(local.status!.modified)}. Sources:{' '}
-          {Object.entries(local.status!.sources)
-            .map(([n, d]) => `${n} (${d})`)
-            .join(', ') || 'unknown'}
-        </Callout>
-      )}
-
-      <div style={{ display: 'flex', gap: 10 }}>
-        <button onClick={() => checkRemote.mutate()} disabled={checkRemote.isPending}>
-          🔍 Check IDS-Dashboard for updates
+      <div className="intel-buttons">
+        <button onClick={() => checkRemote.mutate()} disabled={checkRemote.isPending} type="button">
+          🔍 Check
         </button>
         <button
           className="btn-primary"
           onClick={() => startDownload.mutate()}
           disabled={startDownload.isPending || downloadJob?.status === 'running'}
+          type="button"
         >
-          ⬇ Download / update intel.db
+          ⬇ {local?.downloaded ? 'Update' : 'Download'}
         </button>
       </div>
 
-      {remoteInfo &&
-        (remoteInfo.ok ? (
-          <Callout kind="info">
-            On IDS-Dashboard: <b>{Math.round((remoteInfo.info.bytes ?? 0) / (1 << 20))} MB</b>, last modified{' '}
-            {formatPKT(remoteInfo.info.modified)}.
-          </Callout>
-        ) : (
-          <Callout kind="error">{remoteInfo.error}</Callout>
-        ))}
-
-      {downloadJob && downloadJob.status === 'running' && (
-        <Callout kind="info">{downloadJob.progress.message}</Callout>
+      {remoteInfo && (
+        <p className={`intel-note ${remoteInfo.ok ? '' : 'error'}`}>
+          {remoteInfo.ok
+            ? `On IDS: ${mb(remoteInfo.info.bytes)} · ${formatPKT(remoteInfo.info.modified)}`
+            : remoteInfo.error}
+        </p>
       )}
-      {downloadJob && downloadJob.status === 'done' && (
-        <Callout kind={downloadJob.result?.ok ? 'success' : 'error'}>{downloadJob.result?.message}</Callout>
+      {downloadJob?.status === 'running' && <p className="intel-note">{downloadJob.progress.message}</p>}
+      {downloadJob?.status === 'done' && (
+        <p className={`intel-note ${downloadJob.result?.ok ? 'ok' : 'error'}`}>{downloadJob.result?.message}</p>
       )}
-    </Expander>
+    </div>
   )
 }

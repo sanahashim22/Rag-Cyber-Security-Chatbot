@@ -92,7 +92,7 @@ a { color: var(--accent-blue); }
   position: absolute;
   top: calc(100% + 10px);
   right: 0;
-  width: 300px;
+  width: 320px;
   background-color: #111826;
   border: 1px solid var(--border-card);
   border-radius: 16px;
@@ -101,6 +101,14 @@ a { color: var(--accent-blue); }
   z-index: 50;
 }
 .settings-menu-panel .info-card-title:not(:first-child) { margin-top: 16px; }
+.settings-menu-panel .intel-section { padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
+.settings-menu-panel .intel-section + .info-card-title { margin-top: 0; }
+.intel-status { margin: 0 0 10px 0; font-size: 13px; color: var(--text-muted); }
+.intel-buttons { display: flex; gap: 8px; }
+.intel-buttons button { flex: 1; padding: 7px 10px; font-size: 13px; }
+.intel-note { margin: 8px 0 0 0; font-size: 12.5px; color: var(--text-muted); }
+.intel-note.ok { color: #3fb950; }
+.intel-note.error { color: #f85149; }
 
 .hero-card {
   position: relative;

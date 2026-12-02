@@ -4,7 +4,6 @@ import { api } from './api/client'
 import { Header } from './components/Header'
 import { AlertInputsStatus } from './components/AlertInputsStatus'
 import { ReceiveFromIdsDashboard } from './components/ReceiveFromIdsDashboard'
-import { IntelDbPanel } from './components/IntelDbPanel'
 import { ALL_FILES_CHOICE, AutoRunLimitConfirm, FileDropdown } from './components/FileSelector'
 import { Tabs, Callout } from './components/Common'
 import { SingleModelPanel } from './components/SingleModelPanel'
@@ -44,7 +43,7 @@ export default function App() {
     return (
       <div className="app-shell">
         <div className="app-main">
-          <Header meta={meta} />
+          <Header meta={meta} idsBaseUrl={idsBaseUrl} idsToken={idsToken} />
           <Callout kind="info">Loading…</Callout>
         </div>
       </div>
@@ -66,11 +65,10 @@ export default function App() {
   return (
     <div className="app-shell">
       <div className="app-main">
-        <Header meta={meta} />
+        <Header meta={meta} idsBaseUrl={idsBaseUrl} idsToken={idsToken} />
 
         <AlertInputsStatus />
         <ReceiveFromIdsDashboard baseUrl={idsBaseUrl} token={idsToken} onChange={(b, t) => { setIdsBaseUrl(b); setIdsToken(t) }} />
-        <IntelDbPanel baseUrl={idsBaseUrl} token={idsToken} />
 
         {scan.file_summaries.length === 0 ? (
           <ChatWidget model={chatModel} busy={anyBusy} />
