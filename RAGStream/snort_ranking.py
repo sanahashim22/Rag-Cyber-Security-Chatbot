@@ -876,6 +876,125 @@ def call_ollama_json(ollama_client, model: str, system_prompt: str, user_prompt:
 
 # ── Core ranking ─────────────────────────────────────────────────────────────
 
+# A real JevK5 4B decision-readout (see jev_experiment/), reached via a Colab
+# GPU + ngrok tunnel through jev_experiment.jev_client.ask_severity() -
+# fundamentally different from every other entry in RANKING_MODELS/
+# SINGLE_MODEL_MODELS: it's not a chat LLM being asked for JSON, it's a single
+# forward-pass calibrated readout that returns a rank + confidence +
+# per-option probabilities and NEVER free text (no justification, no
+# mismatch-justification, nothing to judge). rank_one_alert branches on this
+# name BEFORE building the Ollama prompt/calling call_ollama_json at all.
+JEVK5_MODEL_NAME = "jevk5-gguf"
+
+JEVK5_SEVERITY_MEANINGS = {
+    "1": "Critical / clearly dangerous - must be reviewed immediately",
+    "2": "Likely a real attack or vulnerability - worth review",
+    "3": "Uncertain / moderate - could go either way",
+    "4": "Low severity - probably not worth analyst time",
+    "5": "Clearly informational / noise - not a real threat",
+}
+
+
+def _rank_one_alert_jevk5(context: str, relevance_score: float, ground_truth_sid,
+                           rule_doc_block: str, rule_doc_source, rule_doc_section: str,
+                           payload_record: Dict, snort_priority,
+                           timings: List[Dict]) -> Dict:
+    """JevK5 branch of rank_one_alert - same evidence (rule doc + RAG
+    context), but handed to the real JevK5 4B decision-readout instead of a
+    chat LLM. Mirrors rank_one_alert's own "never raises" guarantee: any
+    failure (import, network, bad/missing JEV_HOST, malformed response)
+    degrades to the same fail-safe rank-3 shape the Ollama path uses."""
+    state_text = (
+        f"ALERT DATA:\n{json.dumps(payload_record, indent=2)}\n\n"
+        f"{rule_doc_section}"
+        f"RETRIEVED DOCUMENT CONTEXT (relevance {relevance_score:.3f}):\n{context[:4000]}\n"
+    )
+
+    _t0 = _now()
+    try:
+        from jev_experiment.jev_client import ask_severity
+        decision = ask_severity(state_text, JEVK5_SEVERITY_MEANINGS)
+    except Exception as e:
+        decision = {"error": f"jev_experiment import/call failed: {e}"}
+    _t1 = _now()
+
+    rank = None
+    confidence = decision.get("confidence")
+    probabilities = decision.get("probabilities")
+    error = decision.get("error")
+    if error is None:
+        try:
+            rank = int(decision.get("choice"))
+        except (TypeError, ValueError):
+            rank = None
+        if rank not in (1, 2, 3, 4, 5):
+            rank = None
+
+    timings.append(_stage_timing("ranking_llm_call", _t0, _t1, attempts=[{
+        "attempt": 1,
+        "start_ts": _fmt_ts(_t0),
+        "end_ts": _fmt_ts(_t1),
+        "duration_sec": round((_t1 - _t0).total_seconds(), 3),
+        "outcome": "success" if rank is not None else f"error: {error or 'no usable choice in response'}",
+        "confidence": confidence,
+        "probabilities": probabilities,
+    }]))
+
+    if rank is None:
+        return {
+            "model_severity_rank": 3,
+            "model_justification": "Could not get a valid JevK5 response - defaulted to rank 3 (fail-safe).",
+            "model_defaulted": True,
+            "raw_model_output_debug": decision,
+            "retrieved_context": context,
+            "rag_relevance_score": relevance_score,
+            "rule_doc_sid": ground_truth_sid,
+            "rule_doc_block": rule_doc_block,
+            "rule_doc_source": rule_doc_source,
+            "snort_priority": snort_priority,
+            "expected_new_rank_range": None,
+            "mismatch_with_snort": None,
+            "mismatch_justification": None,
+            "reported_sid": None,
+            "sid_match": None,
+            "judge_score": None,
+            "judge_reasoning": None,
+            "judge_model": None,
+            "model_confidence": confidence,
+            "model_choice_probabilities": probabilities,
+            "timings": timings,
+        }
+
+    expected = EXPECTED_RANGE.get(snort_priority)
+    mismatch = (not (expected[0] <= rank <= expected[1])) if expected is not None else None
+
+    return {
+        "model_severity_rank": rank,
+        "model_justification": (
+            "JevK5 is a decision-only model - it returns a rank + calibrated "
+            "confidence/probabilities, not a text justification."
+        ),
+        "model_defaulted": False,
+        "retrieved_context": context,
+        "rag_relevance_score": relevance_score,
+        "rule_doc_sid": ground_truth_sid,
+        "rule_doc_block": rule_doc_block,
+        "rule_doc_source": rule_doc_source,
+        "snort_priority": snort_priority,
+        "expected_new_rank_range": list(expected) if expected else None,
+        "mismatch_with_snort": mismatch,
+        "mismatch_justification": None,
+        "reported_sid": None,
+        "sid_match": None,
+        "judge_score": None,
+        "judge_reasoning": None,
+        "judge_model": None,
+        "model_confidence": confidence,
+        "model_choice_probabilities": probabilities,
+        "timings": timings,
+    }
+
+
 def judge_justification(ollama_client, payload_record: Dict,
                          context: str, rank: int, justification: str,
                          rule_doc_block: str = "",
@@ -964,6 +1083,17 @@ def rank_one_alert(ollama_client, ranking_model: str, alert_entry: Dict,
         f"retrieval below):\n{rule_doc_block}\n\n"
         if rule_doc_block else ""
     )
+
+    if ranking_model == JEVK5_MODEL_NAME:
+        snort_priority = alert_entry.get("alert", {}).get("priority")
+        try:
+            snort_priority = int(snort_priority) if snort_priority is not None else None
+        except (TypeError, ValueError):
+            pass
+        return _rank_one_alert_jevk5(
+            context, relevance_score, ground_truth_sid, rule_doc_block, rule_doc_source,
+            rule_doc_section, payload_record, snort_priority, timings,
+        )
 
     user_prompt = (
         "Rank this ONE alert 1-5 (1=critical, 5=noise) using the alert data, "
@@ -1549,7 +1679,8 @@ def build_report_markdown(processed: List[Dict], ranking_model: str) -> str:
     # specifically.
     lines = [f"# Alert Severity Ranking Report", ""]
     lines.append(f"- **Alerts processed:** {total}")
-    lines.append(f"- **Ranking model:** `{ranking_model}` (Ollama, local)")
+    model_backend = "Ollama, local" if ranking_model != JEVK5_MODEL_NAME else "JevK5 decision-readout, remote GPU"
+    lines.append(f"- **Ranking model:** `{ranking_model}` ({model_backend})")
     lines.append(f"- **Judge model:** `{JUDGE_MODEL}` (Ollama, local, independent)")
     lines.append(f"- **Repeats per alert:** {repeats}")
     # Only meaningful with 2+ runs - with 1 run there's nothing to be
@@ -1633,8 +1764,18 @@ def build_report_markdown(processed: List[Dict], ranking_model: str) -> str:
             lines.append("(no context retrieved)")
             lines.append("")
 
-        lines.append("| Run | Rank | Meaning | SID match | Judge score |")
-        lines.append("|---|---|---|---|---|")
+        # Confidence column only shown when at least one run has it (so far
+        # only jevk5-gguf's calibrated decision-readout populates it - see
+        # snort_ranking.py's JEVK5_MODEL_NAME branch in rank_one_alert; chat
+        # LLM runs leave model_confidence unset and just show "-").
+        has_confidence = any(r.get("model_confidence") is not None for r in runs)
+        header = "| Run | Rank | Meaning | SID match | Judge score |"
+        sep = "|---|---|---|---|---|"
+        if has_confidence:
+            header += " Confidence |"
+            sep += "---|"
+        lines.append(header)
+        lines.append(sep)
         for i, r in enumerate(runs, 1):
             rank = r["model_severity_rank"]
             meaning = SEVERITY_MEANINGS.get(rank, "-")
@@ -1642,12 +1783,23 @@ def build_report_markdown(processed: List[Dict], ranking_model: str) -> str:
             judge = r.get("judge_score")
             judge_str = f"{judge:.2f}" if judge is not None else "-"
             flag = " ⚠ defaulted" if r.get("model_defaulted") else ""
-            lines.append(f"| {i} | {rank}{flag} | {meaning} | {sid_match} | {judge_str} |")
+            row = f"| {i} | {rank}{flag} | {meaning} | {sid_match} | {judge_str} |"
+            if has_confidence:
+                conf = r.get("model_confidence")
+                row += f" {conf * 100:.1f}% |" if conf is not None else " - |"
+            lines.append(row)
 
         lines.append("")
         for i, r in enumerate(runs, 1):
             lines.append(f"**Run {i} justification:** {r.get('model_justification', '')}")
             lines.append("")
+            probabilities = r.get("model_choice_probabilities")
+            if probabilities:
+                prob_str = ", ".join(
+                    f"rank {k}: {v * 100:.1f}%" for k, v in sorted(probabilities.items(), key=lambda kv: int(kv[0]))
+                )
+                lines.append(f"**Run {i} confidence/probabilities:** {prob_str}")
+                lines.append("")
             if r.get("mismatch_with_snort") and r.get("mismatch_justification"):
                 expected = r.get("expected_new_rank_range")
                 expected_str = f"{expected[0]}-{expected[1]}" if expected else "?"

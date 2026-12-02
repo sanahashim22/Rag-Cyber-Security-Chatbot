@@ -1,0 +1,82 @@
+[
+  {
+    "priority": "Critical - 1",
+    "sid": 2009208,
+    "message": "ET MALWARE Possible Downadup/Conficker-C P2P encrypted traffic UDP Ping Packet (bit value 16)",
+    "jevk5_rank": "3",
+    "confidence": 0.4235703612109875,
+    "error": null
+  },
+  {
+    "priority": "Critical - 1",
+    "sid": 2030387,
+    "message": "ET EXPLOIT Possible CVE-2020-11899 Multicast out-of-bound read",
+    "jevk5_rank": "1",
+    "confidence": 0.4651924235008354,
+    "error": null
+  },
+  {
+    "priority": "Critical - 1",
+    "sid": 65537,
+    "message": "",
+    "jevk5_rank": "1",
+    "confidence": 0.913093782457491,
+    "error": null
+  },
+  {
+    "priority": "Low - 4",
+    "sid": 444,
+    "message": "(ipv4) IPv4 option set",
+    "jevk5_rank": "4",
+    "confidence": 0.5921703017854394,
+    "error": null
+  },
+  {
+    "priority": "Low - 4",
+    "sid": 51037,
+    "message": "",
+    "jevk5_rank": "4",
+    "confidence": 0.5005682051677695,
+    "error": null
+  },
+  {
+    "priority": "Low - 4",
+    "sid": 2200007,
+    "message": "SURICATA IPv4 padding required ",
+    "jevk5_rank": "4",
+    "confidence": 0.6190305620480413,
+    "error": null
+  },
+  {
+    "priority": "Low - 4",
+    "sid": 414,
+    "message": "(ipv4) IPv4 packet to broadcast dest address",
+    "jevk5_rank": "4",
+    "confidence": 0.6443746252630139,
+    "error": null
+  },
+  {
+    "priority": "Medium - 3",
+    "sid": 2002752,
+    "message": "ET INFO Reserved Internal IP Traffic",
+    "jevk5_rank": "5",
+    "confidence": 0.7740226183509812,
+    "error": null
+  },
+  {
+    "priority": "Medium - 3",
+    "sid": 2009767,
+    "message": "ET SCAN Multiple NBTStat Query Responses to External Destination, Possible Automated Windows Network Enumeration",
+    "jevk5_rank": "3",
+    "confidence": 0.5463558294501286,
+    "error": null
+  },
+  {
+    "priority": "Medium - 3",
+    "sid": 2009768,
+    "message": "ET SCAN NBTStat Query Response to External Destination, Possible Windows Network Enumeration",
+    "jevk5_rank": "3",
+    "confidence": 0.5363905774408386,
+    "error": null
+  }
+]

@@ -39,6 +39,10 @@ export interface RunDetail {
   judge_score: number | null
   judge_reasoning: string | null
   judge_model: string | null
+  // Only present for jevk5-gguf (a calibrated decision-readout, not a chat
+  // LLM) - see snort_ranking.py's JEVK5_MODEL_NAME branch in rank_one_alert.
+  model_confidence?: number | null
+  model_choice_probabilities?: Record<string, number> | null
   timings: TimingStage[]
 }
 
@@ -110,6 +114,7 @@ export interface AlertTableRow {
   ranks: number[]
   consistent: boolean
   avg_judge_score: number | null
+  confidence: number | null
 }
 
 export interface SingleRunResult {

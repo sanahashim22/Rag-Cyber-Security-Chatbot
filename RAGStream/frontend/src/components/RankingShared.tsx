@@ -39,6 +39,12 @@ export function AlertTable({ rows }: { rows: AlertTableRow[] }) {
   // to take a majority of, and it's trivially always "consistent") - just
   // show the single rank instead of those columns.
   const multiRun = nRuns > 1
+  // Only jevk5-gguf's runs ever populate confidence (its calibrated
+  // decision-readout - see snort_ranking.py's JEVK5_MODEL_NAME branch) -
+  // every other model leaves it null, so this column only appears when
+  // that model was actually used for this batch. This is the confidence
+  // FOR the majority/final rank, not an average across runs.
+  const hasConfidence = rows.some((r) => r.confidence != null)
   return (
     <div className="table-scroll">
       <table className="data-table">
@@ -59,6 +65,7 @@ export function AlertTable({ rows }: { rows: AlertTableRow[] }) {
               <th>Rank</th>
             )}
             <th>Avg Judge Score</th>
+            {hasConfidence && <th>Confidence</th>}
           </tr>
         </thead>
         <tbody>
@@ -83,6 +90,7 @@ export function AlertTable({ rows }: { rows: AlertTableRow[] }) {
                 </td>
               )}
               <td>{r.avg_judge_score ?? '-'}</td>
+              {hasConfidence && <td>{r.confidence != null ? `${(r.confidence * 100).toFixed(1)}%` : '-'}</td>}
             </tr>
           ))}
         </tbody>
@@ -252,6 +260,31 @@ export function RunDetailCard({ index, run }: { index: number; run: RunDetail })
         {SEVERITY_ICONS[rank] ?? ''} Run {index} — {rank} · judge score {run.judge_score != null ? run.judge_score.toFixed(2) : '-'}
       </div>
       <p style={{ marginTop: 10, marginBottom: 10 }}>{run.model_justification || '(no justification returned)'}</p>
+      {run.model_choice_probabilities && (
+        <div style={{ marginBottom: 10 }}>
+          <p className="small-muted" style={{ marginBottom: 6 }}>
+            JevK5 confidence: {run.model_confidence != null ? (run.model_confidence * 100).toFixed(1) + '%' : '-'}
+          </p>
+          {Object.entries(run.model_choice_probabilities)
+            .sort(([a], [b]) => Number(a) - Number(b))
+            .map(([optRank, prob]) => (
+              <div key={optRank} style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 3 }}>
+                <span style={{ width: 54, fontSize: 12 }}>{SEVERITY_ICONS[Number(optRank)] ?? ''} rank {optRank}</span>
+                <div style={{ flex: 1, background: 'rgba(255,255,255,0.08)', borderRadius: 4, height: 8 }}>
+                  <div
+                    style={{
+                      width: `${(prob * 100).toFixed(1)}%`,
+                      background: SEVERITY_COLORS[Number(optRank)],
+                      height: 8,
+                      borderRadius: 4,
+                    }}
+                  />
+                </div>
+                <span style={{ width: 46, fontSize: 12, textAlign: 'right' }}>{(prob * 100).toFixed(1)}%</span>
+              </div>
+            ))}
+        </div>
+      )}
       {run.mismatch_with_snort && run.mismatch_justification && (
         <Callout kind="warn" style={{ marginBottom: 10 }}>
           ⚠️ Disagrees with reported priority

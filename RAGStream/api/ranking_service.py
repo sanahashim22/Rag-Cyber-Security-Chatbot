@@ -30,8 +30,11 @@ RANKING_MODELS = ["llama3.2", "qwen2.5:1.5b", "phi4-mini", "gemma4:e2b"]
 # Selectable only in the Single-Model dropdown, not in the fixed 4-Model
 # Comparison sweep (which always runs exactly RANKING_MODELS) - gpt-oss:20b
 # is heavier/slower, so it's opt-in per alert batch rather than run on every
-# comparison automatically.
-SINGLE_MODEL_EXTRA_MODELS = ["gpt-oss:20b"]
+# comparison automatically. jevk5-gguf is a different kind of model entirely
+# (a calibrated decision-readout, not a chat LLM - see snort_ranking.py's
+# JEVK5_MODEL_NAME branch in rank_one_alert) and needs JEV_HOST/JEV_TOKEN
+# pointed at a running Colab tunnel, so it's opt-in too.
+SINGLE_MODEL_EXTRA_MODELS = ["gpt-oss:20b", snort_ranking.JEVK5_MODEL_NAME]
 SINGLE_MODEL_MODELS = RANKING_MODELS + SINGLE_MODEL_EXTRA_MODELS
 
 # Alerts beyond this count require the frontend to ask "how many do you want
@@ -71,6 +74,21 @@ def build_alert_table(processed: List[Dict]) -> List[Dict]:
         alert = item["alert_entry"].get("alert", {}) or {}
         judge_scores = [r.get("judge_score") for r in item["runs"] if r.get("judge_score") is not None]
         avg_judge = (sum(judge_scores) / len(judge_scores)) if judge_scores else None
+        majority_rank = mode_rank(item["ranks"])
+        # Only jevk5-gguf's runs ever have model_confidence set (its
+        # calibrated decision-readout, see snort_ranking.py's
+        # JEVK5_MODEL_NAME branch) - every other model leaves this None, so
+        # the frontend table only shows the column when it's actually there.
+        # This is the confidence FOR the majority/final rank specifically
+        # (not averaged across runs) - with repeats > 1, JevK5 is fully
+        # deterministic so every run already agrees anyway, but picking the
+        # majority-rank run's own confidence (rather than averaging across
+        # runs) is the semantically correct value either way.
+        confidence = next(
+            (r.get("model_confidence") for r in item["runs"]
+             if r.get("model_severity_rank") == majority_rank and r.get("model_confidence") is not None),
+            None,
+        )
         rows.append(
             {
                 "alert_id": item["alert_entry"].get("alert_id", "?"),
@@ -78,10 +96,11 @@ def build_alert_table(processed: List[Dict]) -> List[Dict]:
                 "alert_message": alert.get("alert_message", "(no message)"),
                 "actual_ranking": alert.get("priority", "?"),
                 "sid": alert.get("sid", "?"),
-                "majority_rank": mode_rank(item["ranks"]),
+                "majority_rank": majority_rank,
                 "ranks": item["ranks"],
                 "consistent": item["consistent"],
                 "avg_judge_score": round(avg_judge, 2) if avg_judge is not None else None,
+                "confidence": round(confidence, 3) if confidence is not None else None,
             }
         )
     return rows
