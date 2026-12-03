@@ -73,55 +73,35 @@ function MatchBadge({ same }: { same: boolean }) {
   return <span className={`match-badge ${same ? 'same' : 'different'}`}>{same ? 'Same' : 'Different'}</span>
 }
 
-/** How many of a group's alerts got each numeric rank (unparseable ranks
- * are counted under "?"). */
-function rankCounts(values: unknown[]): Map<string, number> {
-  const counts = new Map<string, number>()
-  for (const v of values) {
-    const n = actualRankNumber(v)
-    const k = n === null ? '?' : String(n)
-    counts.set(k, (counts.get(k) ?? 0) + 1)
-  }
-  return counts
+/** The same text the on-screen chips show, one rank per line inside the
+ * cell ("10 alerts: rank 4"). Only ranks that occur are listed. */
+function distributionText(values: unknown[]): string {
+  return distribution(values)
+    .map(([rank, n]) => `${n} ${n === 1 ? 'alert' : 'alerts'}: rank ${rank}`)
+    .join('\n')
 }
 
-/** Spreadsheet layout for the download: a group header row ("Actual
- * ranking", then each model) spanning one column per rank, with each
- * group's count for that rank directly underneath. Only ranks that
- * actually occur get a column. */
+/** Spreadsheet layout for the download: the same columns as the table on
+ * screen, with each ranking cell listing only the ranks that occur. */
 function buildGrid(groups: Group[], base: AlertTableRow[], columns: AnalysisColumn[]) {
   const multi = columns.length > 1
-  const actualCounts = groups.map((g) => rankCounts(g.indexes.map((i) => base[i]?.actual_ranking)))
-  const modelCounts = columns.map((c) => groups.map((g) => rankCounts(g.indexes.map((i) => c.rows[i]?.majority_rank))))
-
-  const rankKeys = new Set<string>()
-  for (const m of [...actualCounts, ...modelCounts.flat()]) for (const k of m.keys()) rankKeys.add(k)
-  const ranks = [...rankKeys].sort((a, b) => (a === '?' ? 1 : b === '?' ? -1 : Number(a) - Number(b)))
-  const rankName = (r: string) => (r === '?' ? 'Unknown' : `Rank ${r}`)
-
-  const header_groups = [
-    { label: '', span: 3 },
-    { label: 'Actual ranking', span: ranks.length },
-    ...columns.map((c) => ({ label: multi ? c.label : `Model ranking (${c.label})`, span: ranks.length })),
-    { label: 'Actual vs model', span: columns.length },
-  ]
   const headers = [
     'Alert name',
     'SID',
     'Alerts',
-    ...ranks.map(rankName),
-    ...columns.flatMap(() => ranks.map(rankName)),
-    ...columns.map((c) => (multi ? c.label : 'Result')),
+    'Actual ranking',
+    ...columns.map((c) => (multi ? c.label : `Model ranking (${c.label})`)),
+    ...columns.map((c) => (multi ? `Actual vs ${c.label}` : 'Actual vs model')),
   ]
-  const rows = groups.map((g, gi) => [
+  const rows = groups.map((g) => [
     g.name,
     /^\d+$/.test(g.sid) ? Number(g.sid) : g.sid,
     g.indexes.length,
-    ...ranks.map((r) => actualCounts[gi].get(r) ?? 0),
-    ...columns.flatMap((_, ci) => ranks.map((r) => modelCounts[ci][gi].get(r) ?? 0)),
+    distributionText(g.indexes.map((i) => base[i]?.actual_ranking)),
+    ...columns.map((c) => distributionText(g.indexes.map((i) => c.rows[i]?.majority_rank))),
     ...columns.map((c) => (allSame(g.indexes, base, c.rows) ? 'Same' : 'Different')),
   ])
-  return { header_groups, headers, rows }
+  return { header_groups: [], headers, rows }
 }
 
 export function AlertTypeAnalysis({ columns, filename }: { columns: AnalysisColumn[]; filename: string }) {

@@ -536,10 +536,14 @@ def build_table_excel(title: str, sheet_name: str, header_groups: List[Dict],
                 cell.fill = PatternFill("solid", fgColor="FFFFC7CE")
                 cell.font = Font(bold=True, color="FF9C0006")
                 cell.alignment = center
+        lines = max([str(v).count("\n") + 1 for v in row] or [1])
+        if lines > 1:
+            ws.row_dimensions[r].height = 15 * lines + 3
         r += 1
 
     for c, h in enumerate(headers, 1):
-        longest = max([len(str(h))] + [len(str(row[c - 1])) for row in rows if len(row) >= c])
+        cells = [str(h)] + [str(row[c - 1]) for row in rows if len(row) >= c]
+        longest = max(len(line) for v in cells for line in v.split("\n"))
         ws.column_dimensions[get_column_letter(c)].width = min(max(longest + 2, 8), 60 if c == 1 else 22)
     ws.freeze_panes = ws.cell(row=header_row + 1, column=2)
 
