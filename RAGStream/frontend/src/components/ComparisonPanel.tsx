@@ -155,10 +155,11 @@ export function ComparisonPanel({
               </p>
 
               <SectionLabel>Per-alert comparison</SectionLabel>
-              <div className="table-scroll">
+              <div className="table-scroll tall">
                 <table className="data-table">
                   <thead>
                     <tr>
+                      <th>#</th>
                       <th>Alert ID</th>
                       <th>Source</th>
                       <th>Alert Message</th>
@@ -172,6 +173,7 @@ export function ComparisonPanel({
                   <tbody>
                     {result.comparison_rows.map((row, i) => (
                       <tr key={i}>
+                        <td className="row-num">{i + 1}</td>
                         <td>{row.alert_id}</td>
                         <td>{row.source}</td>
                         <td style={{ minWidth: 220 }}>{row.alert_message}</td>

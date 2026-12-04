@@ -70,10 +70,12 @@ export function AlertTable({ rows }: { rows: AlertTableRow[] }) {
   // FOR the majority/final rank, not an average across runs.
   const hasConfidence = rows.some((r) => r.confidence != null)
   return (
-    <div className="table-scroll">
+    <>
+    <div className="table-scroll tall">
       <table className="data-table">
         <thead>
           <tr>
+            <th>#</th>
             <th>Alert ID</th>
             <th>Source</th>
             <th>Alert Message</th>
@@ -95,6 +97,7 @@ export function AlertTable({ rows }: { rows: AlertTableRow[] }) {
         <tbody>
           {rows.map((r, i) => (
             <tr key={i}>
+              <td className="row-num">{i + 1}</td>
               <td>{r.alert_id}</td>
               <td>{r.source}</td>
               <td style={{ minWidth: 240 }}>{r.alert_message}</td>
@@ -120,6 +123,11 @@ export function AlertTable({ rows }: { rows: AlertTableRow[] }) {
         </tbody>
       </table>
     </div>
+    <p className="small-muted table-count">
+      {rows.length} alerts - scroll inside the table to see them all. Alert IDs restart from 1 for each source
+      (Snort / Suricata), so # is the running count.
+    </p>
+    </>
   )
 }
 

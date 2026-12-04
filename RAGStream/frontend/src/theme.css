@@ -244,6 +244,14 @@ a { color: var(--accent-blue); }
 .run-card p { margin: 0 0 8px 0; }
 
 .table-scroll { overflow-x: auto; border-radius: 14px; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18); }
+/* Long per-alert tables scroll inside their own box with the header row
+   pinned, instead of stretching the whole page. The table's own
+   overflow:hidden would break position:sticky, so it is lifted here. */
+.table-scroll.tall { max-height: 70vh; overflow: auto; border: 1px solid var(--border-card); }
+.table-scroll.tall table.data-table { overflow: visible; border: none; }
+.table-scroll.tall table.data-table th { position: sticky; top: 0; z-index: 2; }
+.row-num { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.table-count { margin: 6px 0 0 0; }
 .chart-box { margin: 14px 0 24px 0; overflow-x: auto; border: 1px solid var(--border-card); border-radius: 14px; padding: 16px 18px 6px 6px; background: rgba(255, 255, 255, 0.015); }
 table.data-table { border: 1px solid var(--border-card); border-radius: 14px; border-collapse: separate; border-spacing: 0; width: 100%; overflow: hidden; font-size: 14px; }
 table.data-table th {
