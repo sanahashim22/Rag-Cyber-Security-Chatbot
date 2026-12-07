@@ -13,7 +13,7 @@ import type {
 } from '../api/types'
 import { SEVERITY_COLORS, SEVERITY_ICONS } from '../constants'
 import { downloadBlob } from '../api/client'
-import { Callout, Expander, MetricCard, MetricGrid, SectionLabel, RuleCard, formatDuration, severityRankColor } from './Common'
+import { Callout, Expander, MetricCard, MetricGrid, SectionLabel, RuleCard, formatDuration, formatDurationPrecise, severityRankColor } from './Common'
 
 const STAGE_LABELS: Record<string, string> = {
   rag_retrieval: 'RAG retrieval (NIST/ISO chunks)',
@@ -431,10 +431,10 @@ function AttemptsTable({ attempts }: { attempts: TimingAttempt[] }) {
               <td>{a.attempt}</td>
               <td>{a.start_ts}</td>
               <td>{a.end_ts}</td>
-              <td>{formatDuration(a.duration_sec)}</td>
-              {hasKaggle && <td style={{ color: KAGGLE_COLOR }}>{a.kaggle_sec != null ? formatDuration(a.kaggle_sec) : '-'}</td>}
-              {hasNetwork && <td style={{ color: NETWORK_COLOR }}>{a.network_sec != null ? formatDuration(a.network_sec) : '-'}</td>}
-              {hasKaggle && <td>{a.local_sec != null ? formatDuration(a.local_sec) : '-'}</td>}
+              <td>{a.kaggle_sec != null ? formatDurationPrecise(a.duration_sec) : formatDuration(a.duration_sec)}</td>
+              {hasKaggle && <td style={{ color: KAGGLE_COLOR }}>{a.kaggle_sec != null ? formatDurationPrecise(a.kaggle_sec) : '-'}</td>}
+              {hasNetwork && <td style={{ color: NETWORK_COLOR }}>{a.network_sec != null ? formatDurationPrecise(a.network_sec) : '-'}</td>}
+              {hasKaggle && <td>{a.local_sec != null ? formatDurationPrecise(a.local_sec) : '-'}</td>}
               <td>{a.model_load_sec ? formatDuration(a.model_load_sec) : '-'}</td>
               <td>{a.prompt_tokens != null ? String(a.prompt_tokens) : '-'}</td>
               <td>{a.prompt_eval_sec != null ? formatDuration(a.prompt_eval_sec) : '-'}</td>
@@ -468,7 +468,7 @@ function StageTable({ stageList }: { stageList: TimingStage[] }) {
                   <td>{STAGE_LABELS[s.stage] ?? s.stage}</td>
                   <td>{s.start_ts}</td>
                   <td>{s.end_ts}</td>
-                  <td>{formatDuration(s.duration_sec)}</td>
+                  <td>{s.kaggle_sec != null ? formatDurationPrecise(s.duration_sec) : formatDuration(s.duration_sec)}</td>
                 </tr>
                 {s.kaggle_sec != null && (
                   <>
@@ -476,21 +476,21 @@ function StageTable({ stageList }: { stageList: TimingStage[] }) {
                       <td style={{ color: KAGGLE_COLOR }}>↳ Kaggle GPU (JevK5)</td>
                       <td />
                       <td />
-                      <td style={{ color: KAGGLE_COLOR }}>{formatDuration(s.kaggle_sec)}</td>
+                      <td style={{ color: KAGGLE_COLOR }}>{formatDurationPrecise(s.kaggle_sec)}</td>
                     </tr>
                     {s.network_sec != null && (
                       <tr className="timing-subrow">
                         <td style={{ color: NETWORK_COLOR }}>↳ Network (internet + tunnel)</td>
                         <td />
                         <td />
-                        <td style={{ color: NETWORK_COLOR }}>{formatDuration(s.network_sec)}</td>
+                        <td style={{ color: NETWORK_COLOR }}>{formatDurationPrecise(s.network_sec)}</td>
                       </tr>
                     )}
                     <tr className="timing-subrow">
                       <td>{s.network_sec != null ? '↳ Local system' : '↳ Local system + network'}</td>
                       <td />
                       <td />
-                      <td>{formatDuration(s.local_sec ?? 0)}</td>
+                      <td>{formatDurationPrecise(s.local_sec ?? 0)}</td>
                     </tr>
                   </>
                 )}
@@ -620,20 +620,20 @@ export function TimingView({
         <MetricCard label="Total batch time" value={formatDuration(totalDuration)} accent="blue" />
         <MetricCard label="Avg time / alert" value={formatDuration(avgDuration)} accent="purple" />
         <MetricCard label="Alerts timed" value={processed.length} accent="green" />
-        {kaggleSplit && <MetricCard label="Kaggle GPU time (JevK5)" value={formatDuration(kaggleSplit.kaggle)} accent={KAGGLE_COLOR} />}
+        {kaggleSplit && <MetricCard label="Kaggle GPU time (JevK5)" value={formatDurationPrecise(kaggleSplit.kaggle)} accent={KAGGLE_COLOR} />}
         {kaggleSplit && (
           <MetricCard
             label="Local + network time"
             accent="orange"
             value={
               kaggleSplit.network == null ? (
-                formatDuration(kaggleSplit.local)
+                formatDurationPrecise(kaggleSplit.local)
               ) : (
                 <>
-                  {formatDuration(kaggleSplit.local + kaggleSplit.network)}
+                  {formatDurationPrecise(r2(kaggleSplit.local) + r2(kaggleSplit.network))}
                   <div className="metric-split">
-                    <span style={{ color: NETWORK_COLOR }}>● Network: {formatDuration(kaggleSplit.network)}</span>
-                    <span style={{ color: LOCAL_COLOR }}>● Local: {formatDuration(kaggleSplit.local)}</span>
+                    <span style={{ color: NETWORK_COLOR }}>● Network: {formatDurationPrecise(r2(kaggleSplit.network))}</span>
+                    <span style={{ color: LOCAL_COLOR }}>● Local: {formatDurationPrecise(r2(kaggleSplit.local))}</span>
                   </div>
                 </>
               )

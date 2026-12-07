@@ -212,6 +212,21 @@ def format_duration(seconds: Any) -> str:
     return f"{minutes} min {secs:.0f} sec"
 
 
+def format_duration_precise(seconds: Any) -> str:
+    """Two-decimal version for the Kaggle / network / local split, whose
+    parts are often hundredths of a second and should visibly add up."""
+    if seconds is None:
+        return "-"
+    try:
+        total = float(seconds)
+    except (TypeError, ValueError):
+        return "-"
+    if total < 60:
+        return f"{total:.2f} sec"
+    minutes = int(total // 60)
+    return f"{minutes} min {total - minutes * 60:.2f} sec"
+
+
 def timing_stage_totals(processed: List[Dict]) -> Dict[str, float]:
     totals: Dict[str, float] = {}
     for item in processed:
@@ -249,12 +264,12 @@ def kaggle_split_totals(processed: List[Dict]) -> Optional[Dict[str, float]]:
 
 
 def _split_lines(kaggle, local, network, indent: str) -> List[str]:
-    lines = [f"{indent}- Kaggle GPU (JevK5):          {format_duration(kaggle)}"]
+    lines = [f"{indent}- Kaggle GPU (JevK5):          {format_duration_precise(kaggle)}"]
     if network is not None:
-        lines.append(f"{indent}- Network (internet + tunnel): {format_duration(network)}")
-        lines.append(f"{indent}- Local system:               {format_duration(local)}")
+        lines.append(f"{indent}- Network (internet + tunnel): {format_duration_precise(network)}")
+        lines.append(f"{indent}- Local system:               {format_duration_precise(local)}")
     else:
-        lines.append(f"{indent}- Local system + network:     {format_duration(local)}")
+        lines.append(f"{indent}- Local system + network:     {format_duration_precise(local)}")
     return lines
 
 

@@ -142,6 +142,16 @@ export function formatDuration(seconds: number | null | undefined): string {
   return `${minutes} min ${secs.toFixed(0)} sec`
 }
 
+/** Two-decimal version, for the Kaggle / network / local split, where
+ * parts are often a few hundredths of a second and must visibly add up. */
+export function formatDurationPrecise(seconds: number | null | undefined): string {
+  if (seconds == null) return '-'
+  if (seconds < 60) return `${seconds.toFixed(2)} sec`
+  const minutes = Math.floor(seconds / 60)
+  const secs = seconds - minutes * 60
+  return `${minutes} min ${secs.toFixed(2)} sec`
+}
+
 export function Tabs({
   tabs,
   active,
