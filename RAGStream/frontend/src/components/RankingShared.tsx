@@ -31,6 +31,8 @@ const STAGE_ORDER = Object.keys(STAGE_LABELS)
 const KAGGLE_COLOR = '#20beff'
 const NETWORK_COLOR = '#a371f7'
 const LOCAL_COLOR = SEVERITY_COLORS[1]
+// Plain bar for stages that have no Kaggle split (RAG retrieval etc.).
+const OTHER_STAGE_COLOR = '#768390'
 
 /** network is null for older runs, whose local_sec still includes network. */
 function kaggleSplitTotals(processed: ProcessedAlert[]): { kaggle: number; local: number; network: number | null } | null {
@@ -578,14 +580,26 @@ export function TimingView({
 
   const kaggleSplit = kaggleSplitTotals(processed)
   const r2 = (n: number) => Math.round(n * 100) / 100
+  const hasNetwork = kaggleSplit?.network != null
+  // Only the ranking call has a Kaggle / network / local split. Every other
+  // stage (RAG retrieval, rule doc lookup, ...) gets a single plain "Time"
+  // bar, and null (not 0) for the split keys so the tooltip leaves them out.
   const chartData = STAGE_ORDER.filter((s) => totals[s] != null).map((s) => {
     const seconds = r2(totals[s])
-    const split = s === 'ranking_llm_call' && kaggleSplit
-    const kaggle = split ? r2(kaggleSplit.kaggle) : 0
-    const network = split && kaggleSplit.network != null ? r2(kaggleSplit.network) : 0
-    return { stage: STAGE_LABELS[s], seconds, kaggle, network, local: r2(Math.max(seconds - kaggle - network, 0)) }
+    if (s === 'ranking_llm_call' && kaggleSplit) {
+      const kaggle = r2(kaggleSplit.kaggle)
+      const network = hasNetwork ? r2(kaggleSplit.network ?? 0) : null
+      return {
+        stage: STAGE_LABELS[s], seconds, kaggle, network,
+        local: r2(Math.max(seconds - kaggle - (network ?? 0), 0)),
+        other: null, splitLabel: seconds, otherLabel: null,
+      }
+    }
+    return {
+      stage: STAGE_LABELS[s], seconds, kaggle: null, network: null, local: null,
+      other: seconds, splitLabel: null, otherLabel: seconds,
+    }
   })
-  const hasNetwork = kaggleSplit?.network != null
 
   return (
     <>
@@ -604,13 +618,19 @@ export function TimingView({
           <Tooltip contentStyle={{ background: '#111826', border: '1px solid #27354a' }} formatter={(v: number, name: string) => [`${v}s`, name]} />
           {kaggleSplit && <Bar dataKey="kaggle" stackId="t" name="Kaggle GPU (JevK5)" fill={KAGGLE_COLOR} />}
           {hasNetwork && <Bar dataKey="network" stackId="t" name="Network (internet + tunnel)" fill={NETWORK_COLOR} />}
+          {kaggleSplit && (
+            <Bar dataKey="local" stackId="t" name={hasNetwork ? 'Local system' : 'Local system + network'} fill={LOCAL_COLOR}>
+              <LabelList dataKey="splitLabel" position="right" formatter={(v: number) => `${v}s`} fill="#c9d1d9" fontSize={12} />
+            </Bar>
+          )}
           <Bar
-            dataKey="local"
+            dataKey="other"
             stackId="t"
-            name={!kaggleSplit ? 'Seconds' : hasNetwork ? 'Local system' : 'Local system + network'}
-            fill={LOCAL_COLOR}
+            name={kaggleSplit ? 'Time' : 'Seconds'}
+            fill={kaggleSplit ? OTHER_STAGE_COLOR : LOCAL_COLOR}
+            legendType={kaggleSplit ? 'none' : undefined}
           >
-            <LabelList dataKey="seconds" position="right" formatter={(v: number) => `${v}s`} fill="#c9d1d9" fontSize={12} />
+            <LabelList dataKey="otherLabel" position="right" formatter={(v: number) => `${v}s`} fill="#c9d1d9" fontSize={12} />
           </Bar>
           {kaggleSplit && <Legend wrapperStyle={{ fontSize: 12 }} />}
         </BarChart>
