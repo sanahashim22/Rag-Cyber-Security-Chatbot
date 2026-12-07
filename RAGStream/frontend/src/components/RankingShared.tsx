@@ -31,6 +31,12 @@ const STAGE_ORDER = Object.keys(STAGE_LABELS)
 const KAGGLE_COLOR = '#20beff'
 const NETWORK_COLOR = '#a371f7'
 const LOCAL_COLOR = SEVERITY_COLORS[1]
+// Compact hover box shared by the charts.
+const TOOLTIP_STYLE = {
+  contentStyle: { background: '#111826', border: '1px solid #27354a', borderRadius: 8, padding: '6px 10px', fontSize: 12 },
+  labelStyle: { fontSize: 12, fontWeight: 650, marginBottom: 2 },
+  itemStyle: { fontSize: 11.5, padding: 0, lineHeight: 1.5 },
+}
 // Plain bar for stages that have no Kaggle split (RAG retrieval etc.).
 const OTHER_STAGE_COLOR = '#768390'
 
@@ -226,7 +232,7 @@ export function RankingOverview({
           <CartesianGrid strokeDasharray="3 3" stroke="#27354a" />
           <XAxis dataKey="rank" stroke="#8b949e" />
           <YAxis stroke="#8b949e" allowDecimals={false} />
-          <Tooltip contentStyle={{ background: '#111826', border: '1px solid #27354a' }} />
+          <Tooltip {...TOOLTIP_STYLE} />
           <Bar dataKey="count" fill={SEVERITY_COLORS[1]} name="# judgments" />
         </BarChart>
       </div>
@@ -615,7 +621,7 @@ export function TimingView({
           <CartesianGrid strokeDasharray="3 3" stroke="#27354a" />
           <XAxis type="number" stroke="#8b949e" />
           <YAxis type="category" dataKey="stage" width={220} stroke="#8b949e" />
-          <Tooltip contentStyle={{ background: '#111826', border: '1px solid #27354a' }} formatter={(v: number, name: string) => [`${v}s`, name]} />
+          <Tooltip {...TOOLTIP_STYLE} formatter={(v: number, name: string) => [`${v}s`, name]} />
           {kaggleSplit && <Bar dataKey="kaggle" stackId="t" name="Kaggle GPU (JevK5)" fill={KAGGLE_COLOR} />}
           {hasNetwork && <Bar dataKey="network" stackId="t" name="Network (internet + tunnel)" fill={NETWORK_COLOR} />}
           {kaggleSplit && (
