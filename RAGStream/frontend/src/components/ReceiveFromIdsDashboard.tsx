@@ -1,18 +1,17 @@
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { api } from '../api/client'
-import { Callout, Expander } from './Common'
+import { Callout } from './Common'
 import { AlertInputsStatus } from './AlertInputsStatus'
 
 export function ReceiveFromIdsDashboard({
   baseUrl,
   token,
-  collapseSignal,
 }: {
-  // Connection details are edited in the ⋮ settings menu.
+  // Shown as a section of the ⋮ settings menu, under the connection
+  // fields that supply baseUrl / token.
   baseUrl: string
   token: string
-  collapseSignal?: number
 }) {
   const [mode, setMode] = useState<'window' | 'last_n'>('window')
   const [window, setWindowLen] = useState('5 minutes')
@@ -42,7 +41,8 @@ export function ReceiveFromIdsDashboard({
   })
 
   return (
-    <Expander title="📥 Receive from IDS-Dashboard" collapseSignal={collapseSignal}>
+    <>
+      <div className="info-card-title">📥 Receive from IDS-Dashboard</div>
       <AlertInputsStatus />
       <div className="ids-pull-row">
         <div>
@@ -86,6 +86,6 @@ export function ReceiveFromIdsDashboard({
       </div>
 
       {message && <Callout kind={message.ok ? 'success' : 'error'}>{message.text}</Callout>}
-    </Expander>
+    </>
   )
 }

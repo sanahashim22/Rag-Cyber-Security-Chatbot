@@ -99,6 +99,8 @@ a { color: var(--accent-blue); }
   padding: 18px 20px;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
   z-index: 50;
+  max-height: calc(100vh - 110px);
+  overflow-y: auto;
 }
 .settings-menu-panel .info-card-title:not(:first-child) { margin-top: 16px; }
 /* Smaller text inside the settings dropdown (Ollama target + severity scale) */
@@ -345,6 +347,14 @@ select option { padding: 8px 10px; }
 
 /* Receive-from-IDS box: every control on one row that fills the width,
    wrapping only on narrow screens. */
+.settings-ids-pull { margin-top: 16px; }
+.settings-ids-pull .ids-pull-row { flex-direction: column; align-items: stretch; gap: 8px; margin-top: 8px; }
+.settings-ids-pull .ids-pull-row .field-label { font-size: 12px; margin-bottom: 4px; }
+.settings-ids-pull .ids-pull-row select,
+.settings-ids-pull .ids-pull-row input { width: 100%; box-sizing: border-box; height: 34px; font-size: 12.5px; }
+.settings-ids-pull .ids-pull-row .ids-mode { height: auto; }
+.settings-ids-pull .ids-pull-row button { height: 36px; width: 100%; font-size: 13px; }
+.settings-ids-pull .alert-inputs-status, .settings-ids-pull .callout { font-size: 12px; }
 .settings-fields { display: flex; flex-direction: column; gap: 8px; margin-bottom: 4px; }
 .settings-fields label { display: block; }
 .settings-fields .field-label { font-size: 12px; margin-bottom: 4px; }

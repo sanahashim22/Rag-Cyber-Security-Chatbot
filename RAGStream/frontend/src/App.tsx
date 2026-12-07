@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { api } from './api/client'
 import { Header } from './components/Header'
-import { ReceiveFromIdsDashboard } from './components/ReceiveFromIdsDashboard'
 import { ALL_FILES_CHOICE, FileDropdown } from './components/FileSelector'
 import { Callout } from './components/Common'
 import { SingleModelPanel } from './components/SingleModelPanel'
@@ -22,7 +21,7 @@ export default function App() {
   const [fileChoice, setFileChoice] = useState(ALL_FILES_CHOICE)
   const [anyBusy, setBusy] = useState(false)
 
-  // Close the input boxes (Receive from IDS / file picker) whenever a
+  // Close the input boxes (file picker, ranking options) whenever a
   // ranking run starts or finishes, so the results get the screen space.
   const [collapseSignal, setCollapseSignal] = useState(0)
   const prevBusy = useRef(anyBusy)
@@ -63,10 +62,14 @@ export default function App() {
       <div className="app-main">
         <Header meta={meta} idsBaseUrl={idsBaseUrl} idsToken={idsToken} onIdsChange={setIds} />
 
-        <ReceiveFromIdsDashboard baseUrl={idsBaseUrl} token={idsToken} collapseSignal={collapseSignal} />
-
         {scan.file_summaries.length === 0 ? (
-          <ChatWidget model={chatModel} busy={anyBusy} />
+          <>
+            <Callout kind="info">
+              No alert files yet. Open ⋮ (top right) → 📥 Receive from IDS-Dashboard to pull alerts, or drop a file into{' '}
+              <code>alert_inputs/</code>.
+            </Callout>
+            <ChatWidget model={chatModel} busy={anyBusy} />
+          </>
         ) : (
           <>
             <FileDropdown scan={scan} value={fileChoice} onChange={setFileChoice} collapseSignal={collapseSignal} />

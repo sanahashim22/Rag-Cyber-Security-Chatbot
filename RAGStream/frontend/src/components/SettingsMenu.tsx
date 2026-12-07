@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { MetaInfo } from '../api/types'
 import { SeverityLegend } from './Common'
 import { IntelDbPanel } from './IntelDbPanel'
+import { ReceiveFromIdsDashboard } from './ReceiveFromIdsDashboard'
 
 export function SettingsMenu({
   meta,
@@ -52,6 +53,9 @@ export function SettingsMenu({
               <span className="field-label">API token</span>
               <input type="password" value={idsToken} onChange={(e) => onIdsChange(idsBaseUrl, e.target.value)} />
             </label>
+          </div>
+          <div className="settings-ids-pull">
+            <ReceiveFromIdsDashboard baseUrl={idsBaseUrl} token={idsToken} />
           </div>
           <IntelDbPanel baseUrl={idsBaseUrl} token={idsToken} />
           {!meta ? (
