@@ -124,7 +124,30 @@ a { color: var(--accent-blue); }
 .settings-section.tone-pull { --section-tone: #3fb950; }
 .settings-section.tone-file { --section-tone: #d29922; }
 .settings-section.tone-db { --section-tone: #58a6ff; }
-.settings-file-select { width: 100%; box-sizing: border-box; height: 32px; padding: 4px 8px; font-size: 12.5px; }
+.file-pick { width: 100%; }
+.file-pick button { all: unset; box-sizing: border-box; cursor: pointer; }
+.file-pick .file-pick-current {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%;
+  min-height: 32px; padding: 6px 10px; border: 1px solid var(--border-card); border-radius: 8px;
+  background: rgba(0, 0, 0, 0.25); font-size: 12.5px; line-height: 1.35; color: var(--text-strong);
+}
+.file-pick .file-pick-current:hover, .file-pick .file-pick-current:focus-visible { border-color: var(--section-tone); }
+/* Long names wrap onto (at most) two lines instead of running off. */
+.file-pick .file-pick-text {
+  flex: 1; min-width: 0; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.file-pick .file-pick-caret { flex: none; color: var(--text-muted); }
+.file-pick .file-pick-list {
+  list-style: none; margin: 6px 0 0 0; padding: 4px; max-height: 220px; overflow-y: auto;
+  border: 1px solid var(--border-card); border-radius: 8px; background: #0d1420;
+}
+.file-pick .file-pick-option {
+  display: block; width: 100%; padding: 6px 8px; border-radius: 6px;
+  font-size: 12.5px; line-height: 1.35; color: var(--text); white-space: normal; overflow-wrap: anywhere;
+}
+.file-pick .file-pick-option:hover, .file-pick .file-pick-option:focus-visible { background: rgba(255, 255, 255, 0.06); }
+.file-pick .file-pick-option.selected { color: var(--section-tone); font-weight: 650; background: color-mix(in srgb, var(--section-tone) 12%, transparent); }
 .settings-section.tone-info { --section-tone: #8b949e; }
 .settings-section.tone-info .info-card-title { color: var(--text-strong); }
 .intel-status { margin: 0 0 10px 0; font-size: 13px; color: var(--text-muted); }

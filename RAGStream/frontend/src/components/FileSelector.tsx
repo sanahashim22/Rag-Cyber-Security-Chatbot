@@ -5,7 +5,10 @@ const ALL_FILES_CHOICE = 'All files (combined)'
 
 export { ALL_FILES_CHOICE }
 
-/** File picker, shown as a section of the ⋮ settings menu. */
+/** File picker, shown as a section of the ⋮ settings menu. A custom
+ * list instead of a native <select>: the browser draws a native option
+ * list outside the menu and on one line, so long file names spilled past
+ * the panel. This one opens inside the card and wraps names over lines. */
 export function FileDropdown({
   scan,
   value,
@@ -15,22 +18,54 @@ export function FileDropdown({
   value: string
   onChange: (v: string) => void
 }) {
+  const [open, setOpen] = useState(false)
+  const files = scan?.file_summaries ?? []
+  const options = [
+    { value: ALL_FILES_CHOICE, label: ALL_FILES_CHOICE },
+    ...files.map((f) => ({ value: f.name, label: `${f.name} (${f.count})` })),
+  ]
+  const current = options.find((o) => o.value === value)?.label ?? value
+
   return (
     <>
       <div className="info-card-title">📄 Which file do you want to rank?</div>
-      {!scan || scan.file_summaries.length === 0 ? (
+      {files.length === 0 ? (
         <p className="small-muted" style={{ margin: 0 }}>
           No alert files yet - pull some above.
         </p>
       ) : (
-        <select className="settings-file-select" value={value} onChange={(e) => onChange(e.target.value)}>
-          <option value={ALL_FILES_CHOICE}>{ALL_FILES_CHOICE}</option>
-          {scan.file_summaries.map((f) => (
-            <option key={f.name} value={f.name}>
-              {f.name} ({f.count})
-            </option>
-          ))}
-        </select>
+        <div className="file-pick">
+          <button
+            type="button"
+            className="file-pick-current"
+            onClick={() => setOpen((v) => !v)}
+            aria-haspopup="listbox"
+            aria-expanded={open}
+          >
+            <span className="file-pick-text">{current}</span>
+            <span className="file-pick-caret">{open ? '▴' : '▾'}</span>
+          </button>
+          {open && (
+            <ul className="file-pick-list" role="listbox">
+              {options.map((o) => (
+                <li key={o.value}>
+                  <button
+                    type="button"
+                    role="option"
+                    aria-selected={o.value === value}
+                    className={`file-pick-option${o.value === value ? ' selected' : ''}`}
+                    onClick={() => {
+                      onChange(o.value)
+                      setOpen(false)
+                    }}
+                  >
+                    {o.label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       )}
     </>
   )
