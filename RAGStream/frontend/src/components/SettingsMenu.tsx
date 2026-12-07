@@ -1,17 +1,24 @@
 import { useEffect, useRef, useState } from 'react'
-import type { MetaInfo } from '../api/types'
+import type { MetaInfo, ScanResult } from '../api/types'
 import { SeverityLegend } from './Common'
 import { IntelDbPanel } from './IntelDbPanel'
 import { ReceiveFromIdsDashboard } from './ReceiveFromIdsDashboard'
+import { FileDropdown } from './FileSelector'
 
 export function SettingsMenu({
   meta,
   idsBaseUrl,
   idsToken,
+  scan,
+  fileChoice,
+  onFileChange,
 }: {
   meta: MetaInfo | undefined
   idsBaseUrl: string
   idsToken: string
+  scan?: ScanResult
+  fileChoice: string
+  onFileChange: (v: string) => void
 }) {
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
@@ -45,6 +52,9 @@ export function SettingsMenu({
               the DB controls and the read-only info don't run together. */}
           <section className="settings-section tone-pull settings-ids-pull">
             <ReceiveFromIdsDashboard baseUrl={idsBaseUrl} token={idsToken} />
+          </section>
+          <section className="settings-section tone-file">
+            <FileDropdown scan={scan} value={fileChoice} onChange={onFileChange} />
           </section>
           <section className="settings-section tone-db">
             <IntelDbPanel baseUrl={idsBaseUrl} token={idsToken} />

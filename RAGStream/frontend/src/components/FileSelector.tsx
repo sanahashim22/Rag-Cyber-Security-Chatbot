@@ -1,36 +1,38 @@
 import { useEffect, useState } from 'react'
 import type { ScanResult } from '../api/types'
-import { Expander } from './Common'
 
 const ALL_FILES_CHOICE = 'All files (combined)'
 
 export { ALL_FILES_CHOICE }
 
+/** File picker, shown as a section of the ⋮ settings menu. */
 export function FileDropdown({
   scan,
   value,
   onChange,
-  collapseSignal,
 }: {
-  scan: ScanResult
+  scan?: ScanResult
   value: string
   onChange: (v: string) => void
-  collapseSignal?: number
 }) {
   return (
-    <Expander
-      collapseSignal={collapseSignal}
-      title="📄 Which file do you want to rank?"
-    >
-      <select value={value} onChange={(e) => onChange(e.target.value)} style={{ minWidth: 320, maxWidth: '100%' }}>
-        <option value={ALL_FILES_CHOICE}>{ALL_FILES_CHOICE}</option>
-        {scan.file_summaries.map((f) => (
-          <option key={f.name} value={f.name}>
-            {f.name} ({f.count})
-          </option>
-        ))}
-      </select>
-    </Expander>
+    <>
+      <div className="info-card-title">📄 Which file do you want to rank?</div>
+      {!scan || scan.file_summaries.length === 0 ? (
+        <p className="small-muted" style={{ margin: 0 }}>
+          No alert files yet - pull some above.
+        </p>
+      ) : (
+        <select className="settings-file-select" value={value} onChange={(e) => onChange(e.target.value)}>
+          <option value={ALL_FILES_CHOICE}>{ALL_FILES_CHOICE}</option>
+          {scan.file_summaries.map((f) => (
+            <option key={f.name} value={f.name}>
+              {f.name} ({f.count})
+            </option>
+          ))}
+        </select>
+      )}
+    </>
   )
 }
 

@@ -122,7 +122,9 @@ a { color: var(--accent-blue); }
 .settings-section > :first-child > .info-card-title:first-child { margin-top: 0; }
 .settings-section .info-card-title { color: var(--section-tone); }
 .settings-section.tone-pull { --section-tone: #3fb950; }
+.settings-section.tone-file { --section-tone: #d29922; }
 .settings-section.tone-db { --section-tone: #58a6ff; }
+.settings-file-select { width: 100%; box-sizing: border-box; height: 32px; padding: 4px 8px; font-size: 12.5px; }
 .settings-section.tone-info { --section-tone: #8b949e; }
 .settings-section.tone-info .info-card-title { color: var(--text-strong); }
 .intel-status { margin: 0 0 10px 0; font-size: 13px; color: var(--text-muted); }

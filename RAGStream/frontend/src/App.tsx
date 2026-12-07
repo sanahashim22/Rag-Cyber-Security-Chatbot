@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { api } from './api/client'
 import { Header } from './components/Header'
-import { ALL_FILES_CHOICE, FileDropdown } from './components/FileSelector'
+import { ALL_FILES_CHOICE } from './components/FileSelector'
 import { Callout } from './components/Common'
 import { SingleModelPanel } from './components/SingleModelPanel'
 import { ChatWidget } from './components/ChatWidget'
@@ -18,7 +18,7 @@ export default function App() {
   const [fileChoice, setFileChoice] = useState(ALL_FILES_CHOICE)
   const [anyBusy, setBusy] = useState(false)
 
-  // Close the input boxes (file picker, ranking options) whenever a
+  // Close the ranking options box whenever a
   // ranking run starts or finishes, so the results get the screen space.
   const [collapseSignal, setCollapseSignal] = useState(0)
   const prevBusy = useRef(anyBusy)
@@ -39,7 +39,7 @@ export default function App() {
     return (
       <div className="app-shell">
         <div className="app-main">
-          <Header meta={meta} idsBaseUrl={idsBaseUrl} idsToken={idsToken} />
+          <Header meta={meta} idsBaseUrl={idsBaseUrl} idsToken={idsToken} scan={scan} fileChoice={fileChoice} onFileChange={setFileChoice} />
           <Callout kind="info">Loading…</Callout>
         </div>
       </div>
@@ -57,7 +57,7 @@ export default function App() {
   return (
     <div className="app-shell">
       <div className="app-main">
-        <Header meta={meta} idsBaseUrl={idsBaseUrl} idsToken={idsToken} />
+        <Header meta={meta} idsBaseUrl={idsBaseUrl} idsToken={idsToken} scan={scan} fileChoice={fileChoice} onFileChange={setFileChoice} />
 
         {scan.file_summaries.length === 0 ? (
           <>
@@ -69,8 +69,6 @@ export default function App() {
           </>
         ) : (
           <>
-            <FileDropdown scan={scan} value={fileChoice} onChange={setFileChoice} collapseSignal={collapseSignal} />
-
             {totalInFile === 0 ? (
               <>
                 <Callout kind="warn">No valid alerts found in `{fileChoice}`.</Callout>
