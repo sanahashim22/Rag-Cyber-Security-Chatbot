@@ -35,7 +35,7 @@ const LOCAL_COLOR = SEVERITY_COLORS[1]
 const TOOLTIP_STYLE = {
   contentStyle: { background: '#111826', border: '1px solid #27354a', borderRadius: 8, padding: '6px 10px', fontSize: 12 },
   labelStyle: { fontSize: 12, fontWeight: 650, marginBottom: 2 },
-  itemStyle: { fontSize: 11.5, padding: 0, lineHeight: 1.5 },
+  itemStyle: { fontSize: 12, padding: 0, lineHeight: 1.5 },
 }
 // Plain bar for stages that have no Kaggle split (RAG retrieval etc.).
 const OTHER_STAGE_COLOR = '#768390'
