@@ -154,6 +154,15 @@ a { color: var(--accent-blue); }
 .file-pick .file-pick-option.selected { color: var(--section-tone); font-weight: 650; background: color-mix(in srgb, var(--section-tone) 12%, transparent); }
 .settings-section.tone-info { --section-tone: #8b949e; }
 .settings-section.tone-info .info-card-title { color: var(--text-strong); }
+/* Read-only info card: smaller than the action cards above it. */
+.settings-section.tone-info { padding: 8px 12px; }
+.settings-menu-panel .settings-section.tone-info .info-card-title { font-size: 12px; margin-bottom: 4px; }
+.settings-menu-panel .settings-section.tone-info .info-card-title:not(:first-child) { margin-top: 10px; }
+.settings-menu-panel .settings-section.tone-info p { font-size: 11.5px; line-height: 1.4; }
+.settings-menu-panel .settings-section.tone-info code { font-size: 10.5px; }
+.settings-menu-panel .settings-section.tone-info .legend-row { gap: 4px; margin-top: 4px; }
+.settings-menu-panel .settings-section.tone-info .legend-chip { padding: 2px 7px; font-size: 10.5px; gap: 4px; }
+.settings-menu-panel .settings-section.tone-info .legend-dot { width: 7px; height: 7px; }
 .intel-status { margin: 0 0 10px 0; font-size: 13px; color: var(--text-muted); }
 .intel-buttons { display: flex; gap: 8px; }
 .intel-buttons button { flex: 1; padding: 7px 10px; font-size: 13px; }
