@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { ScanResult } from '../api/types'
 
 const ALL_FILES_CHOICE = 'All files (combined)'
@@ -19,6 +19,25 @@ export function FileDropdown({
   onChange: (v: string) => void
 }) {
   const [open, setOpen] = useState(false)
+  const boxRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!open) return
+    const onDown = (e: MouseEvent) => {
+      if (boxRef.current && !boxRef.current.contains(e.target as Node)) setOpen(false)
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation()
+        setOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', onDown)
+    document.addEventListener('keydown', onKey, true)
+    return () => {
+      document.removeEventListener('mousedown', onDown)
+      document.removeEventListener('keydown', onKey, true)
+    }
+  }, [open])
   const files = scan?.file_summaries ?? []
   const options = [
     { value: ALL_FILES_CHOICE, label: ALL_FILES_CHOICE },
@@ -34,7 +53,7 @@ export function FileDropdown({
           No alert files yet - pull some above.
         </p>
       ) : (
-        <div className="file-pick">
+        <div className="file-pick" ref={boxRef}>
           <button
             type="button"
             className="file-pick-current"

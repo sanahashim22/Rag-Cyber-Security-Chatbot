@@ -124,7 +124,7 @@ a { color: var(--accent-blue); }
 .settings-section.tone-pull { --section-tone: #3fb950; }
 .settings-section.tone-file { --section-tone: #d29922; }
 .settings-section.tone-db { --section-tone: #58a6ff; }
-.file-pick { width: 100%; }
+.file-pick { width: 100%; position: relative; }
 .file-pick button { all: unset; box-sizing: border-box; cursor: pointer; }
 .file-pick .file-pick-current {
   display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%;
@@ -138,9 +138,13 @@ a { color: var(--accent-blue); }
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
 .file-pick .file-pick-caret { flex: none; color: var(--text-muted); }
+/* Floats over the cards below like a normal dropdown, same width as the
+   picker so it stays inside the settings panel. */
 .file-pick .file-pick-list {
-  list-style: none; margin: 6px 0 0 0; padding: 4px; max-height: 220px; overflow-y: auto;
+  position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 20;
+  list-style: none; margin: 0; padding: 4px; max-height: 240px; overflow-y: auto;
   border: 1px solid var(--border-card); border-radius: 8px; background: #0d1420;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
 }
 .file-pick .file-pick-option {
   display: block; width: 100%; padding: 6px 8px; border-radius: 6px;
