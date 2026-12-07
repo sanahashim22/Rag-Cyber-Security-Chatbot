@@ -953,10 +953,25 @@ def _rank_one_alert_jevk5(context: str, relevance_score: float, ground_truth_sid
     }
     stage = _stage_timing("ranking_llm_call", _t0, _t1, attempts=[attempt])
     if kaggle_sec is not None:
-        local_sec = round(max(call_sec - kaggle_sec, 0.0), 3)
+        # network = HTTP round trip minus the Kaggle part; local = the rest
+        # of the call (building the request, parsing the reply). Without a
+        # measured round trip, local_sec stays "local + network" combined.
+        network_sec = None
+        try:
+            http = decision.get("_http_sec")
+            if http is not None:
+                http = min(float(http), call_sec)
+                network_sec = round(max(http - kaggle_sec, 0.0), 3)
+                local_sec = round(max(call_sec - http, 0.0), 3)
+        except (TypeError, ValueError):
+            network_sec = None
+        if network_sec is None:
+            local_sec = round(max(call_sec - kaggle_sec, 0.0), 3)
         for d in (attempt, stage):
             d["kaggle_sec"] = kaggle_sec
             d["local_sec"] = local_sec
+            if network_sec is not None:
+                d["network_sec"] = network_sec
     timings.append(stage)
 
     if rank is None:

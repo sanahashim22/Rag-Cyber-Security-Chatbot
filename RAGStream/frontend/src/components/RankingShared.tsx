@@ -29,12 +29,16 @@ const STAGE_ORDER = Object.keys(STAGE_LABELS)
 // Kaggle-side share of a jevk5-gguf ranking call, drawn in its own color
 // inside the Ranking LLM call bar/row.
 const KAGGLE_COLOR = '#20beff'
+const NETWORK_COLOR = '#a371f7'
 const LOCAL_COLOR = SEVERITY_COLORS[1]
 
-function kaggleSplitTotals(processed: ProcessedAlert[]): { kaggle: number; local: number } | null {
+/** network is null for older runs, whose local_sec still includes network. */
+function kaggleSplitTotals(processed: ProcessedAlert[]): { kaggle: number; local: number; network: number | null } | null {
   let kaggle = 0
   let local = 0
+  let network = 0
   let found = false
+  let hasNetwork = false
   for (const item of processed) {
     for (const stageList of item.timings.runs) {
       for (const s of stageList) {
@@ -42,11 +46,15 @@ function kaggleSplitTotals(processed: ProcessedAlert[]): { kaggle: number; local
           found = true
           kaggle += s.kaggle_sec
           local += s.local_sec ?? 0
+          if (s.network_sec != null) {
+            hasNetwork = true
+            network += s.network_sec
+          }
         }
       }
     }
   }
-  return found ? { kaggle, local } : null
+  return found ? { kaggle, local, network: hasNetwork ? network : null } : null
 }
 
 export function modeRank(ranks: number[]): number {
@@ -395,6 +403,7 @@ function mergeCorrelationIntoTotals(totals: Record<string, number>, correlation:
 function AttemptsTable({ attempts }: { attempts: TimingAttempt[] }) {
   const hasRound = attempts.some((a) => a.round != null)
   const hasKaggle = attempts.some((a) => a.kaggle_sec != null)
+  const hasNetwork = attempts.some((a) => a.network_sec != null)
   return (
     <div className="table-scroll">
       <table className="data-table">
@@ -406,7 +415,8 @@ function AttemptsTable({ attempts }: { attempts: TimingAttempt[] }) {
             <th>End</th>
             <th>Duration</th>
             {hasKaggle && <th style={{ color: KAGGLE_COLOR }}>Kaggle GPU</th>}
-            {hasKaggle && <th>Local + network</th>}
+            {hasNetwork && <th style={{ color: NETWORK_COLOR }}>Network</th>}
+            {hasKaggle && <th>{hasNetwork ? 'Local' : 'Local + network'}</th>}
             <th>Model load</th>
             <th>Prompt tokens</th>
             <th>Reading prompt (prefill)</th>
@@ -423,6 +433,7 @@ function AttemptsTable({ attempts }: { attempts: TimingAttempt[] }) {
               <td>{a.end_ts}</td>
               <td>{formatDuration(a.duration_sec)}</td>
               {hasKaggle && <td style={{ color: KAGGLE_COLOR }}>{a.kaggle_sec != null ? formatDuration(a.kaggle_sec) : '-'}</td>}
+              {hasNetwork && <td style={{ color: NETWORK_COLOR }}>{a.network_sec != null ? formatDuration(a.network_sec) : '-'}</td>}
               {hasKaggle && <td>{a.local_sec != null ? formatDuration(a.local_sec) : '-'}</td>}
               <td>{a.model_load_sec ? formatDuration(a.model_load_sec) : '-'}</td>
               <td>{a.prompt_tokens != null ? String(a.prompt_tokens) : '-'}</td>
@@ -467,8 +478,16 @@ function StageTable({ stageList }: { stageList: TimingStage[] }) {
                       <td />
                       <td style={{ color: KAGGLE_COLOR }}>{formatDuration(s.kaggle_sec)}</td>
                     </tr>
+                    {s.network_sec != null && (
+                      <tr className="timing-subrow">
+                        <td style={{ color: NETWORK_COLOR }}>↳ Network (internet + tunnel)</td>
+                        <td />
+                        <td />
+                        <td style={{ color: NETWORK_COLOR }}>{formatDuration(s.network_sec)}</td>
+                      </tr>
+                    )}
                     <tr className="timing-subrow">
-                      <td>↳ Local system + network</td>
+                      <td>{s.network_sec != null ? '↳ Local system' : '↳ Local system + network'}</td>
                       <td />
                       <td />
                       <td>{formatDuration(s.local_sec ?? 0)}</td>
@@ -523,8 +542,11 @@ export function AlertTimingDetail({ item }: { item: ProcessedAlert }) {
       {t.runs.some((r) => r.some((s) => s.kaggle_sec != null)) && (
         <p className="small-muted">
           <span style={{ color: KAGGLE_COLOR }}>Kaggle GPU</span> = time the request spent on Kaggle (JevK5 compute +
-          waiting for the model), as reported by the Kaggle server. "Local system + network" = the rest of the ranking
-          call: this machine building/parsing the request plus the trip through the tunnel.
+          waiting for the model), as reported by the Kaggle server.{' '}
+          <span style={{ color: NETWORK_COLOR }}>Network</span> = the trip to Kaggle and back over the internet and the
+          ngrok tunnel (HTTP round trip minus the Kaggle time). "Local system" = the rest of the call on this machine
+          (building the request, reading the reply). Older results without a network figure show "Local system +
+          network" combined.
         </p>
       )}
     </>
@@ -558,9 +580,12 @@ export function TimingView({
   const r2 = (n: number) => Math.round(n * 100) / 100
   const chartData = STAGE_ORDER.filter((s) => totals[s] != null).map((s) => {
     const seconds = r2(totals[s])
-    const kaggle = s === 'ranking_llm_call' && kaggleSplit ? r2(kaggleSplit.kaggle) : 0
-    return { stage: STAGE_LABELS[s], seconds, kaggle, local: r2(Math.max(seconds - kaggle, 0)) }
+    const split = s === 'ranking_llm_call' && kaggleSplit
+    const kaggle = split ? r2(kaggleSplit.kaggle) : 0
+    const network = split && kaggleSplit.network != null ? r2(kaggleSplit.network) : 0
+    return { stage: STAGE_LABELS[s], seconds, kaggle, network, local: r2(Math.max(seconds - kaggle - network, 0)) }
   })
+  const hasNetwork = kaggleSplit?.network != null
 
   return (
     <>
@@ -578,7 +603,13 @@ export function TimingView({
           <YAxis type="category" dataKey="stage" width={220} stroke="#8b949e" />
           <Tooltip contentStyle={{ background: '#111826', border: '1px solid #27354a' }} formatter={(v: number, name: string) => [`${v}s`, name]} />
           {kaggleSplit && <Bar dataKey="kaggle" stackId="t" name="Kaggle GPU (JevK5)" fill={KAGGLE_COLOR} />}
-          <Bar dataKey="local" stackId="t" name={kaggleSplit ? 'Local system + network' : 'Seconds'} fill={LOCAL_COLOR}>
+          {hasNetwork && <Bar dataKey="network" stackId="t" name="Network (internet + tunnel)" fill={NETWORK_COLOR} />}
+          <Bar
+            dataKey="local"
+            stackId="t"
+            name={!kaggleSplit ? 'Seconds' : hasNetwork ? 'Local system' : 'Local system + network'}
+            fill={LOCAL_COLOR}
+          >
             <LabelList dataKey="seconds" position="right" formatter={(v: number) => `${v}s`} fill="#c9d1d9" fontSize={12} />
           </Bar>
           {kaggleSplit && <Legend wrapperStyle={{ fontSize: 12 }} />}
@@ -590,7 +621,25 @@ export function TimingView({
         <MetricCard label="Avg time / alert" value={formatDuration(avgDuration)} accent="purple" />
         <MetricCard label="Alerts timed" value={processed.length} accent="green" />
         {kaggleSplit && <MetricCard label="Kaggle GPU time (JevK5)" value={formatDuration(kaggleSplit.kaggle)} accent={KAGGLE_COLOR} />}
-        {kaggleSplit && <MetricCard label="Local + network time" value={formatDuration(kaggleSplit.local)} accent="orange" />}
+        {kaggleSplit && (
+          <MetricCard
+            label="Local + network time"
+            accent="orange"
+            value={
+              kaggleSplit.network == null ? (
+                formatDuration(kaggleSplit.local)
+              ) : (
+                <>
+                  {formatDuration(kaggleSplit.local + kaggleSplit.network)}
+                  <div className="metric-split">
+                    <span style={{ color: NETWORK_COLOR }}>● Network: {formatDuration(kaggleSplit.network)}</span>
+                    <span style={{ color: LOCAL_COLOR }}>● Local: {formatDuration(kaggleSplit.local)}</span>
+                  </div>
+                </>
+              )
+            }
+          />
+        )}
         <MetricCard
           label="Combined/correlated check"
           value={correlation !== null ? formatDuration(corrTotal) : 'Skipped'}

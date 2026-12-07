@@ -53,10 +53,12 @@ export interface TimingStage {
   duration_sec: number
   attempts?: TimingAttempt[]
   // jevk5-gguf only: the ranking call split into time spent on Kaggle
-  // (JevK5 compute + queue wait, reported by the server) vs this machine +
-  // network/tunnel. Absent for every other model.
+  // (JevK5 compute + queue wait, reported by the server), network/tunnel
+  // transit, and this machine. Absent for every other model. Older runs
+  // have no network_sec - their local_sec is local + network combined.
   kaggle_sec?: number
   local_sec?: number
+  network_sec?: number
 }
 
 export interface TimingAttempt {
@@ -71,6 +73,7 @@ export interface TimingAttempt {
   response_eval_sec?: number
   kaggle_sec?: number
   local_sec?: number
+  network_sec?: number
   outcome: string
 }
 

@@ -28,6 +28,7 @@ definitively what it looks like.
 from __future__ import annotations
 
 import os
+import time
 from typing import Any, Dict
 
 import requests
@@ -81,9 +82,14 @@ def ask_severity(state: str, severity_meanings: Dict[str, str], timeout: float =
     }
     headers = {"Authorization": f"Bearer {JEV_TOKEN}"} if JEV_TOKEN else {}
     try:
+        # HTTP round trip only (request out -> full response back): Kaggle
+        # time + network/tunnel transit. Callers subtract the Kaggle part
+        # to get network time; the rest of their call time is local.
+        t_http = time.perf_counter()
         resp = requests.post(
             f"{JEV_HOST.rstrip('/')}/v1/systemone", json=payload, headers=headers, timeout=timeout,
         )
+        http_sec = time.perf_counter() - t_http
         resp.raise_for_status()
         body = resp.json()
     except Exception as e:
@@ -91,6 +97,7 @@ def ask_severity(state: str, severity_meanings: Dict[str, str], timeout: float =
 
     decision = dict(parse_decision("severity_rank", body))
     decision["_raw_response"] = body
+    decision["_http_sec"] = http_sec
     # Kaggle-side time (model compute + lock wait), reported by
     # gguf_wrapper_server.py. Missing on an older server build - callers
     # then just can't split the call into Kaggle vs local/network time.
