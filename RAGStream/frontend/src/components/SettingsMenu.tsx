@@ -8,12 +8,10 @@ export function SettingsMenu({
   meta,
   idsBaseUrl,
   idsToken,
-  onIdsChange,
 }: {
   meta: MetaInfo | undefined
   idsBaseUrl: string
   idsToken: string
-  onIdsChange: (baseUrl: string, token: string) => void
 }) {
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
@@ -43,17 +41,6 @@ export function SettingsMenu({
           is tracked in IntelDbPanel's local state, so unmounting on close
           would lose its progress while it's still running on the backend. */}
       <div className="settings-menu-panel" style={{ display: open ? 'block' : 'none' }}>
-          <div className="info-card-title">📥 IDS-Dashboard connection</div>
-          <div className="settings-fields">
-            <label>
-              <span className="field-label">Base URL</span>
-              <input type="text" value={idsBaseUrl} onChange={(e) => onIdsChange(e.target.value, idsToken)} />
-            </label>
-            <label>
-              <span className="field-label">API token</span>
-              <input type="password" value={idsToken} onChange={(e) => onIdsChange(idsBaseUrl, e.target.value)} />
-            </label>
-          </div>
           <div className="settings-ids-pull">
             <ReceiveFromIdsDashboard baseUrl={idsBaseUrl} token={idsToken} />
           </div>

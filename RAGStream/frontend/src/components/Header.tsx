@@ -6,17 +6,15 @@ export function Header({
   meta,
   idsBaseUrl,
   idsToken,
-  onIdsChange,
 }: {
   meta?: MetaInfo
   idsBaseUrl: string
   idsToken: string
-  onIdsChange: (baseUrl: string, token: string) => void
 }) {
   return (
     <div className="hero-card">
       <div className="hero-title">🛡️ Alert Severity Ranking</div>
-      <SettingsMenu meta={meta} idsBaseUrl={idsBaseUrl} idsToken={idsToken} onIdsChange={onIdsChange} />
+      <SettingsMenu meta={meta} idsBaseUrl={idsBaseUrl} idsToken={idsToken} />
     </div>
   )
 }

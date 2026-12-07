@@ -12,12 +12,9 @@ export default function App() {
   const { data: modelsInfo } = useQuery({ queryKey: ['models'], queryFn: api.models })
   const { data: scan } = useQuery({ queryKey: ['alerts-scan'], queryFn: api.scanAlerts, refetchInterval: 4000 })
 
-  const [idsBaseUrl, setIdsBaseUrl] = useState('http://172.16.20.142:8501')
-  const [idsToken, setIdsToken] = useState('waa9-75nh-ahvr-mjdt')
-  const setIds = (b: string, t: string) => {
-    setIdsBaseUrl(b)
-    setIdsToken(t)
-  }
+  // IDS-Dashboard connection - not shown in the UI; change it here.
+  const idsBaseUrl = 'http://172.16.20.142:8501'
+  const idsToken = 'waa9-75nh-ahvr-mjdt'
   const [fileChoice, setFileChoice] = useState(ALL_FILES_CHOICE)
   const [anyBusy, setBusy] = useState(false)
 
@@ -42,7 +39,7 @@ export default function App() {
     return (
       <div className="app-shell">
         <div className="app-main">
-          <Header meta={meta} idsBaseUrl={idsBaseUrl} idsToken={idsToken} onIdsChange={setIds} />
+          <Header meta={meta} idsBaseUrl={idsBaseUrl} idsToken={idsToken} />
           <Callout kind="info">Loading…</Callout>
         </div>
       </div>
@@ -60,7 +57,7 @@ export default function App() {
   return (
     <div className="app-shell">
       <div className="app-main">
-        <Header meta={meta} idsBaseUrl={idsBaseUrl} idsToken={idsToken} onIdsChange={setIds} />
+        <Header meta={meta} idsBaseUrl={idsBaseUrl} idsToken={idsToken} />
 
         {scan.file_summaries.length === 0 ? (
           <>
