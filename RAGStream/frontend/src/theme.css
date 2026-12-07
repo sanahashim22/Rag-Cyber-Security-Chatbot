@@ -154,6 +154,19 @@ a { color: var(--accent-blue); }
 .file-pick .file-pick-option.selected { color: var(--section-tone); font-weight: 650; background: color-mix(in srgb, var(--section-tone) 12%, transparent); }
 .settings-section.tone-info { --section-tone: #8b949e; }
 .settings-section.tone-info .info-card-title { color: var(--text-strong); }
+/* Action cards (pull / file / DB): a step smaller than the page text. */
+.settings-menu-panel .settings-section .info-card-title { font-size: 12.5px; margin-bottom: 5px; }
+.settings-menu-panel .settings-section p { font-size: 12px; }
+.settings-menu-panel .settings-section .intel-status { font-size: 12px; margin-bottom: 8px; }
+.settings-menu-panel .settings-section .intel-buttons button { font-size: 12px; padding: 5px 8px; }
+.settings-menu-panel .settings-section .intel-note { font-size: 11.5px; }
+.settings-ids-pull .ids-pull-row .field-label { font-size: 11.5px; }
+.settings-ids-pull .ids-pull-row .ids-mode label { font-size: 12px; }
+.settings-ids-pull .ids-pull-row select,
+.settings-ids-pull .ids-pull-row > label input,
+.settings-ids-pull .ids-pull-row button { font-size: 12px; height: 30px; }
+.settings-ids-pull .callout { font-size: 11.5px; }
+.file-pick .file-pick-current, .file-pick .file-pick-option { font-size: 12px; }
 /* Read-only info card: smaller than the action cards above it. */
 .settings-section.tone-info { padding: 8px 12px; }
 .settings-menu-panel .settings-section.tone-info .info-card-title { font-size: 12px; margin-bottom: 4px; }
