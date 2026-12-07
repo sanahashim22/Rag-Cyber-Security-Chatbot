@@ -363,10 +363,15 @@ select option { padding: 8px 10px; }
 .settings-ids-pull .ids-pull-row { flex-direction: row; flex-wrap: wrap; align-items: flex-end; gap: 8px 10px; margin-top: 6px; }
 .settings-ids-pull .ids-pull-row > div:first-child { flex-basis: 100%; }
 .settings-ids-pull .ids-pull-row .field-label { font-size: 12px; margin-bottom: 4px; }
-.settings-ids-pull .ids-pull-row .ids-mode { height: auto; }
+.settings-ids-pull .ids-pull-row .ids-mode { height: auto; gap: 14px; }
+.settings-ids-pull .ids-pull-row .ids-mode label { font-size: 12.5px; gap: 5px; }
+.settings-ids-pull .ids-pull-row .ids-mode input { width: 13px; height: 13px; margin: 0; }
+/* Window box takes the leftover width so the Pull button always fits
+   beside it on the same line. */
+.settings-ids-pull .ids-pull-row > label { flex: 1 1 0; min-width: 0; }
 .settings-ids-pull .ids-pull-row select,
-.settings-ids-pull .ids-pull-row input { width: 130px; box-sizing: border-box; height: 32px; padding: 4px 8px; font-size: 12.5px; }
-.settings-ids-pull .ids-pull-row button { height: 32px; padding: 0 14px; font-size: 12.5px; }
+.settings-ids-pull .ids-pull-row > label input { width: 100%; box-sizing: border-box; height: 32px; padding: 4px 8px; font-size: 12.5px; }
+.settings-ids-pull .ids-pull-row button { flex: 0 0 auto; height: 32px; padding: 0 12px; font-size: 12.5px; white-space: nowrap; }
 .settings-ids-pull .callout { font-size: 12px; padding: 8px 10px; margin-top: 10px; }
 .ids-pull-row { display: flex; gap: 14px; align-items: flex-end; flex-wrap: wrap; }
 .ids-pull-row .field-label { margin-bottom: 6px; font-size: 13px; }

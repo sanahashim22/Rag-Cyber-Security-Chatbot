@@ -74,7 +74,6 @@ export function ReceiveFromIdsDashboard({
               max={150000}
               value={lastNText}
               onChange={(e) => setLastNText(e.target.value)}
-              style={{ width: 120 }}
             />
           </label>
         )}
