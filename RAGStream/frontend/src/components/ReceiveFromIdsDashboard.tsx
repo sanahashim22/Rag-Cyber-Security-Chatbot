@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { api } from '../api/client'
 import { Callout } from './Common'
-import { AlertInputsStatus } from './AlertInputsStatus'
 
 export function ReceiveFromIdsDashboard({
   baseUrl,
@@ -43,7 +42,6 @@ export function ReceiveFromIdsDashboard({
   return (
     <>
       <div className="info-card-title">📥 Receive from IDS-Dashboard</div>
-      <AlertInputsStatus />
       <div className="ids-pull-row">
         <div>
           <span className="field-label">Pull by</span>
