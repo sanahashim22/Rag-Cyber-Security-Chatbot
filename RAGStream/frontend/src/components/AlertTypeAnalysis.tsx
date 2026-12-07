@@ -88,7 +88,7 @@ function buildGrid(groups: Group[], base: AlertTableRow[], columns: AnalysisColu
   const headers = [
     'Alert name',
     'SID',
-    'Alerts',
+    '# Alerts',
     'Actual ranking',
     ...columns.map((c) => (multi ? c.label : `Model ranking (${c.label})`)),
     ...columns.map((c) => (multi ? `Actual vs ${c.label}` : 'Actual vs model')),
@@ -141,7 +141,7 @@ export function AlertTypeAnalysis({ columns, filename }: { columns: AnalysisColu
             <tr>
               <th>Alert name</th>
               <th>SID</th>
-              <th>Alerts</th>
+              <th># Alerts</th>
               <th>Actual ranking</th>
               {columns.map((c) => (
                 <th key={c.label}>{columns.length > 1 ? c.label : `Model ranking (${c.label})`}</th>
