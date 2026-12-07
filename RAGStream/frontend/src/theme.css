@@ -345,6 +345,10 @@ select option { padding: 8px 10px; }
 
 /* Receive-from-IDS box: every control on one row that fills the width,
    wrapping only on narrow screens. */
+.settings-fields { display: flex; flex-direction: column; gap: 8px; margin-bottom: 4px; }
+.settings-fields label { display: block; }
+.settings-fields .field-label { font-size: 12px; margin-bottom: 4px; }
+.settings-fields input { width: 100%; box-sizing: border-box; height: 34px; font-size: 12.5px; }
 .ids-pull-row { display: flex; gap: 14px; align-items: flex-end; flex-wrap: wrap; }
 .ids-pull-row .field-label { margin-bottom: 6px; font-size: 13px; }
 .ids-pull-row .ids-field-grow { flex: 1 1 200px; min-width: 0; }

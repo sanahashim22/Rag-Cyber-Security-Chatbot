@@ -15,6 +15,10 @@ export default function App() {
 
   const [idsBaseUrl, setIdsBaseUrl] = useState('http://172.16.20.142:8501')
   const [idsToken, setIdsToken] = useState('waa9-75nh-ahvr-mjdt')
+  const setIds = (b: string, t: string) => {
+    setIdsBaseUrl(b)
+    setIdsToken(t)
+  }
   const [fileChoice, setFileChoice] = useState(ALL_FILES_CHOICE)
   const [anyBusy, setBusy] = useState(false)
 
@@ -39,7 +43,7 @@ export default function App() {
     return (
       <div className="app-shell">
         <div className="app-main">
-          <Header meta={meta} idsBaseUrl={idsBaseUrl} idsToken={idsToken} />
+          <Header meta={meta} idsBaseUrl={idsBaseUrl} idsToken={idsToken} onIdsChange={setIds} />
           <Callout kind="info">Loading…</Callout>
         </div>
       </div>
@@ -57,9 +61,9 @@ export default function App() {
   return (
     <div className="app-shell">
       <div className="app-main">
-        <Header meta={meta} idsBaseUrl={idsBaseUrl} idsToken={idsToken} />
+        <Header meta={meta} idsBaseUrl={idsBaseUrl} idsToken={idsToken} onIdsChange={setIds} />
 
-        <ReceiveFromIdsDashboard baseUrl={idsBaseUrl} token={idsToken} onChange={(b, t) => { setIdsBaseUrl(b); setIdsToken(t) }} collapseSignal={collapseSignal} />
+        <ReceiveFromIdsDashboard baseUrl={idsBaseUrl} token={idsToken} collapseSignal={collapseSignal} />
 
         {scan.file_summaries.length === 0 ? (
           <ChatWidget model={chatModel} busy={anyBusy} />

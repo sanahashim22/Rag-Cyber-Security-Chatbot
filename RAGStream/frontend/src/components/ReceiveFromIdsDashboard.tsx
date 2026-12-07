@@ -7,12 +7,11 @@ import { AlertInputsStatus } from './AlertInputsStatus'
 export function ReceiveFromIdsDashboard({
   baseUrl,
   token,
-  onChange,
   collapseSignal,
 }: {
+  // Connection details are edited in the ⋮ settings menu.
   baseUrl: string
   token: string
-  onChange: (baseUrl: string, token: string) => void
   collapseSignal?: number
 }) {
   const [mode, setMode] = useState<'window' | 'last_n'>('window')
@@ -44,19 +43,8 @@ export function ReceiveFromIdsDashboard({
 
   return (
     <Expander title="📥 Receive from IDS-Dashboard" collapseSignal={collapseSignal}>
-      <p className="small-muted" style={{ margin: 0 }}>
-        Pulls alerts from IDS-Dashboard's export API into <code>alert_inputs/</code> - same as dropping a file in by hand.
-      </p>
       <AlertInputsStatus />
       <div className="ids-pull-row">
-        <label className="ids-field-grow">
-          <span className="field-label">IDS-Dashboard base URL</span>
-          <input type="text" value={baseUrl} onChange={(e) => onChange(e.target.value, token)} />
-        </label>
-        <label className="ids-field-grow">
-          <span className="field-label">IDS_API_TOKEN</span>
-          <input type="password" value={token} onChange={(e) => onChange(baseUrl, e.target.value)} />
-        </label>
         <div>
           <span className="field-label">Pull by</span>
           <div className="checkbox-row ids-mode">
