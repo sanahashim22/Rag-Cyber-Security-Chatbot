@@ -4,9 +4,8 @@ import { api } from './api/client'
 import { Header } from './components/Header'
 import { ReceiveFromIdsDashboard } from './components/ReceiveFromIdsDashboard'
 import { ALL_FILES_CHOICE, FileDropdown } from './components/FileSelector'
-import { Tabs, Callout } from './components/Common'
+import { Callout } from './components/Common'
 import { SingleModelPanel } from './components/SingleModelPanel'
-import { ComparisonPanel } from './components/ComparisonPanel'
 import { ChatWidget } from './components/ChatWidget'
 
 export default function App() {
@@ -17,11 +16,7 @@ export default function App() {
   const [idsBaseUrl, setIdsBaseUrl] = useState('http://172.16.20.142:8501')
   const [idsToken, setIdsToken] = useState('waa9-75nh-ahvr-mjdt')
   const [fileChoice, setFileChoice] = useState(ALL_FILES_CHOICE)
-  const [mainTab, setMainTab] = useState('single')
-
-  const [singleBusy, setSingleBusy] = useState(false)
-  const [compareBusy, setCompareBusy] = useState(false)
-  const anyBusy = singleBusy || compareBusy
+  const [anyBusy, setBusy] = useState(false)
 
   // Close the input boxes (Receive from IDS / file picker) whenever a
   // ranking run starts or finishes, so the results get the screen space.
@@ -81,34 +76,15 @@ export default function App() {
               <Callout kind="info">Loading alerts…</Callout>
             ) : (
               <>
-                <Tabs
-                  active={mainTab}
-                  onChange={setMainTab}
-                  tabs={[
-                    { key: 'single', label: '🔎 Single-Model Ranking' },
-                    { key: 'compare', label: '📊 4-Model Comparison' },
-                  ]}
+                <SingleModelPanel
+                  entries={rankableEntries}
+                  autoRunLimit={autoRunLimit}
+                  models={modelsInfo.models}
+                  meta={meta}
+                  onBusyChange={setBusy}
+                  collapseSignal={collapseSignal}
+                  onModelChange={setChatModel}
                 />
-
-                {/* Both panels stay mounted (just hidden) rather than being
-                    swapped in/out - each one's running job is tracked in its
-                    own local state, so unmounting it when you switch tabs
-                    would silently lose track of a job that's still running
-                    on the backend. */}
-                <div style={{ display: mainTab === 'single' ? 'block' : 'none' }}>
-                  <SingleModelPanel
-                    entries={rankableEntries}
-                    autoRunLimit={autoRunLimit}
-                    models={modelsInfo.models}
-                    meta={meta}
-                    onBusyChange={setSingleBusy}
-                    collapseSignal={collapseSignal}
-                    onModelChange={setChatModel}
-                  />
-                </div>
-                <div style={{ display: mainTab === 'compare' ? 'block' : 'none' }}>
-                  <ComparisonPanel entries={rankableEntries} autoRunLimit={autoRunLimit} models={modelsInfo.comparison_models} onBusyChange={setCompareBusy} collapseSignal={collapseSignal} />
-                </div>
 
                 <ChatWidget model={chatModel} busy={anyBusy} />
               </>
