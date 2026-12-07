@@ -408,7 +408,15 @@ function mergeCorrelationIntoTotals(totals: Record<string, number>, correlation:
   return totals
 }
 
+/** Ollama reports model load / prefill / decode for each call; JevK5 (a
+ * decision readout, not text generation) reports none of them, so those
+ * columns only appear when at least one attempt actually has them. */
+function hasOllamaBreakdown(a: TimingAttempt): boolean {
+  return !!a.model_load_sec || a.prompt_tokens != null || a.prompt_eval_sec != null || a.response_eval_sec != null
+}
+
 function AttemptsTable({ attempts }: { attempts: TimingAttempt[] }) {
+  const hasBreakdown = attempts.some(hasOllamaBreakdown)
   const hasRound = attempts.some((a) => a.round != null)
   const hasKaggle = attempts.some((a) => a.kaggle_sec != null)
   const hasNetwork = attempts.some((a) => a.network_sec != null)
@@ -425,10 +433,14 @@ function AttemptsTable({ attempts }: { attempts: TimingAttempt[] }) {
             {hasKaggle && <th style={{ color: KAGGLE_COLOR }}>Kaggle GPU</th>}
             {hasNetwork && <th style={{ color: NETWORK_COLOR }}>Network</th>}
             {hasKaggle && <th>{hasNetwork ? 'Local' : 'Local + network'}</th>}
-            <th>Model load</th>
-            <th>Prompt tokens</th>
-            <th>Reading prompt (prefill)</th>
-            <th>Generating answer (decode)</th>
+            {hasBreakdown && (
+              <>
+                <th>Model load</th>
+                <th>Prompt tokens</th>
+                <th>Reading prompt (prefill)</th>
+                <th>Generating answer (decode)</th>
+              </>
+            )}
             <th>Outcome</th>
           </tr>
         </thead>
@@ -443,10 +455,14 @@ function AttemptsTable({ attempts }: { attempts: TimingAttempt[] }) {
               {hasKaggle && <td style={{ color: KAGGLE_COLOR }}>{a.kaggle_sec != null ? formatDurationPrecise(a.kaggle_sec) : '-'}</td>}
               {hasNetwork && <td style={{ color: NETWORK_COLOR }}>{a.network_sec != null ? formatDurationPrecise(a.network_sec) : '-'}</td>}
               {hasKaggle && <td>{a.local_sec != null ? formatDurationPrecise(a.local_sec) : '-'}</td>}
-              <td>{a.model_load_sec ? formatDuration(a.model_load_sec) : '-'}</td>
-              <td>{a.prompt_tokens != null ? String(a.prompt_tokens) : '-'}</td>
-              <td>{a.prompt_eval_sec != null ? formatDuration(a.prompt_eval_sec) : '-'}</td>
-              <td>{a.response_eval_sec != null ? formatDuration(a.response_eval_sec) : '-'}</td>
+              {hasBreakdown && (
+                <>
+                  <td>{a.model_load_sec ? formatDuration(a.model_load_sec) : '-'}</td>
+                  <td>{a.prompt_tokens != null ? String(a.prompt_tokens) : '-'}</td>
+                  <td>{a.prompt_eval_sec != null ? formatDuration(a.prompt_eval_sec) : '-'}</td>
+                  <td>{a.response_eval_sec != null ? formatDuration(a.response_eval_sec) : '-'}</td>
+                </>
+              )}
               <td>{a.outcome}</td>
             </tr>
           ))}
@@ -542,11 +558,13 @@ export function AlertTimingDetail({ item }: { item: ProcessedAlert }) {
           </div>
         ),
       )}
+      {t.runs.some((r) => r.some((s) => (s.attempts ?? []).some(hasOllamaBreakdown))) && (
       <p className="small-muted" style={{ marginTop: 10 }}>
         "Reading prompt" = time Ollama spent processing the input (prefill); "Generating answer" = time spent
         producing the response (decode) - straight from Ollama's own response metadata, not estimated. "Model
         load" only shows up when Ollama had to load the model fresh (usually just the very first call).
       </p>
+      )}
       {t.runs.some((r) => r.some((s) => s.kaggle_sec != null)) && (
         <p className="small-muted">
           <span style={{ color: KAGGLE_COLOR }}>Kaggle GPU</span> = time the request spent on Kaggle (JevK5 compute +

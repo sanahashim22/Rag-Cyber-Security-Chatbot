@@ -312,8 +312,12 @@ def ollama_breakdown_totals(processed: List[Dict], correlation: Optional[Dict] =
     warm model, or a CPU vs. GPU run, that the per-attempt detail lines alone
     don't surface without manually adding them up."""
     totals = {"model_load_sec": 0.0, "prompt_eval_sec": 0.0, "response_eval_sec": 0.0,
-              "prompt_tokens": 0, "response_tokens": 0}
+              "prompt_tokens": 0, "response_tokens": 0, "available": False}
     for a in _iter_attempts(processed, correlation):
+        # Only Ollama calls report these; JevK5 (decision readout) has none.
+        if (a.get("model_load_sec") or a.get("prompt_tokens") is not None
+                or a.get("prompt_eval_sec") is not None or a.get("response_eval_sec") is not None):
+            totals["available"] = True
         totals["model_load_sec"] += a.get("model_load_sec") or 0.0
         totals["prompt_eval_sec"] += a.get("prompt_eval_sec") or 0.0
         totals["response_eval_sec"] += a.get("response_eval_sec") or 0.0
@@ -422,17 +426,18 @@ def build_timing_report_text(processed: List[Dict], label: str, correlation: Opt
                 lines.extend(_split_lines(kaggle_totals["kaggle_sec"], kaggle_totals["local_sec"],
                                           kaggle_totals["network_sec"], "    "))
     lines.append("")
-    lines.append("MODEL LOAD / PREFILL / DECODE (summed across every LLM call attempt)")
-    lines.append(f"  Model load time:     {format_duration(load_totals['model_load_sec'])}")
-    lines.append(
-        f"  Prompt processing:   {format_duration(load_totals['prompt_eval_sec'])} "
-        f"({load_totals['prompt_tokens']} tokens)"
-    )
-    lines.append(
-        f"  Answer generation:   {format_duration(load_totals['response_eval_sec'])} "
-        f"({load_totals['response_tokens']} tokens)"
-    )
-    lines.append("")
+    if load_totals["available"]:
+        lines.append("MODEL LOAD / PREFILL / DECODE (summed across every LLM call attempt)")
+        lines.append(f"  Model load time:     {format_duration(load_totals['model_load_sec'])}")
+        lines.append(
+            f"  Prompt processing:   {format_duration(load_totals['prompt_eval_sec'])} "
+            f"({load_totals['prompt_tokens']} tokens)"
+        )
+        lines.append(
+            f"  Answer generation:   {format_duration(load_totals['response_eval_sec'])} "
+            f"({load_totals['response_tokens']} tokens)"
+        )
+        lines.append("")
     _append_correlation_timing_text(lines, correlation)
     lines.append("PER-ALERT TIMING DETAIL")
     lines.append("=" * 70)
@@ -467,15 +472,16 @@ def build_comparison_timing_report_text(entries: List[Dict], results: Dict[str, 
         lines.append(f"    Mismatch LLM: {format_duration(totals.get('mismatch_llm_call', 0.0))}")
         lines.append(f"    Judge LLM: {format_duration(totals.get('judge_llm_call', 0.0))}")
         lines.append(f"    Combined/correlated check: {format_duration(corr_total)}")
-        lines.append(f"    Model load time: {format_duration(load_totals['model_load_sec'])}")
-        lines.append(
-            f"    Prompt processing: {format_duration(load_totals['prompt_eval_sec'])} "
-            f"({load_totals['prompt_tokens']} tokens)"
-        )
-        lines.append(
-            f"    Answer generation: {format_duration(load_totals['response_eval_sec'])} "
-            f"({load_totals['response_tokens']} tokens)"
-        )
+        if load_totals["available"]:
+            lines.append(f"    Model load time: {format_duration(load_totals['model_load_sec'])}")
+            lines.append(
+                f"    Prompt processing: {format_duration(load_totals['prompt_eval_sec'])} "
+                f"({load_totals['prompt_tokens']} tokens)"
+            )
+            lines.append(
+                f"    Answer generation: {format_duration(load_totals['response_eval_sec'])} "
+                f"({load_totals['response_tokens']} tokens)"
+            )
     lines.append("")
     lines.append("PER-ALERT TIMING DETAIL (all 4 models)")
     lines.append("=" * 70)
