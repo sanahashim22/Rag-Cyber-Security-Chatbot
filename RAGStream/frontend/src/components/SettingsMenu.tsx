@@ -41,26 +41,32 @@ export function SettingsMenu({
           is tracked in IntelDbPanel's local state, so unmounting on close
           would lose its progress while it's still running on the backend. */}
       <div className="settings-menu-panel" style={{ display: open ? 'block' : 'none' }}>
-          <div className="settings-ids-pull">
+          {/* Each part sits in its own tinted card so the pull controls,
+              the DB controls and the read-only info don't run together. */}
+          <section className="settings-section tone-pull settings-ids-pull">
             <ReceiveFromIdsDashboard baseUrl={idsBaseUrl} token={idsToken} />
-          </div>
-          <IntelDbPanel baseUrl={idsBaseUrl} token={idsToken} />
-          {!meta ? (
-            <p className="small-muted" style={{ margin: 0 }}>
-              Loading…
-            </p>
-          ) : (
-            <>
-              <div className="info-card-title">⚙️ Ollama target</div>
-              <p style={{ margin: 0 }}>
-                {meta.ollama_is_local ? '🖥️ Local (CPU)' : '🌐 Remote (GPU test)'}
-                <br />
-                <code>{meta.ollama_host}</code>
+          </section>
+          <section className="settings-section tone-db">
+            <IntelDbPanel baseUrl={idsBaseUrl} token={idsToken} />
+          </section>
+          <section className="settings-section tone-info">
+            {!meta ? (
+              <p className="small-muted" style={{ margin: 0 }}>
+                Loading…
               </p>
-              <div className="info-card-title">🎯 Severity scale</div>
-              <SeverityLegend meanings={meta.severity_meanings} />
-            </>
-          )}
+            ) : (
+              <>
+                <div className="info-card-title">⚙️ Ollama target</div>
+                <p style={{ margin: 0 }}>
+                  {meta.ollama_is_local ? '🖥️ Local (CPU)' : '🌐 Remote (GPU test)'}
+                  <br />
+                  <code>{meta.ollama_host}</code>
+                </p>
+                <div className="info-card-title">🎯 Severity scale</div>
+                <SeverityLegend meanings={meta.severity_meanings} />
+              </>
+            )}
+          </section>
       </div>
     </div>
   )

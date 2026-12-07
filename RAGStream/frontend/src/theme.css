@@ -110,8 +110,21 @@ a { color: var(--accent-blue); }
 .settings-menu-panel .legend-row { gap: 5px; margin-top: 6px; }
 .settings-menu-panel .legend-chip { padding: 3px 9px; font-size: 11.5px; font-weight: 600; gap: 6px; }
 .settings-menu-panel .legend-dot { width: 8px; height: 8px; }
-.settings-menu-panel .intel-section { padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
-.settings-menu-panel .intel-section + .info-card-title { margin-top: 0; }
+.settings-section {
+  border: 1px solid var(--border-card);
+  border-left: 3px solid var(--section-tone);
+  background: color-mix(in srgb, var(--section-tone) 7%, transparent);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.settings-section + .settings-section { margin-top: 12px; }
+.settings-section > .info-card-title:first-child,
+.settings-section > :first-child > .info-card-title:first-child { margin-top: 0; }
+.settings-section .info-card-title { color: var(--section-tone); }
+.settings-section.tone-pull { --section-tone: #3fb950; }
+.settings-section.tone-db { --section-tone: #58a6ff; }
+.settings-section.tone-info { --section-tone: #8b949e; }
+.settings-section.tone-info .info-card-title { color: var(--text-strong); }
 .intel-status { margin: 0 0 10px 0; font-size: 13px; color: var(--text-muted); }
 .intel-buttons { display: flex; gap: 8px; }
 .intel-buttons button { flex: 1; padding: 7px 10px; font-size: 13px; }
@@ -347,15 +360,14 @@ select option { padding: 8px 10px; }
 
 /* Receive-from-IDS box: every control on one row that fills the width,
    wrapping only on narrow screens. */
-.settings-ids-pull { margin-top: 16px; }
-.settings-ids-pull:first-child { margin-top: 0; }
-.settings-ids-pull .ids-pull-row { flex-direction: column; align-items: stretch; gap: 8px; margin-top: 8px; }
+.settings-ids-pull .ids-pull-row { flex-direction: row; flex-wrap: wrap; align-items: flex-end; gap: 8px 10px; margin-top: 6px; }
+.settings-ids-pull .ids-pull-row > div:first-child { flex-basis: 100%; }
 .settings-ids-pull .ids-pull-row .field-label { font-size: 12px; margin-bottom: 4px; }
-.settings-ids-pull .ids-pull-row select,
-.settings-ids-pull .ids-pull-row input { width: 100%; box-sizing: border-box; height: 34px; font-size: 12.5px; }
 .settings-ids-pull .ids-pull-row .ids-mode { height: auto; }
-.settings-ids-pull .ids-pull-row button { height: 36px; width: 100%; font-size: 13px; }
-.settings-ids-pull .alert-inputs-status, .settings-ids-pull .callout { font-size: 12px; }
+.settings-ids-pull .ids-pull-row select,
+.settings-ids-pull .ids-pull-row input { width: 130px; box-sizing: border-box; height: 32px; padding: 4px 8px; font-size: 12.5px; }
+.settings-ids-pull .ids-pull-row button { height: 32px; padding: 0 14px; font-size: 12.5px; }
+.settings-ids-pull .callout { font-size: 12px; padding: 8px 10px; margin-top: 10px; }
 .ids-pull-row { display: flex; gap: 14px; align-items: flex-end; flex-wrap: wrap; }
 .ids-pull-row .field-label { margin-bottom: 6px; font-size: 13px; }
 .ids-pull-row .ids-field-grow { flex: 1 1 200px; min-width: 0; }
