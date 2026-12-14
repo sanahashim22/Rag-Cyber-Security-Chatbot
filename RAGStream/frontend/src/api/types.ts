@@ -195,3 +195,34 @@ export interface IntelLocalStatus {
   downloaded: boolean
   status: { bytes: number; modified: string; sources: Record<string, string> } | null
 }
+
+export interface ClassificationRule {
+  engine: 'snort' | 'suricata'
+  gid: number | null
+  sid: number | null
+  message: string
+  count: number
+  /** Snort built-in rule whose class was assigned by us, not the IDS. */
+  assigned: boolean
+  why: string
+}
+
+export interface ClassificationRow {
+  short: string
+  description: string
+  priority: number | null
+  /** ids | assigned (by us) | mixed (both) | none | unknown */
+  source: 'ids' | 'assigned' | 'mixed' | 'none' | 'unknown'
+  snort: number
+  suricata: number
+  assigned: number
+  total: number
+  percent: number
+  rules: ClassificationRule[]
+}
+
+export interface ClassificationResult {
+  total: number
+  classes: ClassificationRow[]
+  sources: Record<string, string>
+}

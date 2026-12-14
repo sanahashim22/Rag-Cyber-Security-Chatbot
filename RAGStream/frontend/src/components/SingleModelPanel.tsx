@@ -5,6 +5,7 @@ import type { AlertEntry, MetaInfo } from '../api/types'
 import { AlertCountField, useAlertCount } from './FileSelector'
 import { Callout, Expander, ProgressBar, Tabs } from './Common'
 import { AlertTypeAnalysis } from './AlertTypeAnalysis'
+import { EventClassification } from './EventClassification'
 import { RankingOverview, ReasoningView, ReportView, TimingView } from './RankingShared'
 
 export function SingleModelPanel({
@@ -41,12 +42,18 @@ export function SingleModelPanel({
   const [jobId, setJobId] = useState<string | null>(null)
   const alertCount = useAlertCount(entries.length, autoRunLimit)
   const [tab, setTab] = useState('ranking')
+  // The exact alerts sent with the last run, so the classification tab
+  // counts the same alerts the other tabs show.
+  const [ranEntries, setRanEntries] = useState<AlertEntry[]>([])
 
   const start = useMutation({
-    mutationFn: () =>
-      api.runRanking({
-        entries: entries.slice(0, alertCount.count), model, run_judge: runJudge, run_mismatch: runMismatch, run_correlation: runCorrelation, repeats,
-      }),
+    mutationFn: () => {
+      const runEntries = entries.slice(0, alertCount.count)
+      setRanEntries(runEntries)
+      return api.runRanking({
+        entries: runEntries, model, run_judge: runJudge, run_mismatch: runMismatch, run_correlation: runCorrelation, repeats,
+      })
+    },
     onSuccess: (r) => setJobId(r.job_id),
   })
 
@@ -128,6 +135,7 @@ export function SingleModelPanel({
               { key: 'report', label: '📄 Report & Material' },
               { key: 'timing', label: '⏱️ Timing' },
               { key: 'analysis', label: '🧩 Analysis' },
+              { key: 'classification', label: '🥧 Event Classification' },
             ]}
           />
           {tab === 'ranking' && (
@@ -149,6 +157,9 @@ export function SingleModelPanel({
               columns={[{ label: result.model ?? model, rows: result.alert_table }]}
               filename={`alert_type_analysis_${(result.model ?? model).replace(':', '_')}.xlsx`}
             />}
+          {tab === 'classification' && (
+            <EventClassification entries={ranEntries} filename="event_classification.xlsx" />
+          )}
           {tab === 'timing' && (
             <TimingView
               processed={result.processed}

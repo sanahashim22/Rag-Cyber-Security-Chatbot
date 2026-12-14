@@ -1,5 +1,6 @@
 import type {
   AlertEntry,
+  ClassificationResult,
   ComparisonResult,
   EntriesResult,
   IntelLocalStatus,
@@ -40,6 +41,8 @@ export const api = {
     req<EntriesResult>(`/alerts/entries${file ? `?file=${encodeURIComponent(file)}` : ''}`),
   pullAlerts: (body: { base_url: string; token: string; length?: string; last_n?: number }) =>
     req<{ ok: boolean; message: string }>('/alerts/pull', { method: 'POST', body: JSON.stringify(body) }),
+  classification: (entries: AlertEntry[]) =>
+    req<ClassificationResult>('/alerts/classification', { method: 'POST', body: JSON.stringify({ entries }) }),
   idsWindowLengths: () => req<{ lengths: string[] }>('/alerts/ids-dashboard-window-lengths'),
 
   intelLocal: () => req<IntelLocalStatus>('/intel/local'),
