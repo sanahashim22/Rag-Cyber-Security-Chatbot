@@ -20,6 +20,10 @@ class RunRankingRequest(BaseModel):
     repeats: int = 1
 
 
+class ClassificationRequest(BaseModel):
+    entries: List[Dict[str, Any]]
+
+
 class RunComparisonRequest(BaseModel):
     entries: List[Dict[str, Any]]
     run_judge: bool = True

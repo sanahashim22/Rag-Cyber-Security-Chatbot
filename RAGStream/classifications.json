@@ -1,0 +1,434 @@
+{
+  "_about": "Official Snort 3 and Suricata classtype lists, merged (one entry per short name). Used to turn the long description an alert carries (Snort 'class', Suricata 'category') into the short classtype name and its default priority (1 = most severe).",
+  "_sources": {
+    "snort3": "https://github.com/snort3/snort3/blob/master/lua/snort_defaults.lua (default_classifications)",
+    "suricata": "https://github.com/OISF/suricata/blob/master/etc/classification.config"
+  },
+  "classes": [
+    {
+      "short": "attempted-admin",
+      "description": "Attempted Administrator Privilege Gain",
+      "priority": 1,
+      "engines": [
+        "snort3",
+        "suricata"
+      ]
+    },
+    {
+      "short": "attempted-user",
+      "description": "Attempted User Privilege Gain",
+      "priority": 1,
+      "engines": [
+        "snort3",
+        "suricata"
+      ]
+    },
+    {
+      "short": "client-side-exploit",
+      "description": "Known client side exploit attempt",
+      "priority": 1,
+      "engines": [
+        "snort3"
+      ]
+    },
+    {
+      "short": "command-and-control",
+      "description": "Malware Command and Control Activity Detected",
+      "priority": 1,
+      "engines": [
+        "suricata"
+      ]
+    },
+    {
+      "short": "credential-theft",
+      "description": "Successful Credential Theft Detected",
+      "priority": 1,
+      "engines": [
+        "suricata"
+      ]
+    },
+    {
+      "short": "domain-c2",
+      "description": "Domain Observed Used for C2 Detected",
+      "priority": 1,
+      "engines": [
+        "suricata"
+      ]
+    },
+    {
+      "short": "exploit-kit",
+      "description": "Exploit Kit Activity Detected",
+      "priority": 1,
+      "engines": [
+        "suricata"
+      ]
+    },
+    {
+      "short": "file-format",
+      "description": "Known malicious file or file based exploit",
+      "priority": 1,
+      "engines": [
+        "snort3"
+      ]
+    },
+    {
+      "short": "inappropriate-content",
+      "description": "Inappropriate Content was Detected",
+      "priority": 1,
+      "engines": [
+        "snort3",
+        "suricata"
+      ]
+    },
+    {
+      "short": "malware-cnc",
+      "description": "Known malware command and control traffic",
+      "priority": 1,
+      "engines": [
+        "snort3"
+      ]
+    },
+    {
+      "short": "policy-violation",
+      "description": "Potential Corporate Privacy Violation",
+      "priority": 1,
+      "engines": [
+        "snort3",
+        "suricata"
+      ]
+    },
+    {
+      "short": "shellcode-detect",
+      "description": "Executable code was detected",
+      "priority": 1,
+      "engines": [
+        "snort3",
+        "suricata"
+      ]
+    },
+    {
+      "short": "successful-admin",
+      "description": "Successful Administrator Privilege Gain",
+      "priority": 1,
+      "engines": [
+        "snort3",
+        "suricata"
+      ]
+    },
+    {
+      "short": "successful-user",
+      "description": "Successful User Privilege Gain",
+      "priority": 1,
+      "engines": [
+        "snort3",
+        "suricata"
+      ]
+    },
+    {
+      "short": "targeted-activity",
+      "description": "Targeted Malicious Activity was Detected",
+      "priority": 1,
+      "engines": [
+        "suricata"
+      ]
+    },
+    {
+      "short": "trojan-activity",
+      "description": "A Network Trojan was detected",
+      "priority": 1,
+      "engines": [
+        "snort3",
+        "suricata"
+      ]
+    },
+    {
+      "short": "unsuccessful-user",
+      "description": "Unsuccessful User Privilege Gain",
+      "priority": 1,
+      "engines": [
+        "snort3",
+        "suricata"
+      ]
+    },
+    {
+      "short": "web-application-attack",
+      "description": "Web Application Attack",
+      "priority": 1,
+      "engines": [
+        "snort3",
+        "suricata"
+      ]
+    },
+    {
+      "short": "attempted-dos",
+      "description": "Attempted Denial of Service",
+      "priority": 2,
+      "engines": [
+        "snort3",
+        "suricata"
+      ]
+    },
+    {
+      "short": "attempted-recon",
+      "description": "Attempted Information Leak",
+      "priority": 2,
+      "engines": [
+        "snort3",
+        "suricata"
+      ]
+    },
+    {
+      "short": "bad-unknown",
+      "description": "Potentially Bad Traffic",
+      "priority": 2,
+      "engines": [
+        "snort3",
+        "suricata"
+      ]
+    },
+    {
+      "short": "coin-mining",
+      "description": "Crypto Currency Mining Activity Detected",
+      "priority": 2,
+      "engines": [
+        "suricata"
+      ]
+    },
+    {
+      "short": "default-login-attempt",
+      "description": "Attempt to login by a default username and password",
+      "priority": 2,
+      "engines": [
+        "snort3",
+        "suricata"
+      ]
+    },
+    {
+      "short": "denial-of-service",
+      "description": "Detection of a Denial of Service Attack",
+      "priority": 2,
+      "engines": [
+        "snort3",
+        "suricata"
+      ]
+    },
+    {
+      "short": "external-ip-check",
+      "description": "Device Retrieving External IP Address Detected",
+      "priority": 2,
+      "engines": [
+        "suricata"
+      ]
+    },
+    {
+      "short": "misc-attack",
+      "description": "Misc Attack",
+      "priority": 2,
+      "engines": [
+        "snort3",
+        "suricata"
+      ]
+    },
+    {
+      "short": "non-standard-protocol",
+      "description": "Detection of a non-standard protocol or event",
+      "priority": 2,
+      "engines": [
+        "snort3",
+        "suricata"
+      ]
+    },
+    {
+      "short": "pup-activity",
+      "description": "Possibly Unwanted Program Detected",
+      "priority": 2,
+      "engines": [
+        "suricata"
+      ]
+    },
+    {
+      "short": "rpc-portmap-decode",
+      "description": "Decode of an RPC Query",
+      "priority": 2,
+      "engines": [
+        "snort3",
+        "suricata"
+      ]
+    },
+    {
+      "short": "sdf",
+      "description": "Sensitive Data",
+      "priority": 2,
+      "engines": [
+        "snort3"
+      ]
+    },
+    {
+      "short": "social-engineering",
+      "description": "Possible Social Engineering Attempted",
+      "priority": 2,
+      "engines": [
+        "suricata"
+      ]
+    },
+    {
+      "short": "successful-dos",
+      "description": "Denial of Service",
+      "priority": 2,
+      "engines": [
+        "snort3",
+        "suricata"
+      ]
+    },
+    {
+      "short": "successful-recon-largescale",
+      "description": "Large Scale Information Leak",
+      "priority": 2,
+      "engines": [
+        "snort3",
+        "suricata"
+      ]
+    },
+    {
+      "short": "successful-recon-limited",
+      "description": "Information Leak",
+      "priority": 2,
+      "engines": [
+        "snort3",
+        "suricata"
+      ]
+    },
+    {
+      "short": "suspicious-filename-detect",
+      "description": "A suspicious filename was detected",
+      "priority": 2,
+      "engines": [
+        "snort3",
+        "suricata"
+      ]
+    },
+    {
+      "short": "suspicious-login",
+      "description": "An attempted login using a suspicious username was detected",
+      "priority": 2,
+      "engines": [
+        "snort3",
+        "suricata"
+      ]
+    },
+    {
+      "short": "system-call-detect",
+      "description": "A system call was detected",
+      "priority": 2,
+      "engines": [
+        "snort3",
+        "suricata"
+      ]
+    },
+    {
+      "short": "unusual-client-port-connection",
+      "description": "A client was using an unusual port",
+      "priority": 2,
+      "engines": [
+        "snort3",
+        "suricata"
+      ]
+    },
+    {
+      "short": "web-application-activity",
+      "description": "Access to a potentially vulnerable web application",
+      "priority": 2,
+      "engines": [
+        "snort3",
+        "suricata"
+      ]
+    },
+    {
+      "short": "icmp-event",
+      "description": "Generic ICMP event",
+      "priority": 3,
+      "engines": [
+        "snort3",
+        "suricata"
+      ]
+    },
+    {
+      "short": "misc-activity",
+      "description": "Misc activity",
+      "priority": 3,
+      "engines": [
+        "snort3",
+        "suricata"
+      ]
+    },
+    {
+      "short": "network-scan",
+      "description": "Detection of a Network Scan",
+      "priority": 3,
+      "engines": [
+        "snort3",
+        "suricata"
+      ]
+    },
+    {
+      "short": "not-suspicious",
+      "description": "Not Suspicious Traffic",
+      "priority": 3,
+      "engines": [
+        "snort3",
+        "suricata"
+      ]
+    },
+    {
+      "short": "protocol-command-decode",
+      "description": "Generic Protocol Command Decode",
+      "priority": 3,
+      "engines": [
+        "snort3",
+        "suricata"
+      ]
+    },
+    {
+      "short": "string-detect",
+      "description": "A suspicious string was detected",
+      "priority": 3,
+      "engines": [
+        "snort3",
+        "suricata"
+      ]
+    },
+    {
+      "short": "unknown",
+      "description": "Unknown Traffic",
+      "priority": 3,
+      "engines": [
+        "snort3",
+        "suricata"
+      ]
+    },
+    {
+      "short": "tcp-connection",
+      "description": "A TCP connection was detected",
+      "priority": 4,
+      "engines": [
+        "snort3",
+        "suricata"
+      ]
+    }
+  ],
+  "_builtin_note": "Snort built-in rules (no rule text) have no classtype, so Snort reports class 'none'. These gids get a class assigned by this project, shown as 'assigned by us' in the UI - not by the IDS.",
+  "builtin_gid_classes": {
+    "112": {
+      "short": "bad-unknown",
+      "why": "arp_spoof inspector - ARP spoofing / unusual ARP traffic"
+    },
+    "116": {
+      "short": "protocol-command-decode",
+      "why": "packet decoder - malformed or unusual packet headers"
+    },
+    "122": {
+      "short": "network-scan",
+      "why": "port_scan inspector - port scans and sweeps"
+    }
+  }
+}

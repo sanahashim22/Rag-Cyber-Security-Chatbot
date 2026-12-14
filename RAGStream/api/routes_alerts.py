@@ -1,7 +1,8 @@
 from fastapi import APIRouter
 
 from . import alert_inputs_service as svc
-from .schemas import PullAlertsRequest
+from . import classification_service
+from .schemas import ClassificationRequest, PullAlertsRequest
 
 router = APIRouter(prefix="/api/alerts", tags=["alerts"])
 
@@ -34,3 +35,10 @@ def pull(req: PullAlertsRequest):
 @router.get("/ids-dashboard-window-lengths")
 def window_lengths():
     return {"lengths": svc.IDS_DASHBOARD_WINDOW_LENGTHS}
+
+
+@router.post("/classification")
+def classification(req: ClassificationRequest):
+    """Events by Classification - alerts counted per IDS classtype, split
+    by engine. Pure counting, no LLM."""
+    return classification_service.classify_entries(req.entries)
