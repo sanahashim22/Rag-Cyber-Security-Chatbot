@@ -13,14 +13,6 @@ const SLICE_COLORS = ['#338ced', '#e76624', '#00a888', '#d28e05', '#e24d8b', '#0
 const OTHER_COLOR = '#768390'
 const CARD_SURFACE = '#0f1520'
 
-const SOURCE_LABEL: Record<ClassificationRow['source'], string> = {
-  ids: 'From the IDS',
-  assigned: 'Assigned by us',
-  mixed: 'IDS + assigned by us',
-  none: 'No class',
-  unknown: 'Not in official list',
-}
-
 const pct = (n: number) => `${n.toFixed(1)}%`
 
 const PRIORITY_WORD: Record<number, string> = { 1: 'High', 2: 'Medium', 3: 'Low', 4: 'Very low' }
@@ -100,7 +92,7 @@ export function EventClassification({ entries, filename }: { entries: AlertEntry
     setDownloading(true)
     setDownloadError(null)
     try {
-      const headers = ['Classification', 'Description', 'Priority', 'Snort', 'Suricata', 'Total events', '% of events', 'Source', 'Rules (events)']
+      const headers = ['Classification', 'Description', 'Priority', 'Snort', 'Suricata', 'Total', '% of total', 'Rules (events)']
       const rows = data.classes.map((c) => [
         c.short,
         c.description,
@@ -109,10 +101,9 @@ export function EventClassification({ entries, filename }: { entries: AlertEntry
         c.suricata,
         c.total,
         pct(c.percent),
-        SOURCE_LABEL[c.source] + (c.assigned && c.source === 'mixed' ? ` (${c.assigned} assigned)` : ''),
         c.rules.map((r) => `${r.engine} ${r.gid}:${r.sid} - ${r.message} (${r.count})`).join('\n'),
       ])
-      rows.push(['Total', '', '', data.classes.reduce((n, c) => n + c.snort, 0), data.classes.reduce((n, c) => n + c.suricata, 0), data.total, '100%', '', ''])
+      rows.push(['Total', '', '', data.classes.reduce((n, c) => n + c.snort, 0), data.classes.reduce((n, c) => n + c.suricata, 0), data.total, '100.0%', ''])
       const { excel_base64 } = await api.tableXlsx({ title: 'Events by Classification', sheet_name: 'Classification', header_groups: [], headers, rows })
       downloadBase64(filename, excel_base64, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
     } catch (e) {
@@ -157,6 +148,12 @@ export function EventClassification({ entries, filename }: { entries: AlertEntry
           </PieChart>
         </div>
         <ul className="ec-legend">
+          <li className="ec-legend-head">
+            <span />
+            <span>Classification</span>
+            <span className="ec-legend-count">Events</span>
+            <span className="ec-legend-pct">% of total</span>
+          </li>
           {slices.map((s) => (
             <li key={s.key}>
               <span className="ec-swatch" style={{ background: s.color }} />
@@ -186,8 +183,7 @@ export function EventClassification({ entries, filename }: { entries: AlertEntry
               <th className="num">Snort</th>
               <th className="num">Suricata</th>
               <th className="num">Total</th>
-              <th className="num">%</th>
-              <th>Source</th>
+              <th className="num">% of total</th>
             </tr>
           </thead>
           <tbody>
@@ -205,14 +201,10 @@ export function EventClassification({ entries, filename }: { entries: AlertEntry
                   <td className="num">{c.suricata || '—'}</td>
                   <td className="num"><b>{c.total}</b></td>
                   <td className="num">{pct(c.percent)}</td>
-                  <td>
-                    <span className={`ec-source ${c.source}`}>{SOURCE_LABEL[c.source]}</span>
-                    {c.source === 'mixed' && <div className="small-muted">{c.assigned} of {c.total} assigned by us</div>}
-                  </td>
                 </tr>
                 {open === c.short && (
                   <tr className="ec-rules-row">
-                    <td colSpan={8}>
+                    <td colSpan={7}>
                       <table className="ec-rules">
                         <thead>
                           <tr><th>Engine</th><th>Rule (gid:sid)</th><th>Message</th><th className="num">Events</th><th>Class from</th></tr>
