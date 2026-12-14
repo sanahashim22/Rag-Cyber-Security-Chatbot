@@ -653,7 +653,8 @@ details.expander .expander-body > * + * { margin-top: 14px; }
   padding: 18px 26px; margin-bottom: 22px;
 }
 .ec-pie { flex: 0 0 auto; }
-.ec-legend { list-style: none; margin: 0; padding: 0; flex: 1 1 320px; max-width: 520px; }
+.ec-pie-label text { fill: var(--text); font-size: 13px; font-variant-numeric: tabular-nums; }
+.ec-legend { list-style: none; margin: 0 auto; padding: 0; flex: 1 1 360px; max-width: 560px; }
 .ec-legend li {
   display: grid; grid-template-columns: 14px 1fr 64px 92px; align-items: center; gap: 10px;
   padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 14px; color: var(--text);
