@@ -415,20 +415,5 @@
         "suricata"
       ]
     }
-  ],
-  "_builtin_note": "Snort built-in rules (no rule text) have no classtype, so Snort reports class 'none'. These gids get a class assigned by this project, shown as 'assigned by us' in the UI - not by the IDS.",
-  "builtin_gid_classes": {
-    "112": {
-      "short": "bad-unknown",
-      "why": "arp_spoof inspector - ARP spoofing / unusual ARP traffic"
-    },
-    "116": {
-      "short": "protocol-command-decode",
-      "why": "packet decoder - malformed or unusual packet headers"
-    },
-    "122": {
-      "short": "network-scan",
-      "why": "port_scan inspector - port scans and sweeps"
-    }
-  }
+  ]
 }

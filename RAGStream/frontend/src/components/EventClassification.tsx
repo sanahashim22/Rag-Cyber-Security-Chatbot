@@ -142,7 +142,7 @@ export function EventClassification({ entries, filename }: { entries: AlertEntry
 
   const slices = buildSlices(data.classes)
   const labels = layoutLabels(slices, data.total)
-  const assignedTotal = data.classes.reduce((n, c) => n + c.assigned, 0)
+  const noneRow = data.classes.find((c) => c.short === 'none')
 
   const download = async () => {
     setDownloading(true)
@@ -175,8 +175,11 @@ export function EventClassification({ entries, filename }: { entries: AlertEntry
       <p className="small-muted" style={{ marginTop: 0 }}>
         Each event's class comes from the IDS rule itself (Snort <code>class</code>, Suricata <code>category</code>),
         matched to the official Snort 3 / Suricata classtype list for its short name and default priority.
-        {assignedTotal > 0 && (
-          <> Snort's built-in rules carry no class; their {assignedTotal} events were <b>assigned a class by us</b>.</>
+        {noneRow && (
+          <>
+            {' '}<b>none</b> is shown exactly as Snort reports it: its {noneRow.total} events come from Snort's built-in
+            rules (written in Snort's code, not a rules file), which have no classtype.
+          </>
         )}
       </p>
 
@@ -282,7 +285,7 @@ export function EventClassification({ entries, filename }: { entries: AlertEntry
                     <td colSpan={7}>
                       <table className="ec-rules">
                         <thead>
-                          <tr><th>Engine</th><th>Rule (gid:sid)</th><th>Message</th><th className="num">Events</th><th>Class from</th></tr>
+                          <tr><th>Engine</th><th>Rule (gid:sid)</th><th>Message</th><th className="num">Events</th></tr>
                         </thead>
                         <tbody>
                           {c.rules.map((r) => (
@@ -291,7 +294,6 @@ export function EventClassification({ entries, filename }: { entries: AlertEntry
                               <td>{r.gid}:{r.sid}</td>
                               <td>{r.message}</td>
                               <td className="num">{r.count}</td>
-                              <td>{r.assigned ? <span title={r.why}>Assigned by us — {r.why}</span> : 'IDS rule'}</td>
                             </tr>
                           ))}
                         </tbody>

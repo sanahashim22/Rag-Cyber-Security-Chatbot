@@ -202,20 +202,16 @@ export interface ClassificationRule {
   sid: number | null
   message: string
   count: number
-  /** Snort built-in rule whose class was assigned by us, not the IDS. */
-  assigned: boolean
-  why: string
 }
 
 export interface ClassificationRow {
   short: string
   description: string
   priority: number | null
-  /** ids | assigned (by us) | mixed (both) | none | unknown */
-  source: 'ids' | 'assigned' | 'mixed' | 'none' | 'unknown'
+  /** false for "none" (no classtype) and for classes not in the official lists */
+  official: boolean
   snort: number
   suricata: number
-  assigned: number
   total: number
   percent: number
   rules: ClassificationRule[]

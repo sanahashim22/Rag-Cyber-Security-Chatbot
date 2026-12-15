@@ -9,11 +9,11 @@ Attack"), copied into entry["alert"]["classification"] by
 snort_ranking.extract_combined_detection_entries. This only:
   1. looks the description up in classifications.json (the official Snort 3
      + Suricata lists, merged) to get the short classtype name + priority;
-  2. gives Snort's built-in rules (class "none", no rule text) the class
-     listed in classifications.json's builtin_gid_classes, flagged as
-     assigned by us rather than by the IDS;
+  2. keeps anything else exactly as the IDS reported it - e.g. Snort's
+     built-in rules (gid 112/116/122...: no rule text, so no classtype)
+     come through as class "none" and are shown as "none";
   3. counts alerts per class, split by engine.
-No LLM involved.
+No LLM involved, and no class is ever made up here.
 """
 
 from __future__ import annotations
@@ -25,51 +25,48 @@ from typing import Any, Dict, List
 
 CLASSIFICATIONS_PATH = Path(__file__).resolve().parent.parent / "classifications.json"
 
-# Where a row's class came from - shown in the UI.
-SOURCE_IDS = "ids"            # the IDS reported it
-SOURCE_ASSIGNED = "assigned"  # Snort built-in rule, class assigned by us
-SOURCE_NONE = "none"          # no class at all
-SOURCE_UNKNOWN = "unknown"    # a description not in the official lists
-# A row is "mixed" when some of its alerts came with the class from the IDS
-# and others got the same class assigned by us (row["assigned"] counts those).
+_NO_CLASS_VALUES = {"", "none", "null"}
 
-_NO_CLASS_VALUES = {"", "none", "null", "unknown"}
+# IDS-Dashboard writes a rule's priority as a word; these are Snort's own
+# priority numbers for them (1 = most severe). Used only for class "none",
+# which has no official default priority to look up.
+_PRIORITY_WORDS = {"critical": 1, "high": 1, "medium": 2, "low": 3, "info": 4}
 
 
 @lru_cache(maxsize=1)
 def _load_table() -> Dict[str, Any]:
     data = json.loads(CLASSIFICATIONS_PATH.read_text(encoding="utf-8"))
-    by_description = {c["description"].strip().lower(): c for c in data["classes"]}
-    by_short = {c["short"]: c for c in data["classes"]}
     return {
-        "by_description": by_description,
-        "by_short": by_short,
-        "builtin": data.get("builtin_gid_classes", {}),
+        "by_description": {c["description"].strip().lower(): c for c in data["classes"]},
+        "by_short": {c["short"]: c for c in data["classes"]},
         "sources": data.get("_sources", {}),
     }
 
 
-def _resolve(raw_class: Any, gid: Any) -> Dict[str, Any]:
-    """The class row key + its display info for one alert."""
+def _priority_from_alert(raw: Any) -> int | None:
+    """The alert's own priority - a number, a word ("Low"), or this
+    project's "Low - 4" label (word first)."""
+    if isinstance(raw, int):
+        return raw
+    word = str(raw or "").split("-")[0].strip().lower()
+    return _PRIORITY_WORDS.get(word)
+
+
+def _resolve(raw_class: Any, alert_priority: Any) -> Dict[str, Any]:
+    """The class row for one alert, named exactly as the IDS reported it."""
     table = _load_table()
     text = str(raw_class or "").strip()
     low = text.lower()
 
     if low in _NO_CLASS_VALUES:
-        builtin = table["builtin"].get(str(gid))
-        if builtin and builtin["short"] in table["by_short"]:
-            c = table["by_short"][builtin["short"]]
-            return {"key": c["short"], "short": c["short"], "description": c["description"],
-                    "priority": c["priority"], "source": SOURCE_ASSIGNED, "why": builtin.get("why", "")}
-        return {"key": "none", "short": "unclassified", "description": "No classification in the rule",
-                "priority": None, "source": SOURCE_NONE, "why": ""}
+        return {"short": "none", "description": "none (the rule has no classtype)",
+                "priority": _priority_from_alert(alert_priority), "official": False}
 
     c = table["by_description"].get(low) or table["by_short"].get(low)
     if c:
-        return {"key": c["short"], "short": c["short"], "description": c["description"],
-                "priority": c["priority"], "source": SOURCE_IDS, "why": ""}
-    return {"key": f"raw::{low}", "short": text, "description": text,
-            "priority": None, "source": SOURCE_UNKNOWN, "why": ""}
+        return {"short": c["short"], "description": c["description"], "priority": c["priority"], "official": True}
+    # Not in the official lists (custom classification.config entry) - keep it as reported.
+    return {"short": text, "description": text, "priority": _priority_from_alert(alert_priority), "official": False}
 
 
 def classify_entries(entries: List[Dict[str, Any]]) -> Dict[str, Any]:
@@ -84,20 +81,13 @@ def classify_entries(entries: List[Dict[str, Any]]) -> Dict[str, Any]:
         engine = str(alert.get("engine") or "snort").lower()
         engine = engine if engine in ("snort", "suricata") else "snort"
         gid, sid = alert.get("gid"), alert.get("sid")
-        info = _resolve(alert.get("classification"), gid)
+        info = _resolve(alert.get("classification"), alert.get("priority"))
 
-        assigned = info["source"] == SOURCE_ASSIGNED
-        row = rows.get(info["key"])
+        row = rows.get(info["short"])
         if row is None:
-            row = rows[info["key"]] = {
-                "short": info["short"], "description": info["description"], "priority": info["priority"],
-                "source": info["source"], "snort": 0, "suricata": 0, "assigned": 0, "total": 0, "rules": {},
-            }
-        elif row["source"] != info["source"]:
-            row["source"] = "mixed"  # some alerts from the IDS, some assigned by us
+            row = rows[info["short"]] = {**info, "snort": 0, "suricata": 0, "total": 0, "rules": {}}
         row[engine] += 1
         row["total"] += 1
-        row["assigned"] += int(assigned)
 
         rule_key = f"{engine}:{gid}:{sid}"
         rule = row["rules"].get(rule_key)
@@ -105,7 +95,6 @@ def classify_entries(entries: List[Dict[str, Any]]) -> Dict[str, Any]:
             rule = row["rules"][rule_key] = {
                 "engine": engine, "gid": gid, "sid": sid,
                 "message": alert.get("alert_message") or "", "count": 0,
-                "assigned": assigned, "why": info["why"],
             }
         rule["count"] += 1
 
