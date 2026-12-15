@@ -548,6 +548,20 @@ def _format_other_system_severity(raw: Any) -> Any:
     return raw
 
 
+def _split_host_port(raw: Any) -> Tuple[str, str]:
+    """ "192.168.50.1:1900" / "[fe80::1]:1900" (IPv6 in brackets) / a bare
+    address with no port -> (ip, port_or_empty). Splitting at the first ":"
+    would cut an IPv6 address down to "[fe80"."""
+    text = str(raw or "").strip()
+    if text.startswith("["):
+        host, _, rest = text[1:].partition("]")
+        return host, rest[1:] if rest.startswith(":") else ""
+    if text.count(":") == 1:
+        host, _, port = text.partition(":")
+        return host, port
+    return text, ""  # IPv4 without a port, or a bare IPv6 address
+
+
 def extract_combined_detection_entries(data: Dict) -> List[Dict]:
     """Normalizes an ids.combined-detections export's "rules" + "packets"
     into this project's usual flat alert-entry shape - one entry per
@@ -563,8 +577,8 @@ def extract_combined_detection_entries(data: Dict) -> List[Dict]:
         packet_no = packet.get("packet")
         timestamp = packet.get("time")
         protocol = packet.get("protocol")
-        src_ip, _, src_port = str(packet.get("src", "") or "").partition(":")
-        dst_ip, _, dst_port = str(packet.get("dst", "") or "").partition(":")
+        src_ip, src_port = _split_host_port(packet.get("src"))
+        dst_ip, dst_port = _split_host_port(packet.get("dst"))
 
         for engine in ("snort", "suricata"):
             for hit in packet.get(engine, []) or []:
