@@ -7,6 +7,10 @@ import { Callout } from './components/Common'
 import { SingleModelPanel } from './components/SingleModelPanel'
 import { ChatWidget } from './components/ChatWidget'
 
+const DEFAULT_CHAT_MODEL = 'llama3.2'
+// Ranking-only models that can't generate a chat answer.
+const NON_CHAT_MODELS = new Set(['jevk5-gguf'])
+
 export default function App() {
   const { data: meta } = useQuery({ queryKey: ['meta'], queryFn: api.meta })
   const { data: modelsInfo } = useQuery({ queryKey: ['models'], queryFn: api.models })
@@ -33,7 +37,11 @@ export default function App() {
     enabled: !!scan && scan.file_summaries.length > 0,
   })
 
-  const [chatModel, setChatModel] = useState('llama3.2')
+  const [chatModel, setChatModel] = useState(DEFAULT_CHAT_MODEL)
+  // The assistant follows the selected ranking model - except JevK5, which
+  // only picks a severity rank and can't write answers, so chat falls back
+  // to the default model then.
+  const followRankingModel = (m: string) => setChatModel(NON_CHAT_MODELS.has(m) ? DEFAULT_CHAT_MODEL : m)
 
   if (!scan || !modelsInfo) {
     return (
@@ -85,7 +93,7 @@ export default function App() {
                   meta={meta}
                   onBusyChange={setBusy}
                   collapseSignal={collapseSignal}
-                  onModelChange={setChatModel}
+                  onModelChange={followRankingModel}
                 />
 
                 <ChatWidget model={chatModel} busy={anyBusy} />
