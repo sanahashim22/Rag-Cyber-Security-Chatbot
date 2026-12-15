@@ -30,25 +30,27 @@ const ruleId = (s: TopSignature) => `${s.gid}:${s.sid}${s.rev != null ? `:${s.re
  * has no year - parsing it as a date would invent one - so it's shown as is. */
 const time = (t: string | null) => (!t ? '—' : /^\d{4}-\d{2}-\d{2}T/.test(t) ? formatPKT(t).replace(/ PKT$/, '') : t.replace(/\.\d+$/, ''))
 
-function CountedList({ title, items, unique }: { title: string; items: CountedValue[]; unique?: number }) {
+/** Every value with how many of this signature's events had it - the
+ * counts add up to the signature's events. A "none" row counts the events
+ * that have no such value at all, and says why. */
+function CountedList({ title, items }: { title: string; items: CountedValue[] }) {
+  const distinct = items.filter((i) => i.value != null).length
   return (
     <div className="ts-breakdown">
       <div className="ts-breakdown-title">
         {title}
-        {unique != null && unique > items.length && <span className="small-muted"> (top {items.length} of {unique})</span>}
+        {distinct > 1 && <span className="small-muted"> ({distinct})</span>}
       </div>
-      {items.length === 0 ? (
-        <div className="small-muted">— not in the alert</div>
-      ) : (
-        <ul>
-          {items.map((i) => (
-            <li key={i.value}>
-              <span className="ts-breakdown-value">{i.value}</span>
-              <span className="ts-breakdown-count">{i.count}</span>
-            </li>
-          ))}
-        </ul>
-      )}
+      <ul>
+        {items.map((i) => (
+          <li key={i.value ?? '__none'} className={i.value == null ? 'ts-none' : undefined}>
+            <span className="ts-breakdown-value">
+              {i.value ?? <>none <span className="small-muted">— {i.reason}</span></>}
+            </span>
+            <span className="ts-breakdown-count">{i.count}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }
@@ -80,7 +82,7 @@ export function TopSignatures({ entries, filename }: { entries: AlertEntry[]; fi
     try {
       const headers = ['#', 'Signature', 'Engine', 'Rule (gid:sid:rev)', 'Events', '% of total',
         `First seen${timesArePKT ? ' (PKT)' : ''}`, `Last seen${timesArePKT ? ' (PKT)' : ''}`, 'Top source → destination', 'Top destination ports', 'Protocols']
-      const list = (items: CountedValue[]) => items.map((i) => `${i.value} (${i.count})`).join('\n')
+      const list = (items: CountedValue[]) => items.map((i) => `${i.value ?? `none - ${i.reason}`} (${i.count})`).join('\n')
       const rows: (string | number)[][] = sigs.map((s, i) => [
         i + 1, s.message, ENGINE_LABEL[s.engine], ruleId(s), s.count, pct(s.percent), time(s.first_seen), time(s.last_seen),
         list(s.top_pairs), list(s.top_destination_ports), list(s.protocols),
@@ -188,10 +190,13 @@ export function TopSignatures({ entries, filename }: { entries: AlertEntry[]; fi
                     <td colSpan={6}>
                       <div className="ts-breakdowns">
                         <CountedList title="Source → destination" items={s.top_pairs} />
-                        <CountedList title="Source IPs" items={s.top_sources} unique={s.unique_sources} />
-                        <CountedList title="Destination IPs" items={s.top_destinations} unique={s.unique_destinations} />
+                        <CountedList title="Source IPs" items={s.top_sources} />
+                        <CountedList title="Destination IPs" items={s.top_destinations} />
                         <CountedList title="Destination ports" items={s.top_destination_ports} />
                         <CountedList title="Protocols" items={s.protocols} />
+                        {(s.mac_pairs ?? []).length > 0 && (
+                          <CountedList title="MAC source → destination" items={s.mac_pairs} />
+                        )}
                       </div>
                     </td>
                   </tr>

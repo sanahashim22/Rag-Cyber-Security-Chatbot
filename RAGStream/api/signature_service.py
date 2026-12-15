@@ -18,12 +18,19 @@ from .classification_service import _resolve
 
 # Up to this many signatures are shown (all of them when there are fewer).
 TOP_N = 20
-# How many entries the per-signature breakdowns (sources, destinations...) keep.
-BREAKDOWN_N = 5
 
 
-def _top(counter: Counter) -> List[Dict[str, Any]]:
-    return [{"value": v, "count": n} for v, n in counter.most_common(BREAKDOWN_N)]
+def _all(counter: Counter, missing: int = 0, missing_protocols: Counter | None = None,
+         what: str = "") -> List[Dict[str, Any]]:
+    """Every value with its event count, most common first. Events that have
+    no value at all (e.g. IGMP has no ports, ARP has no IP addresses) are
+    counted in a last "none" row, with the protocols that explain why."""
+    out: List[Dict[str, Any]] = [{"value": v, "count": n} for v, n in counter.most_common()]
+    if missing:
+        protos = ", ".join(p for p, _ in (missing_protocols or Counter()).most_common())
+        reason = f"{protos} has no {what}" if protos else f"no {what} in the alert"
+        out.append({"value": None, "count": missing, "reason": reason})
+    return out
 
 
 def top_signatures(entries: List[Dict[str, Any]]) -> Dict[str, Any]:
@@ -50,6 +57,9 @@ def top_signatures(entries: List[Dict[str, Any]]) -> Dict[str, Any]:
                 "priority": cls["priority"],
                 "count": 0, "first_seen": None, "last_seen": None,
                 "_src": Counter(), "_dst": Counter(), "_dport": Counter(), "_proto": Counter(), "_pair": Counter(),
+                "_mac_pair": Counter(),
+                # protocols of the events that have no IP / no destination port / no protocol
+                "_noip": Counter(), "_noport": Counter(), "_noproto": 0,
             }
         sig["count"] += 1
 
@@ -61,6 +71,11 @@ def top_signatures(entries: List[Dict[str, Any]]) -> Dict[str, Any]:
             if sig["last_seen"] is None or ts > sig["last_seen"]:
                 sig["last_seen"] = ts
 
+        proto = str(alert.get("protocol") or "")
+        if proto:
+            sig["_proto"][proto] += 1
+        else:
+            sig["_noproto"] += 1
         src, dst = alert.get("source_ip"), alert.get("destination_ip")
         if src:
             sig["_src"][str(src)] += 1
@@ -68,10 +83,15 @@ def top_signatures(entries: List[Dict[str, Any]]) -> Dict[str, Any]:
             sig["_dst"][str(dst)] += 1
         if src or dst:
             sig["_pair"][f"{src or '?'} → {dst or '?'}"] += 1
+        else:
+            sig["_noip"][proto or "?"] += 1
+            mac = entry.get("mac") if isinstance(entry, dict) else None
+            if isinstance(mac, dict) and (mac.get("src") or mac.get("dst")):
+                sig["_mac_pair"][f"{mac.get('src') or '?'} → {mac.get('dst') or '?'}"] += 1
         if alert.get("destination_port") is not None:
             sig["_dport"][str(alert["destination_port"])] += 1
-        if alert.get("protocol"):
-            sig["_proto"][str(alert["protocol"])] += 1
+        else:
+            sig["_noport"][proto or "?"] += 1
 
     ranked = sorted(sigs.values(), key=lambda s: (-s["count"], s["message"]))
     out = []
@@ -81,11 +101,13 @@ def top_signatures(entries: List[Dict[str, Any]]) -> Dict[str, Any]:
             "percent": round(100.0 * s["count"] / total, 2) if total else 0.0,
             "unique_sources": len(s["_src"]),
             "unique_destinations": len(s["_dst"]),
-            "top_sources": _top(s["_src"]),
-            "top_destinations": _top(s["_dst"]),
-            "top_pairs": _top(s["_pair"]),
-            "top_destination_ports": _top(s["_dport"]),
-            "protocols": _top(s["_proto"]),
+            "top_sources": _all(s["_src"], s["count"] - sum(s["_src"].values()), s["_noip"], "IP addresses"),
+            "top_destinations": _all(s["_dst"], s["count"] - sum(s["_dst"].values()), s["_noip"], "IP addresses"),
+            "top_pairs": _all(s["_pair"], s["count"] - sum(s["_pair"].values()), s["_noip"], "IP addresses"),
+            "top_destination_ports": _all(s["_dport"], s["count"] - sum(s["_dport"].values()), s["_noport"], "ports"),
+            "protocols": _all(s["_proto"], s["_noproto"], None, "protocol"),
+            # only for events without IPs (e.g. ARP): their Ethernet addresses
+            "mac_pairs": _all(s["_mac_pair"]),
         })
 
     shown = out[:TOP_N]

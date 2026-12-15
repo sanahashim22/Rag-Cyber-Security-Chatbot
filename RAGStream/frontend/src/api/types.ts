@@ -224,8 +224,11 @@ export interface ClassificationResult {
 }
 
 export interface CountedValue {
-  value: string
+  /** null = the events that have no value at all (e.g. IGMP has no ports) */
+  value: string | null
   count: number
+  /** why there's no value - only on the null row */
+  reason?: string
 }
 
 export interface TopSignature {
@@ -249,6 +252,8 @@ export interface TopSignature {
   top_pairs: CountedValue[]
   top_destination_ports: CountedValue[]
   protocols: CountedValue[]
+  /** Ethernet addresses of the events that have no IP layer (e.g. ARP) */
+  mac_pairs: CountedValue[]
 }
 
 export interface TopSignaturesResult {

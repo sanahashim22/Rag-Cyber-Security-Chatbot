@@ -644,7 +644,17 @@ def extract_combined_detection_entries(data: Dict) -> List[Dict]:
                     # (e.g. enriched_snort_alerts.json's {"alert_id": N,
                     # "alert": {...}}), so "Alert <id>" labels throughout the
                     # UI/reports show the packet number instead of "?".
-                    entries.append({"alert_id": packet_no, "alert": alert_obj})
+                    entry = {"alert_id": packet_no, "alert": alert_obj}
+                    # Ethernet addresses, for packets with no IP layer (ARP
+                    # has MACs but no IPs or ports). Kept OUTSIDE "alert" on
+                    # purpose: the whole "alert" dict goes into the ranking
+                    # prompt, and this is only for the reporting tabs.
+                    hit_out = hit.get("ids_output", {}) if isinstance(hit.get("ids_output"), dict) else {}
+                    mac_src = hit_out.get("eth_src") or ids_output.get("eth_src")
+                    mac_dst = hit_out.get("eth_dst") or ids_output.get("eth_dst")
+                    if mac_src or mac_dst:
+                        entry["mac"] = {"src": mac_src, "dst": mac_dst}
+                    entries.append(entry)
 
     return entries
 
