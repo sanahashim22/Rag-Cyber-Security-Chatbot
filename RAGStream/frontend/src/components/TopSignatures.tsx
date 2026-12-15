@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { api, downloadBase64 } from '../api/client'
 import type { AlertEntry, CountedValue, TopSignature } from '../api/types'
 import { Callout, SectionLabel, formatPKT } from './Common'
-import { PriorityChip, pct } from './EventClassification'
+import { pct } from './EventClassification'
 
 /** Bars are coloured by engine - the one thing worth telling apart at a
  * glance across up to 20 rows (20 separate hues couldn't be told apart). */
@@ -78,19 +78,18 @@ export function TopSignatures({ entries, filename }: { entries: AlertEntry[]; fi
     setDownloading(true)
     setDownloadError(null)
     try {
-      const headers = ['#', 'Signature', 'Engine', 'Rule (gid:sid:rev)', 'Classification', 'Priority', 'Events', '% of total',
+      const headers = ['#', 'Signature', 'Engine', 'Rule (gid:sid:rev)', 'Events', '% of total',
         `First seen${timesArePKT ? ' (PKT)' : ''}`, `Last seen${timesArePKT ? ' (PKT)' : ''}`, 'Top source → destination', 'Top destination ports', 'Protocols']
       const list = (items: CountedValue[]) => items.map((i) => `${i.value} (${i.count})`).join('\n')
       const rows: (string | number)[][] = sigs.map((s, i) => [
-        i + 1, s.message, ENGINE_LABEL[s.engine], ruleId(s), s.classification,
-        s.priority ?? '-', s.count, pct(s.percent), time(s.first_seen), time(s.last_seen),
+        i + 1, s.message, ENGINE_LABEL[s.engine], ruleId(s), s.count, pct(s.percent), time(s.first_seen), time(s.last_seen),
         list(s.top_pairs), list(s.top_destination_ports), list(s.protocols),
       ])
       if (data.other_count) {
-        rows.push(['', `Other signatures (${data.unique_signatures - sigs.length})`, '', '', '', '', data.other_count,
+        rows.push(['', `Other signatures (${data.unique_signatures - sigs.length})`, '', '', data.other_count,
           pct((100 * data.other_count) / data.total), '', '', '', '', ''])
       }
-      rows.push(['', 'Total', '', '', '', '', data.total, '100.0%', '', '', '', '', ''])
+      rows.push(['', 'Total', '', '', data.total, '100.0%', '', '', '', '', ''])
       const { excel_base64 } = await api.tableXlsx({ title: 'Top Signatures', sheet_name: 'Top signatures', header_groups: [], headers, rows })
       downloadBase64(filename, excel_base64, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
     } catch (e) {
@@ -163,10 +162,6 @@ export function TopSignatures({ entries, filename }: { entries: AlertEntry[]; fi
               <th>Signature</th>
               <th>Engine</th>
               <th>Rule (gid:sid:rev)</th>
-              <th>Classification</th>
-              <th>Priority</th>
-              <th className="num">Events</th>
-              <th className="num">% of total</th>
               <th>First seen{timesArePKT ? ' (PKT)' : ''}</th>
               <th>Last seen{timesArePKT ? ' (PKT)' : ''}</th>
             </tr>
@@ -185,16 +180,12 @@ export function TopSignatures({ entries, filename }: { entries: AlertEntry[]; fi
                     {ENGINE_LABEL[s.engine]}
                   </td>
                   <td className="ts-nowrap">{ruleId(s)}</td>
-                  <td className="ts-nowrap" title={s.classification_description}>{s.classification}</td>
-                  <td><PriorityChip priority={s.priority} /></td>
-                  <td className="num"><b>{s.count}</b></td>
-                  <td className="num">{pct(s.percent)}</td>
                   <td className="ts-time"><TimeCell t={s.first_seen} /></td>
                   <td className="ts-time"><TimeCell t={s.last_seen} /></td>
                 </tr>
                 {open === s.key && (
                   <tr className="ec-rules-row">
-                    <td colSpan={10}>
+                    <td colSpan={6}>
                       <div className="ts-breakdowns">
                         <CountedList title="Source → destination" items={s.top_pairs} />
                         <CountedList title="Source IPs" items={s.top_sources} unique={s.unique_sources} />
