@@ -8,6 +8,9 @@ import { AlertTypeAnalysis } from './AlertTypeAnalysis'
 import { EventClassification } from './EventClassification'
 import { RankingOverview, ReasoningView, ReportView, TimingView } from './RankingShared'
 
+// Ranking-only models: no judge / mismatch / correlation for them.
+const EXTRAS_UNSUPPORTED_MODELS = new Set(['jevk5-gguf'])
+
 export function SingleModelPanel({
   entries,
   autoRunLimit,
@@ -34,6 +37,14 @@ export function SingleModelPanel({
   const [runJudge, setRunJudge] = useState(false)
   const [runMismatch, setRunMismatch] = useState(false)
   const [runCorrelation, setRunCorrelation] = useState(false)
+  // JevK5 only picks a severity rank - it can't write the text the judge,
+  // mismatch justification and correlation checks need, so those are greyed
+  // out and sent as off while it's selected (the user's ticks come back when
+  // switching to another model).
+  const extrasDisabled = EXTRAS_UNSUPPORTED_MODELS.has(model)
+  const judgeOn = runJudge && !extrasDisabled
+  const mismatchOn = runMismatch && !extrasDisabled
+  const correlationOn = runCorrelation && !extrasDisabled
   // Raw string while editing, not a number - see FileSelector.tsx's
   // AutoRunLimitConfirm for why a controlled number input coerced through
   // Number() on every keystroke breaks.
@@ -51,7 +62,7 @@ export function SingleModelPanel({
       const runEntries = entries.slice(0, alertCount.count)
       setRanEntries(runEntries)
       return api.runRanking({
-        entries: runEntries, model, run_judge: runJudge, run_mismatch: runMismatch, run_correlation: runCorrelation, repeats,
+        entries: runEntries, model, run_judge: judgeOn, run_mismatch: mismatchOn, run_correlation: correlationOn, repeats,
       })
     },
     onSuccess: (r) => setJobId(r.job_id),
@@ -78,20 +89,26 @@ export function SingleModelPanel({
           <div className="opt-row">
             <div className="opt-checks">
               <span className="field-label">Optional extra checks</span>
-              <div className="checkbox-group">
-                <label className={`toggle-chip ${runJudge ? 'checked' : ''}`}>
-                  <input type="checkbox" checked={runJudge} onChange={(e) => setRunJudge(e.target.checked)} />
+              <div
+                className={`checkbox-group ${extrasDisabled ? 'disabled' : ''}`}
+                title={extrasDisabled ? `Not available for ${model} - it only picks a severity rank and doesn't write text.` : undefined}
+              >
+                <label className={`toggle-chip ${judgeOn ? 'checked' : ''} ${extrasDisabled ? 'disabled' : ''}`}>
+                  <input type="checkbox" checked={judgeOn} disabled={extrasDisabled} onChange={(e) => setRunJudge(e.target.checked)} />
                   <span className="chip-dot" /> Judge LLM
                 </label>
-                <label className={`toggle-chip ${runMismatch ? 'checked' : ''}`}>
-                  <input type="checkbox" checked={runMismatch} onChange={(e) => setRunMismatch(e.target.checked)} />
+                <label className={`toggle-chip ${mismatchOn ? 'checked' : ''} ${extrasDisabled ? 'disabled' : ''}`}>
+                  <input type="checkbox" checked={mismatchOn} disabled={extrasDisabled} onChange={(e) => setRunMismatch(e.target.checked)} />
                   <span className="chip-dot" /> Mismatch justification
                 </label>
-                <label className={`toggle-chip ${runCorrelation ? 'checked' : ''}`}>
-                  <input type="checkbox" checked={runCorrelation} onChange={(e) => setRunCorrelation(e.target.checked)} />
+                <label className={`toggle-chip ${correlationOn ? 'checked' : ''} ${extrasDisabled ? 'disabled' : ''}`}>
+                  <input type="checkbox" checked={correlationOn} disabled={extrasDisabled} onChange={(e) => setRunCorrelation(e.target.checked)} />
                   <span className="chip-dot" /> Combined/correlated analysis
                 </label>
               </div>
+              {extrasDisabled && (
+                <span className="small-muted extras-note">Not available for {model}: it only picks a severity rank and doesn't write text.</span>
+              )}
             </div>
             <AlertCountField total={entries.length} text={alertCount.text} setText={alertCount.setText} />
             <label title="How many times to re-rank each alert, to check consistency. Each run is a separate LLM call, so more runs take proportionally longer.">
@@ -144,8 +161,8 @@ export function SingleModelPanel({
               alertTable={result.alert_table}
               correlation={result.correlation}
               judgeModel={meta?.judge_model ?? 'gemma2:2b'}
-              runJudge={runJudge}
-              runCorrelation={runCorrelation}
+              runJudge={runJudge && !EXTRAS_UNSUPPORTED_MODELS.has(result.model ?? model)}
+              runCorrelation={runCorrelation && !EXTRAS_UNSUPPORTED_MODELS.has(result.model ?? model)}
               alertCount={entries.length}
             />
           )}

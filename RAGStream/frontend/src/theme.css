@@ -483,6 +483,9 @@ select option { padding: 8px 10px; }
   color: var(--text-strong);
 }
 .toggle-chip.checked .chip-dot { background: #2ea043; border-color: #2ea043; }
+.toggle-chip.disabled { opacity: 0.4; cursor: not-allowed; filter: grayscale(1); }
+.extras-note { display: block; margin-top: 6px; font-size: 12px; }
+.toggle-chip.disabled:hover { border-color: var(--border-card); transform: none; }
 
 .callout { border-radius: 12px; padding: 14px 18px; font-size: 14px; line-height: 1.6; }
 
