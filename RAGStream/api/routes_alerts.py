@@ -1,7 +1,7 @@
 from fastapi import APIRouter
 
 from . import alert_inputs_service as svc
-from . import classification_service
+from . import classification_service, signature_service
 from .schemas import ClassificationRequest, PullAlertsRequest
 
 router = APIRouter(prefix="/api/alerts", tags=["alerts"])
@@ -42,3 +42,10 @@ def classification(req: ClassificationRequest):
     """Events by Classification - alerts counted per IDS classtype, split
     by engine. Pure counting, no LLM."""
     return classification_service.classify_entries(req.entries)
+
+
+@router.post("/top-signatures")
+def top_signatures(req: ClassificationRequest):
+    """Top Signatures - alerts counted per rule (engine + gid:sid), with
+    sources / destinations / ports per signature. Pure counting, no LLM."""
+    return signature_service.top_signatures(req.entries)
