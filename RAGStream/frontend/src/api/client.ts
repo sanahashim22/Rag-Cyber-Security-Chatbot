@@ -8,6 +8,7 @@ import type {
   MetaInfo,
   ScanResult,
   SingleRunResult,
+  TopSignaturesResult,
 } from './types'
 
 // Always relative - works unchanged whether loaded from the Vite dev
@@ -43,6 +44,8 @@ export const api = {
     req<{ ok: boolean; message: string }>('/alerts/pull', { method: 'POST', body: JSON.stringify(body) }),
   classification: (entries: AlertEntry[]) =>
     req<ClassificationResult>('/alerts/classification', { method: 'POST', body: JSON.stringify({ entries }) }),
+  topSignatures: (entries: AlertEntry[]) =>
+    req<TopSignaturesResult>('/alerts/top-signatures', { method: 'POST', body: JSON.stringify({ entries }) }),
   idsWindowLengths: () => req<{ lengths: string[] }>('/alerts/ids-dashboard-window-lengths'),
 
   intelLocal: () => req<IntelLocalStatus>('/intel/local'),

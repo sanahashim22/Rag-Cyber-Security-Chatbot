@@ -222,3 +222,39 @@ export interface ClassificationResult {
   classes: ClassificationRow[]
   sources: Record<string, string>
 }
+
+export interface CountedValue {
+  value: string
+  count: number
+}
+
+export interface TopSignature {
+  key: string
+  engine: 'snort' | 'suricata'
+  gid: number | null
+  sid: number | null
+  rev: number | null
+  message: string
+  classification: string
+  classification_description: string
+  priority: number | null
+  count: number
+  percent: number
+  first_seen: string | null
+  last_seen: string | null
+  unique_sources: number
+  unique_destinations: number
+  top_sources: CountedValue[]
+  top_destinations: CountedValue[]
+  top_pairs: CountedValue[]
+  top_destination_ports: CountedValue[]
+  protocols: CountedValue[]
+}
+
+export interface TopSignaturesResult {
+  total: number
+  unique_signatures: number
+  top_n: number
+  signatures: TopSignature[]
+  other_count: number
+}

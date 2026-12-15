@@ -13,7 +13,7 @@ const SLICE_COLORS = ['#338ced', '#e76624', '#00a888', '#d28e05', '#e24d8b', '#0
 const OTHER_COLOR = '#768390'
 const CARD_SURFACE = '#0f1520'
 
-const pct = (n: number) => `${n.toFixed(1)}%`
+export const pct = (n: number) => `${n.toFixed(1)}%`
 
 const PRIORITY_WORD: Record<number, string> = { 1: 'High', 2: 'Medium', 3: 'Low', 4: 'Very low' }
 
@@ -102,7 +102,7 @@ function colorFor(index: number) {
   return index < SLICE_COLORS.length ? SLICE_COLORS[index] : OTHER_COLOR
 }
 
-function PriorityChip({ priority }: { priority: number | null }) {
+export function PriorityChip({ priority }: { priority: number | null }) {
   if (priority == null) return <span className="small-muted">—</span>
   return (
     <span className="prio-chip">

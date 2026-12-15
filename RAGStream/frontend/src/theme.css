@@ -682,3 +682,34 @@ details.expander .expander-body > * + * { margin-top: 14px; }
 .ec-rules th { text-align: left; color: var(--text-muted); font-weight: 700; padding: 4px 8px; border-bottom: 1px solid var(--border); }
 .ec-rules td { padding: 5px 8px; border-bottom: 1px solid var(--border); }
 .prio-chip { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+
+/* ── Top Signatures tab ───────────────────────────────────────────────── */
+.ts-card {
+  background: linear-gradient(150deg, #121a28, #0c1016);
+  border: 1px solid var(--border-card); border-radius: 16px;
+  padding: 16px 24px 12px; margin-bottom: 22px;
+}
+.ts-legend { display: flex; gap: 18px; justify-content: flex-end; font-size: 13px; color: var(--text); margin-bottom: 6px; }
+.ts-legend-item { display: inline-flex; align-items: center; }
+.ts-list-row {
+  display: grid; grid-template-columns: minmax(260px, 1.3fr) 70px 90px minmax(200px, 1fr);
+  align-items: center; gap: 14px; padding: 7px 0; border-bottom: 1px solid var(--border);
+  font-size: 14px; color: var(--text);
+}
+.ts-list-row .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ts-list-head { color: var(--text-muted); font-size: 12px; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase; border-bottom-color: var(--border-card); }
+.ts-list-other { color: var(--text-muted); }
+.ts-list-total { font-weight: 700; color: var(--text-strong); border-bottom: none; }
+.ts-sig-name { overflow-wrap: anywhere; }
+.ts-muted { color: var(--text-muted); }
+.ts-bar-track { display: block; height: 12px; }
+.ts-bar { display: block; height: 100%; min-width: 2px; border-radius: 0 4px 4px 0; }
+.ts-time { white-space: nowrap; font-size: 12.5px; }
+.ts-nowrap { white-space: nowrap; }
+.ts-sig-cell { min-width: 240px; }
+.ts-breakdowns { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px 26px; }
+.ts-breakdown-title { color: var(--text-muted); font-size: 12px; font-weight: 800; letter-spacing: 0.3px; text-transform: uppercase; margin-bottom: 6px; }
+.ts-breakdown ul { list-style: none; margin: 0; padding: 0; }
+.ts-breakdown li { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+.ts-breakdown-value { overflow-wrap: anywhere; }
+.ts-breakdown-count { font-variant-numeric: tabular-nums; color: var(--text-muted); }

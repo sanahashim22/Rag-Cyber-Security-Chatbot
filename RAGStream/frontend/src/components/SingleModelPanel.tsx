@@ -6,6 +6,7 @@ import { AlertCountField, useAlertCount } from './FileSelector'
 import { Callout, Expander, ProgressBar, Tabs } from './Common'
 import { AlertTypeAnalysis } from './AlertTypeAnalysis'
 import { EventClassification } from './EventClassification'
+import { TopSignatures } from './TopSignatures'
 import { RankingOverview, ReasoningView, ReportView, TimingView } from './RankingShared'
 
 // Ranking-only models: no judge / mismatch / correlation for them.
@@ -153,6 +154,7 @@ export function SingleModelPanel({
               { key: 'timing', label: '⏱️ Timing' },
               { key: 'analysis', label: '🧩 Analysis' },
               { key: 'classification', label: '🥧 Event Classification' },
+              { key: 'signatures', label: '📊 Top Signatures' },
             ]}
           />
           {tab === 'ranking' && (
@@ -177,6 +179,7 @@ export function SingleModelPanel({
           {tab === 'classification' && (
             <EventClassification entries={ranEntries} filename="event_classification.xlsx" />
           )}
+          {tab === 'signatures' && <TopSignatures entries={ranEntries} filename="top_signatures.xlsx" />}
           {tab === 'timing' && (
             <TimingView
               processed={result.processed}
