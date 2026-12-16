@@ -1,7 +1,15 @@
 import type { MetaInfo, ScanResult } from '../api/types'
 import { SettingsMenu } from './SettingsMenu'
 
-/** Slim top bar: short name on the left, settings menu on the right. */
+export type AppView = 'alerts' | 'devices'
+
+const VIEWS: { key: AppView; label: string }[] = [
+  { key: 'alerts', label: '🚨 Alerts' },
+  { key: 'devices', label: '📟 Devices' },
+]
+
+/** Slim top bar: short name and the two views (Alerts / Devices) on the
+ * left, settings menu on the right. */
 export function Header({
   meta,
   idsBaseUrl,
@@ -9,6 +17,8 @@ export function Header({
   scan,
   fileChoice,
   onFileChange,
+  view,
+  onViewChange,
 }: {
   meta?: MetaInfo
   idsBaseUrl: string
@@ -16,10 +26,28 @@ export function Header({
   scan?: ScanResult
   fileChoice: string
   onFileChange: (v: string) => void
+  view: AppView
+  onViewChange: (v: AppView) => void
 }) {
   return (
     <div className="hero-card">
-      <div className="hero-title">🛡️ Alert Severity Ranking</div>
+      <div className="hero-left">
+        <div className="hero-title">🛡️ Alert Severity Ranking</div>
+        <nav className="view-tabs" role="tablist">
+          {VIEWS.map((v) => (
+            <button
+              key={v.key}
+              type="button"
+              role="tab"
+              aria-selected={view === v.key}
+              className={`view-tab${view === v.key ? ' active' : ''}`}
+              onClick={() => onViewChange(v.key)}
+            >
+              {v.label}
+            </button>
+          ))}
+        </nav>
+      </div>
       <SettingsMenu
         meta={meta}
         idsBaseUrl={idsBaseUrl}

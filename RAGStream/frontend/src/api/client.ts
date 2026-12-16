@@ -2,10 +2,12 @@ import type {
   AlertEntry,
   ClassificationResult,
   ComparisonResult,
+  DeviceFile,
   EntriesResult,
   IntelLocalStatus,
   JobStatus,
   MetaInfo,
+  RemoteDevice,
   ScanResult,
   SingleRunResult,
   TopSignaturesResult,
@@ -47,6 +49,14 @@ export const api = {
   topSignatures: (entries: AlertEntry[]) =>
     req<TopSignaturesResult>('/alerts/top-signatures', { method: 'POST', body: JSON.stringify({ entries }) }),
   idsWindowLengths: () => req<{ lengths: string[] }>('/alerts/ids-dashboard-window-lengths'),
+
+  remoteDevices: (body: { base_url: string; token: string; length: string }) =>
+    req<{ ok: boolean; devices?: RemoteDevice[]; error?: string }>('/devices/remote', { method: 'POST', body: JSON.stringify(body) }),
+  pullDevice: (body: { base_url: string; token: string; address: string; name: string | null; length: string }) =>
+    req<{ ok: boolean; message: string; saved_as?: string }>('/devices/pull', { method: 'POST', body: JSON.stringify(body) }),
+  deviceFiles: () => req<{ files: DeviceFile[]; folder: string }>('/devices/files'),
+  deviceEntries: (file: string) =>
+    req<{ entries: AlertEntry[]; error: string | null }>(`/devices/entries?file=${encodeURIComponent(file)}`),
 
   intelLocal: () => req<IntelLocalStatus>('/intel/local'),
   intelRemote: (body: { base_url: string; token: string }) =>

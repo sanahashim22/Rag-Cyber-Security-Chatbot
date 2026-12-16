@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { api } from './api/client'
-import { Header } from './components/Header'
+import { Header, type AppView } from './components/Header'
+import { DevicesPage } from './components/DeviceAlerts'
 import { ALL_FILES_CHOICE } from './components/FileSelector'
 import { Callout } from './components/Common'
 import { SingleModelPanel } from './components/SingleModelPanel'
@@ -21,6 +22,33 @@ export default function App() {
   const idsToken = 'waa9-75nh-ahvr-mjdt'
   const [fileChoice, setFileChoice] = useState(ALL_FILES_CHOICE)
   const [anyBusy, setBusy] = useState(false)
+
+  // Device files (device_alerts/): pulled from the ⋮ menu or sent from
+  // IDS-Dashboard's Devices page. The chosen one is kept across reloads and
+  // falls back to the newest file when it's gone (or none was chosen yet).
+  const { data: deviceFilesResult } = useQuery({ queryKey: ['device-files'], queryFn: api.deviceFiles, refetchInterval: 4000 })
+  const deviceFiles = deviceFilesResult?.files ?? []
+  const [deviceFile, setDeviceFileState] = useState(() => localStorage.getItem('device-file') ?? '')
+  const setDeviceFile = (v: string) => {
+    setDeviceFileState(v)
+    localStorage.setItem('device-file', v)
+  }
+  const newestDeviceFile = deviceFiles[0]?.name ?? ''
+  const deviceFileGone = !deviceFiles.some((f) => f.name === deviceFile)
+  useEffect(() => {
+    if (deviceFilesResult && deviceFileGone && newestDeviceFile !== deviceFile) setDeviceFileState(newestDeviceFile)
+  }, [deviceFilesResult, deviceFileGone, newestDeviceFile, deviceFile])
+
+  const [view, setViewState] = useState<AppView>(() => (localStorage.getItem('app-view') === 'devices' ? 'devices' : 'alerts'))
+  const setView = (v: AppView) => {
+    setViewState(v)
+    localStorage.setItem('app-view', v)
+  }
+  const headerProps = { meta, idsBaseUrl, idsToken, scan, fileChoice, onFileChange: setFileChoice, view, onViewChange: setView }
+  const devicesPage = (
+    <DevicesPage baseUrl={idsBaseUrl} token={idsToken} active={view === 'devices'}
+      files={deviceFiles} value={deviceFile} onChange={setDeviceFile} />
+  )
 
   // Close the ranking options box whenever a
   // ranking run starts or finishes, so the results get the screen space.
@@ -47,8 +75,8 @@ export default function App() {
     return (
       <div className="app-shell">
         <div className="app-main">
-          <Header meta={meta} idsBaseUrl={idsBaseUrl} idsToken={idsToken} scan={scan} fileChoice={fileChoice} onFileChange={setFileChoice} />
-          <Callout kind="info">Loading…</Callout>
+          <Header {...headerProps} />
+          {view === 'devices' ? devicesPage : <Callout kind="info">Loading…</Callout>}
         </div>
       </div>
     )
@@ -65,8 +93,12 @@ export default function App() {
   return (
     <div className="app-shell">
       <div className="app-main">
-        <Header meta={meta} idsBaseUrl={idsBaseUrl} idsToken={idsToken} scan={scan} fileChoice={fileChoice} onFileChange={setFileChoice} />
+        <Header {...headerProps} />
 
+        {/* Both views stay mounted - switching to Devices mustn't lose a
+            ranking run or its results. */}
+        <div style={{ display: view === 'devices' ? 'block' : 'none' }}>{devicesPage}</div>
+        <div style={{ display: view === 'alerts' ? 'block' : 'none' }}>
         {scan.file_summaries.length === 0 ? (
           <>
             <Callout kind="info">
@@ -101,6 +133,7 @@ export default function App() {
             )}
           </>
         )}
+        </div>
       </div>
     </div>
   )

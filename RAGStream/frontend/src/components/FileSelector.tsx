@@ -18,6 +18,36 @@ export function FileDropdown({
   value: string
   onChange: (v: string) => void
 }) {
+  const files = scan?.file_summaries ?? []
+  const options = [
+    { value: ALL_FILES_CHOICE, label: ALL_FILES_CHOICE },
+    ...files.map((f) => ({ value: f.name, label: `${f.name} (${f.count})` })),
+  ]
+  return (
+    <>
+      <div className="info-card-title">📄 Which file do you want to rank?</div>
+      {files.length === 0 ? (
+        <p className="small-muted" style={{ margin: 0 }}>
+          No alert files yet - pull some above.
+        </p>
+      ) : (
+        <PickList options={options} value={value} onChange={onChange} />
+      )}
+    </>
+  )
+}
+
+/** The dropdown itself - a custom list rather than a native <select>
+ * (see FileDropdown) - shared by the alert-file and device-file pickers. */
+export function PickList({
+  options,
+  value,
+  onChange,
+}: {
+  options: { value: string; label: string }[]
+  value: string
+  onChange: (v: string) => void
+}) {
   const [open, setOpen] = useState(false)
   const boxRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -38,55 +68,41 @@ export function FileDropdown({
       document.removeEventListener('keydown', onKey, true)
     }
   }, [open])
-  const files = scan?.file_summaries ?? []
-  const options = [
-    { value: ALL_FILES_CHOICE, label: ALL_FILES_CHOICE },
-    ...files.map((f) => ({ value: f.name, label: `${f.name} (${f.count})` })),
-  ]
   const current = options.find((o) => o.value === value)?.label ?? value
 
   return (
-    <>
-      <div className="info-card-title">📄 Which file do you want to rank?</div>
-      {files.length === 0 ? (
-        <p className="small-muted" style={{ margin: 0 }}>
-          No alert files yet - pull some above.
-        </p>
-      ) : (
-        <div className="file-pick" ref={boxRef}>
-          <button
-            type="button"
-            className="file-pick-current"
-            onClick={() => setOpen((v) => !v)}
-            aria-haspopup="listbox"
-            aria-expanded={open}
-          >
-            <span className="file-pick-text">{current}</span>
-            <span className="file-pick-caret">{open ? '▴' : '▾'}</span>
-          </button>
-          {open && (
-            <ul className="file-pick-list" role="listbox">
-              {options.map((o) => (
-                <li key={o.value}>
-                  <button
-                    type="button"
-                    role="option"
-                    aria-selected={o.value === value}
-                    className={`file-pick-option${o.value === value ? ' selected' : ''}`}
-                    onClick={() => {
-                      onChange(o.value)
-                      setOpen(false)
-                    }}
-                  >
-                    {o.label}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
+    <div className="file-pick" ref={boxRef}>
+      <button
+        type="button"
+        className="file-pick-current"
+        onClick={() => setOpen((v) => !v)}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+      >
+        <span className="file-pick-text">{current}</span>
+        <span className="file-pick-caret">{open ? '▴' : '▾'}</span>
+      </button>
+      {open && (
+        <ul className="file-pick-list" role="listbox">
+          {options.map((o) => (
+            <li key={o.value}>
+              <button
+                type="button"
+                role="option"
+                aria-selected={o.value === value}
+                className={`file-pick-option${o.value === value ? ' selected' : ''}`}
+                onClick={() => {
+                  onChange(o.value)
+                  setOpen(false)
+                }}
+              >
+                {o.label}
+              </button>
+            </li>
+          ))}
+        </ul>
       )}
-    </>
+    </div>
   )
 }
 

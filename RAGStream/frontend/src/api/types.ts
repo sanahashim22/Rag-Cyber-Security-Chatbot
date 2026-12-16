@@ -263,3 +263,19 @@ export interface TopSignaturesResult {
   signatures: TopSignature[]
   other_count: number
 }
+
+/** A lab device on IDS-Dashboard, with its alerts in the chosen window. */
+export interface RemoteDevice {
+  address: string
+  name: string | null
+  alerts: number
+}
+
+/** A file in device_alerts/ - one device's alerts, pulled or sent. */
+export interface DeviceFile {
+  name: string
+  count: number
+  bytes: number
+  modified_ms: number
+  problem: string | null
+}
