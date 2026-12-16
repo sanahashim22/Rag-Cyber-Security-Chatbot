@@ -40,7 +40,17 @@ const TABLE_BASE: Partial<UserOptions> = {
 }
 
 function table(doc: jsPDF, opts: UserOptions) {
-  autoTable(doc, { ...TABLE_BASE, ...opts, styles: { ...TABLE_BASE.styles, ...opts.styles } })
+  autoTable(doc, {
+    ...TABLE_BASE,
+    ...opts,
+    styles: { ...TABLE_BASE.styles, ...opts.styles },
+    // columnStyles only reach body rows: line the header and Total row up
+    // with the numbers below/above them too.
+    didParseCell: (d) => {
+      const halign = (opts.columnStyles?.[d.column.index] as { halign?: 'right' } | undefined)?.halign
+      if (halign && d.section !== 'body') d.cell.styles.halign = halign
+    },
+  })
   return lastY(doc)
 }
 
