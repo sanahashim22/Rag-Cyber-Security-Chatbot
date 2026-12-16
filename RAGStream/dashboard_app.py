@@ -2018,7 +2018,7 @@ with st.expander("\U0001f4e5 Receive from IDS-Dashboard", expanded=False):
     pull_col1, pull_col2 = st.columns(2)
     with pull_col1:
         ids_base_url = st.text_input(
-            "IDS-Dashboard base URL", value=st.session_state.get("ids_base_url", "http://172.16.20.142:8501"),
+            "IDS-Dashboard base URL", value=st.session_state.get("ids_base_url", "http://172.16.16.128:8501"),
             key="ids_base_url",
         )
     with pull_col2:
