@@ -177,9 +177,9 @@ export function SingleModelPanel({
               filename={`alert_type_analysis_${(result.model ?? model).replace(':', '_')}.xlsx`}
             />}
           {tab === 'classification' && (
-            <EventClassification entries={ranEntries} filename="event_classification.xlsx" />
+            <EventClassification entries={ranEntries} filename="event_classification.pdf" />
           )}
-          {tab === 'signatures' && <TopSignatures entries={ranEntries} filename="top_signatures.xlsx" />}
+          {tab === 'signatures' && <TopSignatures entries={ranEntries} filename="top_signatures.pdf" />}
           {tab === 'timing' && (
             <TimingView
               processed={result.processed}

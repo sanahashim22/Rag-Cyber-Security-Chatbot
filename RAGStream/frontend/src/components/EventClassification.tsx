@@ -1,7 +1,7 @@
 import { Fragment, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { Cell, Pie, PieChart, Tooltip } from 'recharts'
-import { api, downloadBase64 } from '../api/client'
+import { api } from '../api/client'
 import type { AlertEntry, ClassificationRow } from '../api/types'
 import { SEVERITY_COLORS } from '../constants'
 import { Callout, SectionLabel } from './Common'
@@ -15,7 +15,7 @@ const CARD_SURFACE = '#0f1520'
 
 export const pct = (n: number) => `${n.toFixed(1)}%`
 
-const PRIORITY_WORD: Record<number, string> = { 1: 'High', 2: 'Medium', 3: 'Low', 4: 'Very low' }
+export const PRIORITY_WORD: Record<number, string> = { 1: 'High', 2: 'Medium', 3: 'Low', 4: 'Very low' }
 
 interface Slice {
   key: string
@@ -25,7 +25,7 @@ interface Slice {
   color: string
 }
 
-function buildSlices(classes: ClassificationRow[]): Slice[] {
+export function buildSlices(classes: ClassificationRow[]): Slice[] {
   const top = classes.slice(0, SLICE_COLORS.length)
   const rest = classes.slice(SLICE_COLORS.length)
   const slices: Slice[] = top.map((c, i) => ({
@@ -98,7 +98,7 @@ function layoutLabels(slices: Slice[], total: number): LabelPos[] {
   return out
 }
 
-function colorFor(index: number) {
+export function colorFor(index: number) {
   return index < SLICE_COLORS.length ? SLICE_COLORS[index] : OTHER_COLOR
 }
 
@@ -148,20 +148,8 @@ export function EventClassification({ entries, filename }: { entries: AlertEntry
     setDownloading(true)
     setDownloadError(null)
     try {
-      const headers = ['Classification', 'Description', 'Priority', 'Snort', 'Suricata', 'Total', '% of total', 'Rules (events)']
-      const rows = data.classes.map((c) => [
-        c.short,
-        c.description,
-        c.priority == null ? '-' : `${c.priority} (${PRIORITY_WORD[c.priority] ?? ''})`,
-        c.snort,
-        c.suricata,
-        c.total,
-        pct(c.percent),
-        c.rules.map((r) => `${r.engine} ${r.gid}:${r.sid} - ${r.message} (${r.count})`).join('\n'),
-      ])
-      rows.push(['Total', '', '', data.classes.reduce((n, c) => n + c.snort, 0), data.classes.reduce((n, c) => n + c.suricata, 0), data.total, '100.0%', ''])
-      const { excel_base64 } = await api.tableXlsx({ title: 'Events by Classification', sheet_name: 'Classification', header_groups: [], headers, rows })
-      downloadBase64(filename, excel_base64, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+      const { classificationPdf } = await import('../pdf/reports')
+      classificationPdf(data, filename)
     } catch (e) {
       setDownloadError(`Download failed: ${e instanceof Error ? e.message : String(e)}`)
     } finally {
@@ -308,7 +296,7 @@ export function EventClassification({ entries, filename }: { entries: AlertEntry
       </div>
       <div style={{ marginTop: 10 }}>
         <button onClick={download} disabled={downloading}>
-          {downloading ? 'Preparing…' : '⬇ Download classification (.xlsx)'}
+          {downloading ? 'Preparing…' : '⬇ Download classification (.pdf)'}
         </button>
         {downloadError && <p className="intel-note error">{downloadError}</p>}
       </div>

@@ -1,14 +1,14 @@
 import { Fragment, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import { api, downloadBase64 } from '../api/client'
+import { api } from '../api/client'
 import type { AlertEntry, CountedValue, TopSignature } from '../api/types'
 import { Callout, SectionLabel, formatPKT } from './Common'
 import { pct } from './EventClassification'
 
 /** Bars are coloured by engine - the one thing worth telling apart at a
  * glance across up to 20 rows (20 separate hues couldn't be told apart). */
-const ENGINE_COLORS: Record<TopSignature['engine'], string> = { snort: '#338ced', suricata: '#e76624' }
-const ENGINE_LABEL: Record<TopSignature['engine'], string> = { snort: 'Snort', suricata: 'Suricata' }
+export const ENGINE_COLORS: Record<TopSignature['engine'], string> = { snort: '#338ced', suricata: '#e76624' }
+export const ENGINE_LABEL: Record<TopSignature['engine'], string> = { snort: 'Snort', suricata: 'Suricata' }
 
 /** Date and time on two lines, so the two time columns stay narrow. */
 function TimeCell({ t }: { t: string | null }) {
@@ -24,11 +24,11 @@ function TimeCell({ t }: { t: string | null }) {
   )
 }
 
-const ruleId = (s: TopSignature) => `${s.gid}:${s.sid}${s.rev != null ? `:${s.rev}` : ''}`
+export const ruleId = (s: TopSignature) => `${s.gid}:${s.sid}${s.rev != null ? `:${s.rev}` : ''}`
 
 /** ISO times in PKT like the rest of the app. Snort's own "MM/DD-HH:MM:SS.ffffff"
  * has no year - parsing it as a date would invent one - so it's shown as is. */
-const time = (t: string | null) => (!t ? '—' : /^\d{4}-\d{2}-\d{2}T/.test(t) ? formatPKT(t).replace(/ PKT$/, '') : t.replace(/\.\d+$/, ''))
+export const time = (t: string | null) => (!t ? '—' : /^\d{4}-\d{2}-\d{2}T/.test(t) ? formatPKT(t).replace(/ PKT$/, '') : t.replace(/\.\d+$/, ''))
 
 /** Every value with how many of this signature's events had it - the
  * counts add up to the signature's events. A "none" row counts the events
@@ -80,20 +80,8 @@ export function TopSignatures({ entries, filename }: { entries: AlertEntry[]; fi
     setDownloading(true)
     setDownloadError(null)
     try {
-      const headers = ['#', 'Signature', 'Engine', 'Rule (gid:sid:rev)', 'Events', '% of total',
-        `First seen${timesArePKT ? ' (PKT)' : ''}`, `Last seen${timesArePKT ? ' (PKT)' : ''}`, 'Top source → destination', 'Top destination ports', 'Protocols']
-      const list = (items: CountedValue[]) => items.map((i) => `${i.value ?? `none - ${i.reason}`} (${i.count})`).join('\n')
-      const rows: (string | number)[][] = sigs.map((s, i) => [
-        i + 1, s.message, ENGINE_LABEL[s.engine], ruleId(s), s.count, pct(s.percent), time(s.first_seen), time(s.last_seen),
-        list(s.top_pairs), list(s.top_destination_ports), list(s.protocols),
-      ])
-      if (data.other_count) {
-        rows.push(['', `Other signatures (${data.unique_signatures - sigs.length})`, '', '', data.other_count,
-          pct((100 * data.other_count) / data.total), '', '', '', '', ''])
-      }
-      rows.push(['', 'Total', '', '', data.total, '100.0%', '', '', '', '', ''])
-      const { excel_base64 } = await api.tableXlsx({ title: 'Top Signatures', sheet_name: 'Top signatures', header_groups: [], headers, rows })
-      downloadBase64(filename, excel_base64, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+      const { topSignaturesPdf } = await import('../pdf/reports')
+      topSignaturesPdf(data, filename)
     } catch (e) {
       setDownloadError(`Download failed: ${e instanceof Error ? e.message : String(e)}`)
     } finally {
@@ -208,7 +196,7 @@ export function TopSignatures({ entries, filename }: { entries: AlertEntry[]; fi
       </div>
       <div style={{ marginTop: 10 }}>
         <button onClick={download} disabled={downloading}>
-          {downloading ? 'Preparing…' : '⬇ Download top signatures (.xlsx)'}
+          {downloading ? 'Preparing…' : '⬇ Download top signatures (.pdf)'}
         </button>
         {downloadError && <p className="intel-note error">{downloadError}</p>}
       </div>
