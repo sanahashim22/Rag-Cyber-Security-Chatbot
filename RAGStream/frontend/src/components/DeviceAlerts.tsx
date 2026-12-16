@@ -29,7 +29,7 @@ export function DevicesPage({
   value: string
   onChange: (v: string) => void
 }) {
-  const [length, setLength] = useState('1 hour')
+  const [length, setLength] = useState('1 day')
   const [address, setAddress] = useState('')
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null)
   const queryClient = useQueryClient()
@@ -76,7 +76,7 @@ export function DevicesPage({
             <label title="The device list shows the devices with alerts in this time (and named ones), like IDS-Dashboard's Devices page with the same Last.">
               <span className="field-label">Last</span>
               <select value={length} onChange={(e) => setLength(e.target.value)}>
-                {(lengths?.lengths ?? ['1 hour']).map((l) => (
+                {(lengths?.lengths ?? ['1 day']).map((l) => (
                   <option key={l} value={l}>{l}</option>
                 ))}
               </select>
