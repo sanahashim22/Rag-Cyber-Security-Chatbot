@@ -24,3 +24,7 @@ RAGStream/intel.db.part
 RAGStream/frontend/node_modules/
 RAGStream/frontend/dist/
 RAGStream/frontend/*.tsbuildinfo
+
+# One device's alert files (pulled from / sent by IDS-Dashboard) - working data
+RAGStream/device_alerts/*
+!RAGStream/device_alerts/.gitkeep

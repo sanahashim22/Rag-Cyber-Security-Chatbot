@@ -5,7 +5,10 @@ Standalone listener for IDS-Dashboard's "Send" feature (see its
 dashboard_api.py: POST to IDS_LLM_URL with the selected alerts' export as
 the body). Run this alongside the Streamlit dashboard - it just writes
 whatever it receives into alert_inputs/, which dashboard_app.py's live
-folder-watch already picks up automatically. Doesn't touch dashboard_app.py
+folder-watch already picks up automatically. A device's file (Send on
+IDS-Dashboard's Devices page - its name ends with the device's address)
+goes into device_alerts/ instead, named like the dashboard's own device
+pulls (see device_files.py). Doesn't touch dashboard_app.py
 or snort_ranking.py at all.
 
 Usage:
@@ -29,6 +32,8 @@ import sys
 from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+
+import device_files
 
 ALERT_INPUTS_DIR = Path(__file__).resolve().parent / "alert_inputs"
 ALERT_INPUTS_DIR.mkdir(exist_ok=True)
@@ -56,6 +61,20 @@ def _unique_path(name: str) -> Path:
     stem, ext = name.rsplit(".", 1)
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     return ALERT_INPUTS_DIR / f"{stem}_{stamp}.{ext}"
+
+
+def _alert_count(headers, raw_bytes: bytes) -> int | None:
+    """Snort + Suricata alerts: from IDS-Dashboard's X-Alerts-* headers,
+    else the file's own "alerts" counts."""
+    try:
+        return int(headers["X-Alerts-Snort"]) + int(headers["X-Alerts-Suricata"])
+    except (KeyError, TypeError, ValueError):
+        pass
+    try:
+        counts = json.loads(raw_bytes).get("alerts", {})
+        return sum(int(v) for v in counts.values())
+    except Exception:
+        return None
 
 
 def make_handler(expected_token: str | None):
@@ -100,15 +119,20 @@ def make_handler(expected_token: str | None):
                 return
 
             filename_header = self.headers.get("X-Filename")
-            dest = _unique_path(_safe_filename(filename_header))
+            if device_files.is_ids_device_file(filename_header):
+                dest = device_files.unique_device_path(
+                    device_files.received_device_file_name(filename_header, _alert_count(self.headers, raw_bytes))
+                )
+            else:
+                dest = _unique_path(_safe_filename(filename_header))
             dest.write_bytes(raw_bytes)
 
             print(
-                f"[alert_receiver] saved {dest.name} ({length} bytes) "
+                f"[alert_receiver] saved {dest.parent.name}/{dest.name} ({length} bytes) "
                 f"from {self.address_string()}, path={self.path}"
             )
 
-            body = json.dumps({"ok": True, "saved_as": dest.name, "bytes": length}).encode("utf-8")
+            body = json.dumps({"ok": True, "saved_as": dest.name, "folder": dest.parent.name, "bytes": length}).encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))

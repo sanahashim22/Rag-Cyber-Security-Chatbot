@@ -21,7 +21,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
-from . import routes_alerts, routes_chat, routes_intel, routes_ranking, state
+from . import routes_alerts, routes_chat, routes_devices, routes_intel, routes_ranking, state
 
 logging.basicConfig(level=logging.INFO)
 
@@ -60,6 +60,7 @@ async def _static_cache_control(request, call_next):
 
 app.include_router(routes_alerts.router)
 app.include_router(routes_intel.router)
+app.include_router(routes_devices.router)
 app.include_router(routes_ranking.router)
 app.include_router(routes_chat.router)
 

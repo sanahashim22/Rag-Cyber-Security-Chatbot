@@ -60,6 +60,20 @@ class IntelRemoteRequest(BaseModel):
     token: str = ""
 
 
+class DeviceListRequest(BaseModel):
+    base_url: str
+    token: str = ""
+    length: str = "1 hour"
+
+
+class DevicePullRequest(BaseModel):
+    base_url: str
+    token: str = ""
+    address: str
+    name: Optional[str] = None
+    length: str = "1 hour"
+
+
 class ChatMessageRequest(BaseModel):
     question: str
     model: str
