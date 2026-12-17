@@ -259,10 +259,10 @@ export function RankingOverview({
         // JevK5 results: just one or two small numbers left, so they go in
         // compact chips instead of full-width metric boxes.
         <div className="stat-chips">
-          <span className="stat-chip">Alerts ranked <b>{stats.total_alerts}</b></span>
+          <span className="stat-chip">Alerts ranked: <b>{stats.total_alerts}</b></span>
           {nRuns > 1 && (
             <span className="stat-chip">
-              Consistent ({nRuns} runs) <b>{stats.consistent_count}/{stats.total_alerts}</b>
+              Consistent ({nRuns} runs): <b>{stats.consistent_count}/{stats.total_alerts}</b>
             </span>
           )}
         </div>
