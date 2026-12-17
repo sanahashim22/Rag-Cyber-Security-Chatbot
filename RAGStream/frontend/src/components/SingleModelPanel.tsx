@@ -138,11 +138,7 @@ export function SingleModelPanel({
       )}
       {job?.status === 'error' && <Callout kind="error">{job.error}</Callout>}
 
-      {!result ? (
-        job?.status !== 'running' && (
-          <Callout kind="info">Select a model and click <b>Run ranking</b> to rank these alerts.</Callout>
-        )
-      ) : (
+      {!result ? null : (
         <>
           <Tabs
             active={tab}

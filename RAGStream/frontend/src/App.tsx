@@ -123,7 +123,7 @@ export default function App() {
               No device files yet. Open ⋮ (top right) → 📟 Pull a device's alerts, or Send one from IDS-Dashboard's Devices page.
             </Callout>
           ) : !deviceFile ? (
-            <Callout kind="info">Open ⋮ (top right) → 📂 Device file to use, and choose a file to rank its alerts.</Callout>
+            <Callout kind="info">To choose a file to rank, open ⋮ (top right) → 📂 Device file to use.</Callout>
           ) : deviceFileInfo?.problem || deviceFileInfo?.count === 0 ? (
             <Callout kind="warn">No valid alerts found in `{deviceFile}`.</Callout>
           ) : !deviceEntriesResult ? (
@@ -133,6 +133,10 @@ export default function App() {
           ) : deviceEntriesResult.entries.length === 0 ? (
             <Callout kind="warn">No valid alerts found in `{deviceFile}`.</Callout>
           ) : (
+            <>
+            <Callout kind="info" style={{ marginBottom: 14 }}>
+              To change the file, open ⋮ (top right) → 📂 Device file to use. Now ranking: <b>{deviceFile}</b> ({deviceEntriesResult.entries.length.toLocaleString()} alerts)
+            </Callout>
             <SingleModelPanel
               key={deviceFile}
               entries={deviceEntriesResult.entries}
@@ -143,6 +147,7 @@ export default function App() {
               collapseSignal={devicesCollapse}
               onModelChange={setDevicesModel}
             />
+            </>
           )}
         </div>
         <div style={{ display: view === 'alerts' ? 'block' : 'none' }}>
@@ -156,6 +161,10 @@ export default function App() {
           ) : !entriesResult ? (
             <Callout kind="info">Loading alerts…</Callout>
           ) : (
+            <>
+            <Callout kind="info" style={{ marginBottom: 14 }}>
+              To change the file, open ⋮ (top right) → 📄 Which file do you want to rank? Now ranking: <b>{fileChoice}</b> ({rankableEntries.length.toLocaleString()} alerts)
+            </Callout>
             <SingleModelPanel
               entries={rankableEntries}
               autoRunLimit={autoRunLimit}
@@ -165,6 +174,7 @@ export default function App() {
               collapseSignal={alertsCollapse}
               onModelChange={setAlertsModel}
             />
+            </>
           )}
         </div>
         <ChatWidget model={chatModel} busy={anyBusy} />
