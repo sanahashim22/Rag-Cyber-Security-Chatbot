@@ -242,22 +242,31 @@ export function RankingOverview({
         </BarChart>
       </div>
 
-      <MetricGrid>
-        <MetricCard label="Alerts Ranked" value={stats.total_alerts} accent="blue" />
-        {nRuns > 1 && (
-          <MetricCard
-            label={`Consistent (across ${nRuns} runs)`}
-            value={`${stats.consistent_count}/${stats.total_alerts}`}
-            accent="green"
-          />
-        )}
-        {showJudge && (
-          <>
-            <MetricCard label="Avg Judge Score" value={stats.avg_judge != null ? stats.avg_judge.toFixed(2) : '-'} accent="purple" />
-            <MetricCard label="Judge Model" value={runJudge ? judgeModel : 'Skipped'} accent="red" />
-          </>
-        )}
-      </MetricGrid>
+      {showJudge ? (
+        <MetricGrid>
+          <MetricCard label="Alerts Ranked" value={stats.total_alerts} accent="blue" />
+          {nRuns > 1 && (
+            <MetricCard
+              label={`Consistent (across ${nRuns} runs)`}
+              value={`${stats.consistent_count}/${stats.total_alerts}`}
+              accent="green"
+            />
+          )}
+          <MetricCard label="Avg Judge Score" value={stats.avg_judge != null ? stats.avg_judge.toFixed(2) : '-'} accent="purple" />
+          <MetricCard label="Judge Model" value={runJudge ? judgeModel : 'Skipped'} accent="red" />
+        </MetricGrid>
+      ) : (
+        // JevK5 results: just one or two small numbers left, so they go in
+        // compact chips instead of full-width metric boxes.
+        <div className="stat-chips">
+          <span className="stat-chip">Alerts ranked <b>{stats.total_alerts}</b></span>
+          {nRuns > 1 && (
+            <span className="stat-chip">
+              Consistent ({nRuns} runs) <b>{stats.consistent_count}/{stats.total_alerts}</b>
+            </span>
+          )}
+        </div>
+      )}
 
       <SectionLabel>Per-alert ranking</SectionLabel>
       <AlertTable rows={alertTable} showJudge={showJudge} />
