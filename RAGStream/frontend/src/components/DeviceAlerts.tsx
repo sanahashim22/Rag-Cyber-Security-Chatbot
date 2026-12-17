@@ -21,6 +21,7 @@ export function DevicesPage({
   files,
   value,
   onChange,
+  collapseSignal,
 }: {
   baseUrl: string
   token: string
@@ -28,6 +29,9 @@ export function DevicesPage({
   files: DeviceFile[]
   value: string
   onChange: (v: string) => void
+  // Bumped when a ranking run starts or finishes - closes the box so the
+  // results get the screen space (same as the Ranking options box).
+  collapseSignal?: number
 }) {
   const [length, setLength] = useState('1 day')
   const [address, setAddress] = useState('')
@@ -70,7 +74,7 @@ export function DevicesPage({
 
   return (
     <div className="devices-page">
-      <Expander title="📟 Device alerts" defaultOpen>
+      <Expander title="📟 Device alerts" defaultOpen collapseSignal={collapseSignal}>
         <div className="options-card">
           <div className="opt-row">
             <label title="The device list shows the devices with alerts in this time (and named ones), like IDS-Dashboard's Devices page with the same Last.">

@@ -58,9 +58,13 @@ export default function App() {
     localStorage.setItem('app-view', v)
   }
   const headerProps = { meta, idsBaseUrl, idsToken, scan, fileChoice, onFileChange: setFileChoice, view, onViewChange: setView }
+  // Close a view's ranking option boxes whenever its
+  // ranking run starts or finishes, so the results get the screen space.
+  const alertsCollapse = useChangeCounter(alertsBusy)
+  const devicesCollapse = useChangeCounter(devicesBusy)
   const devicesPage = (
     <DevicesPage baseUrl={idsBaseUrl} token={idsToken} active={view === 'devices'}
-      files={deviceFiles} value={deviceFile} onChange={setDeviceFile} />
+      files={deviceFiles} value={deviceFile} onChange={setDeviceFile} collapseSignal={devicesCollapse} />
   )
 
   // The selected device file's alerts - the Devices view runs the same
@@ -72,10 +76,6 @@ export default function App() {
   })
   const deviceFileInfo = deviceFiles.find((f) => f.name === deviceFile)
 
-  // Close a view's ranking options box whenever its
-  // ranking run starts or finishes, so the results get the screen space.
-  const alertsCollapse = useChangeCounter(alertsBusy)
-  const devicesCollapse = useChangeCounter(devicesBusy)
 
   const { data: entriesResult } = useQuery({
     queryKey: ['alert-entries', fileChoice],
