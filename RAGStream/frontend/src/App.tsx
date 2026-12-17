@@ -12,6 +12,17 @@ const DEFAULT_CHAT_MODEL = 'llama3.2'
 // Ranking-only models that can't generate a chat answer.
 const NON_CHAT_MODELS = new Set(['jevk5-gguf'])
 
+// Counts how many times `value` has changed (starts at 0).
+function useChangeCounter(value: unknown) {
+  const [count, setCount] = useState(0)
+  const prev = useRef(value)
+  useEffect(() => {
+    if (prev.current !== value) setCount((n) => n + 1)
+    prev.current = value
+  }, [value])
+  return count
+}
+
 export default function App() {
   const { data: meta } = useQuery({ queryKey: ['meta'], queryFn: api.meta })
   const { data: modelsInfo } = useQuery({ queryKey: ['models'], queryFn: api.models })
@@ -21,7 +32,9 @@ export default function App() {
   const idsBaseUrl = 'http://172.16.16.128:8501'
   const idsToken = 'waa9-75nh-ahvr-mjdt'
   const [fileChoice, setFileChoice] = useState(ALL_FILES_CHOICE)
-  const [anyBusy, setBusy] = useState(false)
+  const [alertsBusy, setAlertsBusy] = useState(false)
+  const [devicesBusy, setDevicesBusy] = useState(false)
+  const anyBusy = alertsBusy || devicesBusy
 
   // Device files (device_alerts/): pulled from the ⋮ menu or sent from
   // IDS-Dashboard's Devices page. The chosen one is kept across reloads and
@@ -50,14 +63,19 @@ export default function App() {
       files={deviceFiles} value={deviceFile} onChange={setDeviceFile} />
   )
 
-  // Close the ranking options box whenever a
+  // The selected device file's alerts - the Devices view runs the same
+  // ranking pipeline and tabs on them as the Alerts view does on alert_inputs/.
+  const { data: deviceEntriesResult } = useQuery({
+    queryKey: ['device-entries', deviceFile],
+    queryFn: () => api.deviceEntries(deviceFile),
+    enabled: !!deviceFile,
+  })
+  const deviceFileInfo = deviceFiles.find((f) => f.name === deviceFile)
+
+  // Close a view's ranking options box whenever its
   // ranking run starts or finishes, so the results get the screen space.
-  const [collapseSignal, setCollapseSignal] = useState(0)
-  const prevBusy = useRef(anyBusy)
-  useEffect(() => {
-    if (prevBusy.current !== anyBusy) setCollapseSignal((n) => n + 1)
-    prevBusy.current = anyBusy
-  }, [anyBusy])
+  const alertsCollapse = useChangeCounter(alertsBusy)
+  const devicesCollapse = useChangeCounter(devicesBusy)
 
   const { data: entriesResult } = useQuery({
     queryKey: ['alert-entries', fileChoice],
@@ -65,11 +83,13 @@ export default function App() {
     enabled: !!scan && scan.file_summaries.length > 0,
   })
 
-  const [chatModel, setChatModel] = useState(DEFAULT_CHAT_MODEL)
-  // The assistant follows the selected ranking model - except JevK5, which
-  // only picks a severity rank and can't write answers, so chat falls back
-  // to the default model then.
-  const followRankingModel = (m: string) => setChatModel(NON_CHAT_MODELS.has(m) ? DEFAULT_CHAT_MODEL : m)
+  // The assistant follows the ranking model selected in the open view -
+  // except JevK5, which only picks a severity rank and can't write answers,
+  // so chat falls back to the default model then.
+  const [alertsModel, setAlertsModel] = useState(DEFAULT_CHAT_MODEL)
+  const [devicesModel, setDevicesModel] = useState(DEFAULT_CHAT_MODEL)
+  const rankingModel = view === 'devices' ? devicesModel : alertsModel
+  const chatModel = NON_CHAT_MODELS.has(rankingModel) ? DEFAULT_CHAT_MODEL : rankingModel
 
   if (!scan || !modelsInfo) {
     return (
@@ -95,45 +115,54 @@ export default function App() {
       <div className="app-main">
         <Header {...headerProps} />
 
-        {/* Both views stay mounted - switching to Devices mustn't lose a
+        {/* Both views stay mounted - switching views mustn't lose a
             ranking run or its results. */}
-        <div style={{ display: view === 'devices' ? 'block' : 'none' }}>{devicesPage}</div>
+        <div style={{ display: view === 'devices' ? 'block' : 'none' }}>
+          {devicesPage}
+          {!deviceFile ? null : deviceFileInfo?.problem || deviceFileInfo?.count === 0 ? (
+            <Callout kind="warn">No valid alerts found in `{deviceFile}`.</Callout>
+          ) : !deviceEntriesResult ? (
+            <Callout kind="info">Loading device alerts…</Callout>
+          ) : deviceEntriesResult.error ? (
+            <Callout kind="error">{deviceEntriesResult.error}</Callout>
+          ) : deviceEntriesResult.entries.length === 0 ? (
+            <Callout kind="warn">No valid alerts found in `{deviceFile}`.</Callout>
+          ) : (
+            <SingleModelPanel
+              key={deviceFile}
+              entries={deviceEntriesResult.entries}
+              autoRunLimit={autoRunLimit}
+              models={modelsInfo.models}
+              meta={meta}
+              onBusyChange={setDevicesBusy}
+              collapseSignal={devicesCollapse}
+              onModelChange={setDevicesModel}
+            />
+          )}
+        </div>
         <div style={{ display: view === 'alerts' ? 'block' : 'none' }}>
-        {scan.file_summaries.length === 0 ? (
-          <>
+          {scan.file_summaries.length === 0 ? (
             <Callout kind="info">
               No alert files yet. Open ⋮ (top right) → 📥 Receive from IDS-Dashboard to pull alerts, or drop a file into{' '}
               <code>alert_inputs/</code>.
             </Callout>
-            <ChatWidget model={chatModel} busy={anyBusy} />
-          </>
-        ) : (
-          <>
-            {totalInFile === 0 ? (
-              <>
-                <Callout kind="warn">No valid alerts found in `{fileChoice}`.</Callout>
-                <ChatWidget model={chatModel} busy={anyBusy} />
-              </>
-            ) : !entriesResult ? (
-              <Callout kind="info">Loading alerts…</Callout>
-            ) : (
-              <>
-                <SingleModelPanel
-                  entries={rankableEntries}
-                  autoRunLimit={autoRunLimit}
-                  models={modelsInfo.models}
-                  meta={meta}
-                  onBusyChange={setBusy}
-                  collapseSignal={collapseSignal}
-                  onModelChange={followRankingModel}
-                />
-
-                <ChatWidget model={chatModel} busy={anyBusy} />
-              </>
-            )}
-          </>
-        )}
+          ) : totalInFile === 0 ? (
+            <Callout kind="warn">No valid alerts found in `{fileChoice}`.</Callout>
+          ) : !entriesResult ? (
+            <Callout kind="info">Loading alerts…</Callout>
+          ) : (
+            <SingleModelPanel
+              entries={rankableEntries}
+              autoRunLimit={autoRunLimit}
+              models={modelsInfo.models}
+              meta={meta}
+              onBusyChange={setAlertsBusy}
+              collapseSignal={alertsCollapse}
+              onModelChange={setAlertsModel}
+            />
+          )}
         </div>
+        <ChatWidget model={chatModel} busy={anyBusy} />
       </div>
     </div>
   )
