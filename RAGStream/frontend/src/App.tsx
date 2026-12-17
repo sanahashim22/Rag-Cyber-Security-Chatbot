@@ -23,6 +23,9 @@ function useChangeCounter(value: unknown) {
   return count
 }
 
+// The small "change file from ⋮" hint above Ranking options.
+const HINT_STYLE = { fontSize: 12, padding: '6px 12px', marginBottom: 14 }
+
 export default function App() {
   const { data: meta } = useQuery({ queryKey: ['meta'], queryFn: api.meta })
   const { data: modelsInfo } = useQuery({ queryKey: ['models'], queryFn: api.models })
@@ -121,7 +124,7 @@ export default function App() {
               No device files yet. Open ⋮ (top right) → 📟 Pull a device's alerts, or Send one from IDS-Dashboard's Devices page.
             </Callout>
           ) : !deviceFile ? (
-            <Callout kind="info">Choose a file in ⋮ (top right).</Callout>
+            <Callout kind="info" style={HINT_STYLE}>Choose a file in ⋮ (top right).</Callout>
           ) : deviceFileInfo?.problem || deviceFileInfo?.count === 0 ? (
             <Callout kind="warn">No valid alerts found in `{deviceFile}`.</Callout>
           ) : !deviceEntriesResult ? (
@@ -132,7 +135,7 @@ export default function App() {
             <Callout kind="warn">No valid alerts found in `{deviceFile}`.</Callout>
           ) : (
             <>
-            <Callout kind="info" style={{ marginBottom: 14 }}>
+            <Callout kind="info" style={HINT_STYLE}>
               Change file from ⋮ (top right).
             </Callout>
             <SingleModelPanel
@@ -160,7 +163,7 @@ export default function App() {
             <Callout kind="info">Loading alerts…</Callout>
           ) : (
             <>
-            <Callout kind="info" style={{ marginBottom: 14 }}>
+            <Callout kind="info" style={HINT_STYLE}>
               Change file from ⋮ (top right).
             </Callout>
             <SingleModelPanel
