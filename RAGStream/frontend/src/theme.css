@@ -204,22 +204,18 @@ a { color: var(--accent-blue); }
 }
 .view-tabs .view-tab:hover:not(.active) { background: rgba(255, 255, 255, 0.04); color: var(--text-strong); }
 .view-tabs .view-tab.active { background: #16233a; border-color: var(--border-card); color: #ffffff; }
-.devices-page { margin-top: 14px; }
-/* Let the device file list open over the Ranking options box below,
-   instead of being cut off at this box's edge. */
-.devices-page details.expander { overflow: visible; position: relative; z-index: 5; }
-.devices-page .opt-row { justify-content: flex-start; }
-.devices-page .device-field { flex: 1 1 280px; min-width: 0; }
-.devices-page .device-field select { width: 100%; }
-.devices-page .device-file-field { flex: 2 1 380px; min-width: 0; display: flex; flex-direction: column; --section-tone: #db61a2; }
-.devices-page .field-label { display: flex; align-items: center; gap: 6px; }
-.devices-page .link-btn { all: unset; cursor: pointer; color: #39c5cf; font-size: 13px; height: auto; }
-.devices-page .link-btn:disabled { cursor: default; color: var(--text-muted); }
-.devices-page .device-file-empty { height: 36px; display: flex; align-items: center; }
-.devices-page .file-pick .file-pick-current { height: 36px; font-size: 13px; }
+/* PickList's "Choose a file" placeholder. */
 .file-pick .file-pick-text.placeholder { color: var(--text-muted); }
-.devices-page .file-pick .file-pick-option { height: auto; font-size: 13px; }
-.devices-page .callout { margin-top: 12px; }
+/* Devices view's ⋮ menu sections: Last + Pull on one line, Device below. */
+.settings-device-pull .device-pull-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 10px; margin-top: 6px; }
+.settings-device-pull .device-pull-row > label:first-child { flex: 1 1 0; min-width: 0; }
+.settings-device-pull .device-field { flex-basis: 100%; min-width: 0; }
+.settings-device-pull .field-label { display: flex; align-items: center; gap: 6px; font-size: 12px; margin-bottom: 4px; }
+.settings-device-pull select { width: 100%; box-sizing: border-box; height: 32px; padding: 4px 8px; font-size: 12.5px; }
+.settings-device-pull .device-pull-row > .btn-primary { flex: 0 0 auto; height: 32px; padding: 0 14px; font-size: 12.5px; white-space: nowrap; }
+.settings-device-pull .link-btn { all: unset; cursor: pointer; color: #39c5cf; font-size: 12px; }
+.settings-device-pull .link-btn:disabled { cursor: default; color: var(--text-muted); }
+.settings-device-pull .callout { font-size: 12px; padding: 8px 10px; margin-top: 10px; }
 
 .version-pill {
   display: inline-block;

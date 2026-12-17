@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import type { MetaInfo, ScanResult } from '../api/types'
 import { SeverityLegend } from './Common'
 import { IntelDbPanel } from './IntelDbPanel'
@@ -12,6 +12,8 @@ export function SettingsMenu({
   scan,
   fileChoice,
   onFileChange,
+  showDevices,
+  devicesSections,
 }: {
   meta: MetaInfo | undefined
   idsBaseUrl: string
@@ -19,6 +21,10 @@ export function SettingsMenu({
   scan?: ScanResult
   fileChoice: string
   onFileChange: (v: string) => void
+  // Devices view: the menu shows the device sections instead of the
+  // alert ones (which stay mounted, hidden - see below).
+  showDevices?: boolean
+  devicesSections?: ReactNode
 }) {
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
@@ -50,6 +56,8 @@ export function SettingsMenu({
       <div className="settings-menu-panel" style={{ display: open ? 'block' : 'none' }}>
           {/* Each part sits in its own tinted card so the pull controls,
               the DB controls and the read-only info don't run together. */}
+          {showDevices && devicesSections}
+          <div style={{ display: showDevices ? 'none' : 'block' }}>
           <section className="settings-section tone-pull settings-ids-pull">
             <ReceiveFromIdsDashboard baseUrl={idsBaseUrl} token={idsToken} />
           </section>
@@ -77,6 +85,7 @@ export function SettingsMenu({
               </>
             )}
           </section>
+          </div>
       </div>
     </div>
   )

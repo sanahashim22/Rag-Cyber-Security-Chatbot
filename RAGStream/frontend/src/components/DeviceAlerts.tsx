@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { api } from '../api/client'
 import type { DeviceFile, RemoteDevice } from '../api/types'
-import { Callout, Expander } from './Common'
+import { Callout } from './Common'
 import { PickList } from './FileSelector'
 
 // Same text as the backend's device_service.ALL_DEVICE_FILES.
@@ -11,20 +11,18 @@ export const ALL_DEVICE_FILES = 'All device files (combined)'
 const deviceLabel = (d: RemoteDevice) =>
   `${d.name ? `${d.name} · ` : ''}${d.address} (${d.alerts.toLocaleString()} alert${d.alerts === 1 ? '' : 's'})`
 
-/** The Devices view - one row like the Ranking options box: the time
- * window, the device (read live from IDS-Dashboard, refreshed while this
- * view is open, so devices it adds or drops show up), Pull, and which
- * device file to use (every file in device_alerts/, pulled or sent from
- * IDS-Dashboard's Devices page, newest first). The device report comes
- * here next. */
-export function DevicesPage({
+/** The Devices view's part of the ⋮ menu: pull one device's alerts (the
+ * device list is read live from IDS-Dashboard, refreshed while the Devices
+ * view is open, so devices it adds or drops show up), and which device file
+ * to use (every file in device_alerts/, pulled or sent from IDS-Dashboard's
+ * Devices page, newest first). */
+export function DeviceMenuSections({
   baseUrl,
   token,
   active,
   files,
   value,
   onChange,
-  collapseSignal,
 }: {
   baseUrl: string
   token: string
@@ -32,9 +30,6 @@ export function DevicesPage({
   files: DeviceFile[]
   value: string
   onChange: (v: string) => void
-  // Bumped when a ranking run starts or finishes - closes the box so the
-  // results get the screen space (same as the Ranking options box).
-  collapseSignal?: number
 }) {
   const [length, setLength] = useState('1 day')
   const [address, setAddress] = useState('')
@@ -79,54 +74,53 @@ export function DevicesPage({
   ]
 
   return (
-    <div className="devices-page">
-      <Expander title="📟 Device alerts" defaultOpen collapseSignal={collapseSignal}>
-        <div className="options-card">
-          <div className="opt-row">
-            <label title="The device list shows the devices with alerts in this time (and named ones), like IDS-Dashboard's Devices page with the same Last.">
-              <span className="field-label">Last</span>
-              <select value={length} onChange={(e) => setLength(e.target.value)}>
-                {(lengths?.lengths ?? ['1 day']).map((l) => (
-                  <option key={l} value={l}>{l}</option>
-                ))}
-              </select>
-            </label>
-            <label className="device-field">
-              <span className="field-label">
-                Device{devices.length ? ` (${devices.length})` : ''}
-                <button type="button" className="link-btn" onClick={() => refetch()} disabled={isFetching} title="Read the device list again">
-                  {isFetching ? 'loading…' : '↻'}
-                </button>
-              </span>
-              <select value={address} onChange={(e) => setAddress(e.target.value)}>
-                <option value="">{isFetching && !devices.length ? 'Loading devices…' : 'Choose a device'}</option>
-                {devices.map((d) => (
-                  <option key={d.address} value={d.address}>{deviceLabel(d)}</option>
-                ))}
-              </select>
-            </label>
-            <button
-              className="btn-primary"
-              type="button"
-              onClick={() => pull.mutate()}
-              disabled={pull.isPending || !chosen || chosen.alerts === 0}
-              title={!chosen ? 'Choose a device first' : chosen.alerts === 0 ? 'No alerts from or to this device in this time' : undefined}
-            >
-              {pull.isPending ? 'Pulling…' : '▶ Pull'}
-            </button>
-            <div className="device-file-field">
-              <span className="field-label">Device file to use{files.length ? ` (${files.length})` : ''}</span>
-              {files.length === 0 ? (
-                <div className="small-muted device-file-empty">None yet - pull one, or Send one from IDS-Dashboard's Devices page.</div>
-              ) : (
-                <PickList options={fileOptions} value={value} onChange={onChange} placeholder="Choose a file" />
-              )}
-            </div>
-          </div>
-          {data && !data.ok && <Callout kind="error">{data.error}</Callout>}
-          {message && <Callout kind={message.ok ? 'success' : 'error'}>{message.text}</Callout>}
+    <>
+      <section className="settings-section tone-pull settings-device-pull">
+        <div className="info-card-title">📟 Pull a device's alerts</div>
+        <div className="device-pull-row">
+          <label title="The device list shows the devices with alerts in this time (and named ones), like IDS-Dashboard's Devices page with the same Last.">
+            <span className="field-label">Last</span>
+            <select value={length} onChange={(e) => setLength(e.target.value)}>
+              {(lengths?.lengths ?? ['1 day']).map((l) => (
+                <option key={l} value={l}>{l}</option>
+              ))}
+            </select>
+          </label>
+          <button
+            className="btn-primary"
+            type="button"
+            onClick={() => pull.mutate()}
+            disabled={pull.isPending || !chosen || chosen.alerts === 0}
+            title={!chosen ? 'Choose a device first' : chosen.alerts === 0 ? 'No alerts from or to this device in this time' : undefined}
+          >
+            {pull.isPending ? 'Pulling…' : '▶ Pull'}
+          </button>
+          <label className="device-field">
+            <span className="field-label">
+              Device{devices.length ? ` (${devices.length})` : ''}
+              <button type="button" className="link-btn" onClick={() => refetch()} disabled={isFetching} title="Read the device list again">
+                {isFetching ? 'loading…' : '↻'}
+              </button>
+            </span>
+            <select value={address} onChange={(e) => setAddress(e.target.value)}>
+              <option value="">{isFetching && !devices.length ? 'Loading devices…' : 'Choose a device'}</option>
+              {devices.map((d) => (
+                <option key={d.address} value={d.address}>{deviceLabel(d)}</option>
+              ))}
+            </select>
+          </label>
         </div>
-      </Expander>
-    </div>
+        {data && !data.ok && <Callout kind="error">{data.error}</Callout>}
+        {message && <Callout kind={message.ok ? 'success' : 'error'}>{message.text}</Callout>}
+      </section>
+      <section className="settings-section tone-file settings-device-file">
+        <div className="info-card-title">📂 Device file to use{files.length ? ` (${files.length})` : ''}</div>
+        {files.length === 0 ? (
+          <p className="small-muted" style={{ margin: 0 }}>None yet - pull one above, or Send one from IDS-Dashboard's Devices page.</p>
+        ) : (
+          <PickList options={fileOptions} value={value} onChange={onChange} placeholder="Choose a file" />
+        )}
+      </section>
+    </>
   )
 }

@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import type { MetaInfo, ScanResult } from '../api/types'
 import { SettingsMenu } from './SettingsMenu'
 
@@ -19,6 +20,7 @@ export function Header({
   onFileChange,
   view,
   onViewChange,
+  devicesMenu,
 }: {
   meta?: MetaInfo
   idsBaseUrl: string
@@ -28,6 +30,8 @@ export function Header({
   onFileChange: (v: string) => void
   view: AppView
   onViewChange: (v: AppView) => void
+  // The ⋮ menu's content in the Devices view.
+  devicesMenu?: ReactNode
 }) {
   return (
     <div className="hero-card">
@@ -55,6 +59,8 @@ export function Header({
         scan={scan}
         fileChoice={fileChoice}
         onFileChange={onFileChange}
+        showDevices={view === 'devices'}
+        devicesSections={devicesMenu}
       />
     </div>
   )

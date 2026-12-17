@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { api } from './api/client'
 import { Header, type AppView } from './components/Header'
-import { DevicesPage, ALL_DEVICE_FILES } from './components/DeviceAlerts'
+import { DeviceMenuSections, ALL_DEVICE_FILES } from './components/DeviceAlerts'
 import { ALL_FILES_CHOICE } from './components/FileSelector'
 import { Callout } from './components/Common'
 import { SingleModelPanel } from './components/SingleModelPanel'
@@ -53,15 +53,16 @@ export default function App() {
     setViewState(v)
     localStorage.setItem('app-view', v)
   }
-  const headerProps = { meta, idsBaseUrl, idsToken, scan, fileChoice, onFileChange: setFileChoice, view, onViewChange: setView }
-  // Close a view's ranking option boxes whenever its
+  // In the Devices view the ⋮ menu holds the device pull and file choice.
+  const devicesMenu = (
+    <DeviceMenuSections baseUrl={idsBaseUrl} token={idsToken} active={view === 'devices'}
+      files={deviceFiles} value={deviceFile} onChange={setDeviceFile} />
+  )
+  const headerProps = { meta, idsBaseUrl, idsToken, scan, fileChoice, onFileChange: setFileChoice, view, onViewChange: setView, devicesMenu }
+  // Close a view's ranking options box whenever its
   // ranking run starts or finishes, so the results get the screen space.
   const alertsCollapse = useChangeCounter(alertsBusy)
   const devicesCollapse = useChangeCounter(devicesBusy)
-  const devicesPage = (
-    <DevicesPage baseUrl={idsBaseUrl} token={idsToken} active={view === 'devices'}
-      files={deviceFiles} value={deviceFile} onChange={setDeviceFile} collapseSignal={devicesCollapse} />
-  )
 
   // The selected device file's alerts - the Devices view runs the same
   // ranking pipeline and tabs on them as the Alerts view does on alert_inputs/.
@@ -95,7 +96,7 @@ export default function App() {
       <div className="app-shell">
         <div className="app-main">
           <Header {...headerProps} />
-          {view === 'devices' ? devicesPage : <Callout kind="info">Loading…</Callout>}
+          <Callout kind="info">Loading…</Callout>
         </div>
       </div>
     )
@@ -117,9 +118,12 @@ export default function App() {
         {/* Both views stay mounted - switching views mustn't lose a
             ranking run or its results. */}
         <div style={{ display: view === 'devices' ? 'block' : 'none' }}>
-          {devicesPage}
-          {deviceFiles.length === 0 ? null : !deviceFile ? (
-            <Callout kind="info">Choose a device file above to rank its alerts.</Callout>
+          {deviceFiles.length === 0 ? (
+            <Callout kind="info">
+              No device files yet. Open ⋮ (top right) → 📟 Pull a device's alerts, or Send one from IDS-Dashboard's Devices page.
+            </Callout>
+          ) : !deviceFile ? (
+            <Callout kind="info">Open ⋮ (top right) → 📂 Device file to use, and choose a file to rank its alerts.</Callout>
           ) : deviceFileInfo?.problem || deviceFileInfo?.count === 0 ? (
             <Callout kind="warn">No valid alerts found in `{deviceFile}`.</Callout>
           ) : !deviceEntriesResult ? (
