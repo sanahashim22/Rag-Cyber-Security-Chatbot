@@ -123,7 +123,7 @@ export default function App() {
               No device files yet. Open ⋮ (top right) → 📟 Pull a device's alerts, or Send one from IDS-Dashboard's Devices page.
             </Callout>
           ) : !deviceFile ? (
-            <Callout kind="info">To choose a file to rank, open ⋮ (top right) → 📂 Device file to use.</Callout>
+            <Callout kind="info">Choose a file in ⋮ (top right).</Callout>
           ) : deviceFileInfo?.problem || deviceFileInfo?.count === 0 ? (
             <Callout kind="warn">No valid alerts found in `{deviceFile}`.</Callout>
           ) : !deviceEntriesResult ? (
@@ -135,7 +135,7 @@ export default function App() {
           ) : (
             <>
             <Callout kind="info" style={{ marginBottom: 14 }}>
-              To change the file, open ⋮ (top right) → 📂 Device file to use. Now ranking: <b>{deviceFile}</b> ({deviceEntriesResult.entries.length.toLocaleString()} alerts)
+              File: <b>{deviceFile}</b> ({deviceEntriesResult.entries.length.toLocaleString()} alerts) · change in ⋮
             </Callout>
             <SingleModelPanel
               key={deviceFile}
@@ -163,7 +163,7 @@ export default function App() {
           ) : (
             <>
             <Callout kind="info" style={{ marginBottom: 14 }}>
-              To change the file, open ⋮ (top right) → 📄 Which file do you want to rank? Now ranking: <b>{fileChoice}</b> ({rankableEntries.length.toLocaleString()} alerts)
+              File: <b>{fileChoice}</b> ({rankableEntries.length.toLocaleString()} alerts) · change in ⋮
             </Callout>
             <SingleModelPanel
               entries={rankableEntries}
