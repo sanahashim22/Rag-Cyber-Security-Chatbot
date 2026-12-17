@@ -135,7 +135,7 @@ export default function App() {
           ) : (
             <>
             <Callout kind="info" style={{ marginBottom: 14 }}>
-              File: <b>{deviceFile}</b> ({deviceEntriesResult.entries.length.toLocaleString()} alerts) · change in ⋮
+              Change file from ⋮ (top right).
             </Callout>
             <SingleModelPanel
               key={deviceFile}
@@ -163,7 +163,7 @@ export default function App() {
           ) : (
             <>
             <Callout kind="info" style={{ marginBottom: 14 }}>
-              File: <b>{fileChoice}</b> ({rankableEntries.length.toLocaleString()} alerts) · change in ⋮
+              Change file from ⋮ (top right).
             </Callout>
             <SingleModelPanel
               entries={rankableEntries}
