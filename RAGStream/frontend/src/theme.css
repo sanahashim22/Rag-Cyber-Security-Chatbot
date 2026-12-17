@@ -217,6 +217,7 @@ a { color: var(--accent-blue); }
 .devices-page .link-btn:disabled { cursor: default; color: var(--text-muted); }
 .devices-page .device-file-empty { height: 36px; display: flex; align-items: center; }
 .devices-page .file-pick .file-pick-current { height: 36px; font-size: 13px; }
+.file-pick .file-pick-text.placeholder { color: var(--text-muted); }
 .devices-page .file-pick .file-pick-option { height: auto; font-size: 13px; }
 .devices-page .callout { margin-top: 12px; }
 

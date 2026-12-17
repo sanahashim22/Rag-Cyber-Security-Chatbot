@@ -37,18 +37,15 @@ export default function App() {
   const anyBusy = alertsBusy || devicesBusy
 
   // Device files (device_alerts/): pulled in the Devices view or sent from
-  // IDS-Dashboard's Devices page. The chosen one is kept across reloads and
-  // falls back to all files combined when it's gone (or none was chosen yet).
+  // IDS-Dashboard's Devices page. Nothing is chosen at first ("Choose a
+  // file"); a pull selects the file it saved; a chosen file that's deleted
+  // goes back to nothing chosen.
   const { data: deviceFilesResult } = useQuery({ queryKey: ['device-files'], queryFn: api.deviceFiles, refetchInterval: 4000 })
   const deviceFiles = deviceFilesResult?.files ?? []
-  const [deviceFile, setDeviceFileState] = useState(() => localStorage.getItem('device-file') || ALL_DEVICE_FILES)
-  const setDeviceFile = (v: string) => {
-    setDeviceFileState(v)
-    localStorage.setItem('device-file', v)
-  }
-  const deviceFileGone = deviceFile !== ALL_DEVICE_FILES && !deviceFiles.some((f) => f.name === deviceFile)
+  const [deviceFile, setDeviceFile] = useState('')
+  const deviceFileGone = !!deviceFile && deviceFile !== ALL_DEVICE_FILES && !deviceFiles.some((f) => f.name === deviceFile)
   useEffect(() => {
-    if (deviceFilesResult && deviceFileGone) setDeviceFileState(ALL_DEVICE_FILES)
+    if (deviceFilesResult && deviceFileGone) setDeviceFile('')
   }, [deviceFilesResult, deviceFileGone])
 
   const [view, setViewState] = useState<AppView>(() => (localStorage.getItem('app-view') === 'devices' ? 'devices' : 'alerts'))
@@ -73,7 +70,7 @@ export default function App() {
     // pulled or received file is added to the combined alerts.
     queryKey: ['device-entries', deviceFile, deviceFile === ALL_DEVICE_FILES ? deviceFiles.map((f) => `${f.name}:${f.count}`).join('|') : ''],
     queryFn: () => api.deviceEntries(deviceFile),
-    enabled: deviceFiles.length > 0,
+    enabled: !!deviceFile && deviceFiles.length > 0,
     placeholderData: (prev) => prev,
   })
   const deviceFileInfo = deviceFiles.find((f) => f.name === deviceFile)
@@ -121,7 +118,9 @@ export default function App() {
             ranking run or its results. */}
         <div style={{ display: view === 'devices' ? 'block' : 'none' }}>
           {devicesPage}
-          {deviceFiles.length === 0 ? null : deviceFileInfo?.problem || deviceFileInfo?.count === 0 ? (
+          {deviceFiles.length === 0 ? null : !deviceFile ? (
+            <Callout kind="info">Choose a device file above to rank its alerts.</Callout>
+          ) : deviceFileInfo?.problem || deviceFileInfo?.count === 0 ? (
             <Callout kind="warn">No valid alerts found in `{deviceFile}`.</Callout>
           ) : !deviceEntriesResult ? (
             <Callout kind="info">Loading device alerts…</Callout>

@@ -43,10 +43,13 @@ export function PickList({
   options,
   value,
   onChange,
+  placeholder,
 }: {
   options: { value: string; label: string }[]
   value: string
   onChange: (v: string) => void
+  // Shown (greyed) while nothing is chosen (value '').
+  placeholder?: string
 }) {
   const [open, setOpen] = useState(false)
   const boxRef = useRef<HTMLDivElement>(null)
@@ -79,7 +82,7 @@ export function PickList({
         aria-haspopup="listbox"
         aria-expanded={open}
       >
-        <span className="file-pick-text">{current}</span>
+        <span className={`file-pick-text${!value && placeholder ? ' placeholder' : ''}`}>{!value && placeholder ? placeholder : current}</span>
         <span className="file-pick-caret">{open ? '▴' : '▾'}</span>
       </button>
       {open && (

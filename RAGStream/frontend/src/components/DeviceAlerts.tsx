@@ -119,7 +119,7 @@ export function DevicesPage({
               {files.length === 0 ? (
                 <div className="small-muted device-file-empty">None yet - pull one, or Send one from IDS-Dashboard's Devices page.</div>
               ) : (
-                <PickList options={fileOptions} value={value} onChange={onChange} />
+                <PickList options={fileOptions} value={value} onChange={onChange} placeholder="Choose a file" />
               )}
             </div>
           </div>
