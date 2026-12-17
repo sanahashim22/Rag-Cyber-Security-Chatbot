@@ -1666,7 +1666,7 @@ def _format_bool(value) -> str:
     return "Unknown"
 
 
-def _build_summary_section(processed: List[Dict]) -> List[str]:
+def _build_summary_section(processed: List[Dict], show_judge: bool = True) -> List[str]:
     """Batch-level aggregate statistics across ALL processed alerts (and
     their repeated runs each), mirroring the rank-distribution / rule-usage /
     SID-check / judge-average / Snort-disagreement sections that
@@ -1709,16 +1709,18 @@ def _build_summary_section(processed: List[Dict]) -> List[str]:
     lines.append("")
 
     # --- LLM-as-judge average (every individual run counted) ---
-    judge_scores = [r["judge_score"] for r in all_runs if r.get("judge_score") is not None]
-    lines.append(f"### LLM-as-judge (justification quality, 0.0-1.0, judge model: `{JUDGE_MODEL}`)")
-    lines.append("")
-    if judge_scores:
-        avg_judge = sum(judge_scores) / len(judge_scores)
-        lines.append(f"- Scored: {len(judge_scores)}/{n_judgments}")
-        lines.append(f"- **Average score: {avg_judge:.3f}** (0.0 = unsupported, 1.0 = fully supported)")
-    else:
-        lines.append("No judge scores were returned.")
-    lines.append("")
+    # Left out for JevK5 (show_judge=False): no judge ever runs for it.
+    if show_judge:
+        judge_scores = [r["judge_score"] for r in all_runs if r.get("judge_score") is not None]
+        lines.append(f"### LLM-as-judge (justification quality, 0.0-1.0, judge model: `{JUDGE_MODEL}`)")
+        lines.append("")
+        if judge_scores:
+            avg_judge = sum(judge_scores) / len(judge_scores)
+            lines.append(f"- Scored: {len(judge_scores)}/{n_judgments}")
+            lines.append(f"- **Average score: {avg_judge:.3f}** (0.0 = unsupported, 1.0 = fully supported)")
+        else:
+            lines.append("No judge scores were returned.")
+        lines.append("")
 
     lines.append("---")
 
@@ -1737,9 +1739,13 @@ def build_report_markdown(processed: List[Dict], ranking_model: str) -> str:
     # specifically.
     lines = [f"# Alert Severity Ranking Report", ""]
     lines.append(f"- **Alerts processed:** {total}")
-    model_backend = "Ollama, local" if ranking_model != JEVK5_MODEL_NAME else "JevK5 decision-readout, remote GPU"
+    # JevK5 only picks a rank - no judge or mismatch justification ever runs
+    # for it, so those parts are left out of its report.
+    show_judge = ranking_model != JEVK5_MODEL_NAME
+    model_backend = "Ollama, local" if show_judge else "JevK5 decision-readout, remote GPU"
     lines.append(f"- **Ranking model:** `{ranking_model}` ({model_backend})")
-    lines.append(f"- **Judge model:** `{JUDGE_MODEL}` (Ollama, local, independent)")
+    if show_judge:
+        lines.append(f"- **Judge model:** `{JUDGE_MODEL}` (Ollama, local, independent)")
     lines.append(f"- **Repeats per alert:** {repeats}")
     # Only meaningful with 2+ runs - with 1 run there's nothing to be
     # "consistent" across (it's trivially always every alert).
@@ -1752,7 +1758,7 @@ def build_report_markdown(processed: List[Dict], ranking_model: str) -> str:
     lines.append("---")
     lines.append("")
 
-    lines.extend(_build_summary_section(processed))
+    lines.extend(_build_summary_section(processed, show_judge))
 
     for item in processed:
         alert_entry = item["alert_entry"]
@@ -1827,8 +1833,8 @@ def build_report_markdown(processed: List[Dict], ranking_model: str) -> str:
         # snort_ranking.py's JEVK5_MODEL_NAME branch in rank_one_alert; chat
         # LLM runs leave model_confidence unset and just show "-").
         has_confidence = any(r.get("model_confidence") is not None for r in runs)
-        header = "| Run | Rank | Meaning | SID match | Judge score |"
-        sep = "|---|---|---|---|---|"
+        header = "| Run | Rank | Meaning | SID match |" + (" Judge score |" if show_judge else "")
+        sep = "|---|---|---|---|" + ("---|" if show_judge else "")
         if has_confidence:
             header += " Confidence |"
             sep += "---|"
@@ -1841,7 +1847,7 @@ def build_report_markdown(processed: List[Dict], ranking_model: str) -> str:
             judge = r.get("judge_score")
             judge_str = f"{judge:.2f}" if judge is not None else "-"
             flag = " ⚠ defaulted" if r.get("model_defaulted") else ""
-            row = f"| {i} | {rank}{flag} | {meaning} | {sid_match} | {judge_str} |"
+            row = f"| {i} | {rank}{flag} | {meaning} | {sid_match} |" + (f" {judge_str} |" if show_judge else "")
             if has_confidence:
                 conf = r.get("model_confidence")
                 row += f" {conf * 100:.1f}% |" if conf is not None else " - |"
@@ -1858,7 +1864,7 @@ def build_report_markdown(processed: List[Dict], ranking_model: str) -> str:
                 )
                 lines.append(f"**Run {i} confidence/probabilities:** {prob_str}")
                 lines.append("")
-            if r.get("mismatch_with_snort") and r.get("mismatch_justification"):
+            if show_judge and r.get("mismatch_with_snort") and r.get("mismatch_justification"):
                 expected = r.get("expected_new_rank_range")
                 expected_str = f"{expected[0]}-{expected[1]}" if expected else "?"
                 lines.append(
@@ -1872,7 +1878,7 @@ def build_report_markdown(processed: List[Dict], ranking_model: str) -> str:
                     f"sent back that failed to parse as valid JSON):**\n```\n{r.get('raw_model_output_debug')}\n```"
                 )
                 lines.append("")
-            if r.get("judge_reasoning"):
+            if show_judge and r.get("judge_reasoning"):
                 lines.append(f"**Run {i} judge reasoning:** {r.get('judge_reasoning')}")
                 lines.append("")
 

@@ -83,6 +83,10 @@ export function SingleModelPanel({
 
   const result = job?.status === 'done' ? job.result : null
 
+  // JevK5 results: no judge or mismatch justification ever runs for that
+  // model, so their boxes, columns and lines are hidden.
+  const rankOnlyResult = !!result && EXTRAS_UNSUPPORTED_MODELS.has(result.model ?? model)
+
   return (
     <div>
       <Expander title="⚙️ Ranking options" defaultOpen collapseSignal={collapseSignal}>
@@ -162,9 +166,10 @@ export function SingleModelPanel({
               runJudge={runJudge && !EXTRAS_UNSUPPORTED_MODELS.has(result.model ?? model)}
               runCorrelation={runCorrelation && !EXTRAS_UNSUPPORTED_MODELS.has(result.model ?? model)}
               alertCount={entries.length}
+              showJudge={!rankOnlyResult}
             />
           )}
-          {tab === 'reasoning' && <ReasoningView processed={result.processed} />}
+          {tab === 'reasoning' && <ReasoningView processed={result.processed} showJudge={!rankOnlyResult} />}
           {tab === 'report' && (
             <ReportView markdown={result.report_markdown} filename={`alerts_report_${model.replace(':', '_')}.md`} />
           )}

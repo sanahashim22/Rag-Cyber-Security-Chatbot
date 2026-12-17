@@ -73,7 +73,9 @@ export function modeRank(ranks: number[]): number {
   return ranks[0]
 }
 
-export function AlertTable({ rows }: { rows: AlertTableRow[] }) {
+// showJudge=false (JevK5 results): no judge ever runs for that model, so its
+// Avg Judge Score column is left out instead of showing '-' everywhere.
+export function AlertTable({ rows, showJudge = true }: { rows: AlertTableRow[]; showJudge?: boolean }) {
   const nRuns = rows[0]?.ranks.length ?? 1
   // With only 1 run, "majority rank"/"consistent" are meaningless (nothing
   // to take a majority of, and it's trivially always "consistent") - just
@@ -106,7 +108,7 @@ export function AlertTable({ rows }: { rows: AlertTableRow[] }) {
             ) : (
               <th>Rank</th>
             )}
-            <th>Avg Judge Score</th>
+            {showJudge && <th>Avg Judge Score</th>}
             {hasConfidence && <th>Confidence</th>}
           </tr>
         </thead>
@@ -132,7 +134,7 @@ export function AlertTable({ rows }: { rows: AlertTableRow[] }) {
                   {r.majority_rank}
                 </td>
               )}
-              <td>{r.avg_judge_score ?? '-'}</td>
+              {showJudge && <td>{r.avg_judge_score ?? '-'}</td>}
               {hasConfidence && <td>{r.confidence != null ? `${(r.confidence * 100).toFixed(1)}%` : '-'}</td>}
             </tr>
           ))}
@@ -210,6 +212,7 @@ export function RankingOverview({
   runJudge,
   runCorrelation,
   alertCount,
+  showJudge = true,
 }: {
   stats: AggregateStats
   alertTable: AlertTableRow[]
@@ -218,6 +221,8 @@ export function RankingOverview({
   runJudge: boolean
   runCorrelation?: boolean
   alertCount?: number
+  // false for JevK5 results - hides the judge boxes and column.
+  showJudge?: boolean
 }) {
   const distData = [1, 2, 3, 4, 5].map((r) => ({ rank: String(r), count: stats.rank_counts[r - 1] }))
   // Only meaningful with 2+ runs per alert - with 1 run there's nothing to
@@ -246,12 +251,16 @@ export function RankingOverview({
             accent="green"
           />
         )}
-        <MetricCard label="Avg Judge Score" value={stats.avg_judge != null ? stats.avg_judge.toFixed(2) : '-'} accent="purple" />
-        <MetricCard label="Judge Model" value={runJudge ? judgeModel : 'Skipped'} accent="red" />
+        {showJudge && (
+          <>
+            <MetricCard label="Avg Judge Score" value={stats.avg_judge != null ? stats.avg_judge.toFixed(2) : '-'} accent="purple" />
+            <MetricCard label="Judge Model" value={runJudge ? judgeModel : 'Skipped'} accent="red" />
+          </>
+        )}
       </MetricGrid>
 
       <SectionLabel>Per-alert ranking</SectionLabel>
-      <AlertTable rows={alertTable} />
+      <AlertTable rows={alertTable} showJudge={showJudge} />
 
       {correlation !== null ? (
         <CorrelationSection correlation={correlation} />
@@ -300,12 +309,13 @@ export function AlertSharedContext({ runs }: { runs: RunDetail[] }) {
   )
 }
 
-export function RunDetailCard({ index, run }: { index: number; run: RunDetail }) {
+export function RunDetailCard({ index, run, showJudge = true }: { index: number; run: RunDetail; showJudge?: boolean }) {
   const rank = run.model_severity_rank
   return (
     <div className="run-card">
       <div className="run-card-head">
-        {SEVERITY_ICONS[rank] ?? ''} Run {index} — {rank} · judge score {run.judge_score != null ? run.judge_score.toFixed(2) : '-'}
+        {SEVERITY_ICONS[rank] ?? ''} Run {index} — {rank}
+        {showJudge && <> · judge score {run.judge_score != null ? run.judge_score.toFixed(2) : '-'}</>}
       </div>
       <p style={{ marginTop: 10, marginBottom: 10 }}>{run.model_justification || '(no justification returned)'}</p>
       {run.model_choice_probabilities && (
@@ -333,14 +343,14 @@ export function RunDetailCard({ index, run }: { index: number; run: RunDetail })
             ))}
         </div>
       )}
-      {run.mismatch_with_snort && run.mismatch_justification && (
+      {showJudge && run.mismatch_with_snort && run.mismatch_justification && (
         <Callout kind="warn" style={{ marginBottom: 10 }}>
           ⚠️ Disagrees with reported priority
           {run.expected_new_rank_range ? ` (reported priority implies rank ${run.expected_new_rank_range[0]}-${run.expected_new_rank_range[1]})` : ''}:{' '}
           {run.mismatch_justification}
         </Callout>
       )}
-      {run.judge_reasoning && (
+      {showJudge && run.judge_reasoning && (
         <p className="small-muted" style={{ marginTop: 10 }}>
           🧑⚖️ Judge reasoning: {run.judge_reasoning}
         </p>
@@ -349,7 +359,7 @@ export function RunDetailCard({ index, run }: { index: number; run: RunDetail })
   )
 }
 
-export function ReasoningView({ processed }: { processed: ProcessedAlert[] }) {
+export function ReasoningView({ processed, showJudge = true }: { processed: ProcessedAlert[]; showJudge?: boolean }) {
   return (
     <div style={{ marginTop: 18 }}>
       {processed.map((item, i) => {
@@ -364,7 +374,7 @@ export function ReasoningView({ processed }: { processed: ProcessedAlert[] }) {
             <AlertSharedContext runs={item.runs} />
             <SectionLabel>Run-by-run detail</SectionLabel>
             {item.runs.map((r, ri) => (
-              <RunDetailCard key={ri} index={ri + 1} run={r} />
+              <RunDetailCard key={ri} index={ri + 1} run={r} showJudge={showJudge} />
             ))}
           </Expander>
         )
