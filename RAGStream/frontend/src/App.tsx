@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { api } from './api/client'
 import { Header, type AppView } from './components/Header'
-import { DevicesPage } from './components/DeviceAlerts'
+import { DevicesPage, ALL_DEVICE_FILES } from './components/DeviceAlerts'
 import { ALL_FILES_CHOICE } from './components/FileSelector'
 import { Callout } from './components/Common'
 import { SingleModelPanel } from './components/SingleModelPanel'
@@ -36,21 +36,20 @@ export default function App() {
   const [devicesBusy, setDevicesBusy] = useState(false)
   const anyBusy = alertsBusy || devicesBusy
 
-  // Device files (device_alerts/): pulled from the ⋮ menu or sent from
+  // Device files (device_alerts/): pulled in the Devices view or sent from
   // IDS-Dashboard's Devices page. The chosen one is kept across reloads and
-  // falls back to the newest file when it's gone (or none was chosen yet).
+  // falls back to all files combined when it's gone (or none was chosen yet).
   const { data: deviceFilesResult } = useQuery({ queryKey: ['device-files'], queryFn: api.deviceFiles, refetchInterval: 4000 })
   const deviceFiles = deviceFilesResult?.files ?? []
-  const [deviceFile, setDeviceFileState] = useState(() => localStorage.getItem('device-file') ?? '')
+  const [deviceFile, setDeviceFileState] = useState(() => localStorage.getItem('device-file') || ALL_DEVICE_FILES)
   const setDeviceFile = (v: string) => {
     setDeviceFileState(v)
     localStorage.setItem('device-file', v)
   }
-  const newestDeviceFile = deviceFiles[0]?.name ?? ''
-  const deviceFileGone = !deviceFiles.some((f) => f.name === deviceFile)
+  const deviceFileGone = deviceFile !== ALL_DEVICE_FILES && !deviceFiles.some((f) => f.name === deviceFile)
   useEffect(() => {
-    if (deviceFilesResult && deviceFileGone && newestDeviceFile !== deviceFile) setDeviceFileState(newestDeviceFile)
-  }, [deviceFilesResult, deviceFileGone, newestDeviceFile, deviceFile])
+    if (deviceFilesResult && deviceFileGone) setDeviceFileState(ALL_DEVICE_FILES)
+  }, [deviceFilesResult, deviceFileGone])
 
   const [view, setViewState] = useState<AppView>(() => (localStorage.getItem('app-view') === 'devices' ? 'devices' : 'alerts'))
   const setView = (v: AppView) => {
@@ -70,9 +69,12 @@ export default function App() {
   // The selected device file's alerts - the Devices view runs the same
   // ranking pipeline and tabs on them as the Alerts view does on alert_inputs/.
   const { data: deviceEntriesResult } = useQuery({
-    queryKey: ['device-entries', deviceFile],
+    // For "All device files" the key also carries the file list, so a newly
+    // pulled or received file is added to the combined alerts.
+    queryKey: ['device-entries', deviceFile, deviceFile === ALL_DEVICE_FILES ? deviceFiles.map((f) => `${f.name}:${f.count}`).join('|') : ''],
     queryFn: () => api.deviceEntries(deviceFile),
-    enabled: !!deviceFile,
+    enabled: deviceFiles.length > 0,
+    placeholderData: (prev) => prev,
   })
   const deviceFileInfo = deviceFiles.find((f) => f.name === deviceFile)
 
@@ -119,7 +121,7 @@ export default function App() {
             ranking run or its results. */}
         <div style={{ display: view === 'devices' ? 'block' : 'none' }}>
           {devicesPage}
-          {!deviceFile ? null : deviceFileInfo?.problem || deviceFileInfo?.count === 0 ? (
+          {deviceFiles.length === 0 ? null : deviceFileInfo?.problem || deviceFileInfo?.count === 0 ? (
             <Callout kind="warn">No valid alerts found in `{deviceFile}`.</Callout>
           ) : !deviceEntriesResult ? (
             <Callout kind="info">Loading device alerts…</Callout>

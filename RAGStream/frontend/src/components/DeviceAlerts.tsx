@@ -5,6 +5,9 @@ import type { DeviceFile, RemoteDevice } from '../api/types'
 import { Callout, Expander } from './Common'
 import { PickList } from './FileSelector'
 
+// Same text as the backend's device_service.ALL_DEVICE_FILES.
+export const ALL_DEVICE_FILES = 'All device files (combined)'
+
 const deviceLabel = (d: RemoteDevice) =>
   `${d.name ? `${d.name} · ` : ''}${d.address} (${d.alerts.toLocaleString()} alert${d.alerts === 1 ? '' : 's'})`
 
@@ -67,10 +70,13 @@ export function DevicesPage({
     onError: (e) => setMessage({ ok: false, text: String(e) }),
   })
 
-  const fileOptions = files.map((f) => ({
-    value: f.name,
-    label: f.problem ? `${f.name} (${f.problem})` : `${f.name} (${f.count})`,
-  }))
+  const fileOptions = [
+    { value: ALL_DEVICE_FILES, label: `${ALL_DEVICE_FILES} (${files.reduce((n, f) => n + f.count, 0)})` },
+    ...files.map((f) => ({
+      value: f.name,
+      label: f.problem ? `${f.name} (${f.problem})` : `${f.name} (${f.count})`,
+    })),
+  ]
 
   return (
     <div className="devices-page">

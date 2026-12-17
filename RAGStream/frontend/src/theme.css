@@ -205,6 +205,9 @@ a { color: var(--accent-blue); }
 .view-tabs .view-tab:hover:not(.active) { background: rgba(255, 255, 255, 0.04); color: var(--text-strong); }
 .view-tabs .view-tab.active { background: #16233a; border-color: var(--border-card); color: #ffffff; }
 .devices-page { margin-top: 14px; }
+/* Let the device file list open over the Ranking options box below,
+   instead of being cut off at this box's edge. */
+.devices-page details.expander { overflow: visible; position: relative; z-index: 5; }
 .devices-page .opt-row { justify-content: flex-start; }
 .devices-page .device-field { flex: 1 1 280px; min-width: 0; }
 .devices-page .device-field select { width: 100%; }

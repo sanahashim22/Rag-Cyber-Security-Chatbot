@@ -154,7 +154,18 @@ def list_device_files() -> Dict[str, Any]:
     return {"files": files, "folder": str(DEVICE_ALERTS_DIR)}
 
 
+ALL_DEVICE_FILES = "All device files (combined)"
+
+
 def get_device_entries(file_name: str) -> Dict[str, Any]:
+    """One device file's alerts, or every device file's alerts together
+    when file_name is ALL_DEVICE_FILES (like "All files (combined)" in the
+    Alerts view)."""
+    if file_name == ALL_DEVICE_FILES:
+        entries: List[Dict] = []
+        for p in sorted(DEVICE_ALERTS_DIR.glob("*.json")):
+            entries.extend(_entries(p)[0])
+        return {"entries": entries, "error": None}
     path = DEVICE_ALERTS_DIR / Path(file_name).name
     if not path.is_file():
         return {"entries": [], "error": f"no such device file: {file_name}"}
