@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { api } from './api/client'
 import { Header, type AppView } from './components/Header'
-import { DeviceMenuSections, ALL_DEVICE_FILES } from './components/DeviceAlerts'
+import { DeviceMenuSections } from './components/DeviceAlerts'
 import { ALL_FILES_CHOICE } from './components/FileSelector'
 import { Callout } from './components/Common'
 import { SingleModelPanel } from './components/SingleModelPanel'
@@ -43,7 +43,7 @@ export default function App() {
   const { data: deviceFilesResult } = useQuery({ queryKey: ['device-files'], queryFn: api.deviceFiles, refetchInterval: 4000 })
   const deviceFiles = deviceFilesResult?.files ?? []
   const [deviceFile, setDeviceFile] = useState('')
-  const deviceFileGone = !!deviceFile && deviceFile !== ALL_DEVICE_FILES && !deviceFiles.some((f) => f.name === deviceFile)
+  const deviceFileGone = !!deviceFile && !deviceFiles.some((f) => f.name === deviceFile)
   useEffect(() => {
     if (deviceFilesResult && deviceFileGone) setDeviceFile('')
   }, [deviceFilesResult, deviceFileGone])
@@ -67,9 +67,7 @@ export default function App() {
   // The selected device file's alerts - the Devices view runs the same
   // ranking pipeline and tabs on them as the Alerts view does on alert_inputs/.
   const { data: deviceEntriesResult } = useQuery({
-    // For "All device files" the key also carries the file list, so a newly
-    // pulled or received file is added to the combined alerts.
-    queryKey: ['device-entries', deviceFile, deviceFile === ALL_DEVICE_FILES ? deviceFiles.map((f) => `${f.name}:${f.count}`).join('|') : ''],
+    queryKey: ['device-entries', deviceFile],
     queryFn: () => api.deviceEntries(deviceFile),
     enabled: !!deviceFile && deviceFiles.length > 0,
     placeholderData: (prev) => prev,

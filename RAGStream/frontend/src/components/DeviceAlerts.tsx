@@ -5,8 +5,6 @@ import type { DeviceFile, RemoteDevice } from '../api/types'
 import { Callout } from './Common'
 import { PickList } from './FileSelector'
 
-// Same text as the backend's device_service.ALL_DEVICE_FILES.
-export const ALL_DEVICE_FILES = 'All device files (combined)'
 
 const deviceLabel = (d: RemoteDevice) =>
   `${d.name ? `${d.name} · ` : ''}${d.address} (${d.alerts.toLocaleString()} alert${d.alerts === 1 ? '' : 's'})`
@@ -65,13 +63,10 @@ export function DeviceMenuSections({
     onError: (e) => setMessage({ ok: false, text: String(e) }),
   })
 
-  const fileOptions = [
-    { value: ALL_DEVICE_FILES, label: `${ALL_DEVICE_FILES} (${files.reduce((n, f) => n + f.count, 0)})` },
-    ...files.map((f) => ({
-      value: f.name,
-      label: f.problem ? `${f.name} (${f.problem})` : `${f.name} (${f.count})`,
-    })),
-  ]
+  const fileOptions = files.map((f) => ({
+    value: f.name,
+    label: f.problem ? `${f.name} (${f.problem})` : `${f.name} (${f.count})`,
+  }))
 
   return (
     <>
@@ -86,15 +81,6 @@ export function DeviceMenuSections({
               ))}
             </select>
           </label>
-          <button
-            className="btn-primary"
-            type="button"
-            onClick={() => pull.mutate()}
-            disabled={pull.isPending || !chosen || chosen.alerts === 0}
-            title={!chosen ? 'Choose a device first' : chosen.alerts === 0 ? 'No alerts from or to this device in this time' : undefined}
-          >
-            {pull.isPending ? 'Pulling…' : '▶ Pull'}
-          </button>
           <label className="device-field">
             <span className="field-label">
               Device{devices.length ? ` (${devices.length})` : ''}
@@ -109,6 +95,15 @@ export function DeviceMenuSections({
               ))}
             </select>
           </label>
+          <button
+            className="btn-primary"
+            type="button"
+            onClick={() => pull.mutate()}
+            disabled={pull.isPending || !chosen || chosen.alerts === 0}
+            title={!chosen ? 'Choose a device first' : chosen.alerts === 0 ? 'No alerts from or to this device in this time' : undefined}
+          >
+            {pull.isPending ? 'Pulling…' : '▶ Pull'}
+          </button>
         </div>
         {data && !data.ok && <Callout kind="error">{data.error}</Callout>}
         {message && <Callout kind={message.ok ? 'success' : 'error'}>{message.text}</Callout>}
