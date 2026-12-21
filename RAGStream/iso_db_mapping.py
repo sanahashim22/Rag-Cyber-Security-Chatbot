@@ -351,7 +351,6 @@ def _model_rows() -> Tuple[List[Tuple[str, Optional[str], str, str]], Dict[str, 
             if not good:
                 report["skipped_rules"] += 1
                 continue
-            good = good[:2]  # at most 2 controls per rule
             seen.add(key)
             report["rules"] += 1
             reasons = [str((c or {}).get("reason", ""))[:160] for c in ctrls]
