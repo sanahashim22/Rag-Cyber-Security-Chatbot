@@ -25,7 +25,7 @@ finds those and reads what the database holds on them:
 Copy this one file to the LLM PC (Windows or Linux; Python 3.8 or newer, no
 packages) and run it there:
 
-    python intel_lookup.py download http://172.16.16.128:8501/
+    python intel_lookup.py download http://172.16.19.98:8501/
     python intel_lookup.py enrich snort_suricata_combined_20261117_1651_last20.json
     python intel_lookup.py lookup snort_signature:1:31978:5 CVE-2014-6271 T1190
     python intel_lookup.py lookup 2009208 116:414
@@ -573,7 +573,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--db", type=Path, default=DEFAULT_DB, help=f"the database (default: {DEFAULT_DB})")
     commands = parser.add_subparsers(dest="command", required=True)
     fetch = commands.add_parser("download", help="fetch intel.db from the dashboard")
-    fetch.add_argument("url", help="the dashboard, such as http://172.16.16.128:8501/")
+    fetch.add_argument("url", help="the dashboard, such as http://172.16.19.98:8501/")
     fetch.add_argument("--token", default=os.environ.get("IDS_API_TOKEN") or None)
     file_command = commands.add_parser("enrich", help="what the database says of a combined JSON file")
     file_command.add_argument("file", type=Path)
