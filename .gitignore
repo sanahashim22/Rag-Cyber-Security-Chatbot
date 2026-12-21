@@ -33,3 +33,7 @@ RAGStream/device_alerts/*
 # RAGStream/iso_db_mapping.py (rebuilt automatically when intel.db changes)
 RAGStream/iso_rule_controls.db
 RAGStream/iso_rule_controls.db.tmp
+
+# Kaggle ISO-mapping run: the rules file uploaded to Kaggle and the answers
+# downloaded back (generated data, made by RAGStream/kaggle_iso/export_rules.py)
+RAGStream/kaggle_iso/*.json
