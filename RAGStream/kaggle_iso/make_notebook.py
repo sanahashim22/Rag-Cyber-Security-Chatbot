@@ -14,7 +14,9 @@ MD = """# ISO/IEC 27001:2022 mapping of IDS rules with Foundation-Sec-8B-Instruc
 It's saved every 25 rules, so a stopped run continues where it left off (re-run all)."""
 
 CELLS = [
-    ("code", """!pip -q install -U "transformers>=4.44" accelerate
+    ("code", """# Kaggle's preinstalled transformers/accelerate are recent enough - no upgrade
+# (upgrading pulls newer huggingface-hub/pillow and prints harmless conflict warnings)
+!pip -q install accelerate
 !nvidia-smi --query-gpu=name,memory.total --format=csv"""),
     ("code", """import glob, json, os, re, time
 paths = glob.glob('/kaggle/input/**/iso_rules_input.json', recursive=True)
