@@ -7,6 +7,7 @@ import { Callout, Expander, ProgressBar, Tabs } from './Common'
 import { AlertTypeAnalysis } from './AlertTypeAnalysis'
 import { EventClassification } from './EventClassification'
 import { TopSignatures } from './TopSignatures'
+import { IsoCompliance } from './IsoCompliance'
 import { RankingOverview, ReasoningView, ReportView, TimingView } from './RankingShared'
 
 // Ranking-only models: no judge / mismatch / correlation for them.
@@ -20,6 +21,7 @@ export function SingleModelPanel({
   onBusyChange,
   collapseSignal,
   onModelChange,
+  isoScoreLabel = 'ISO control score',
 }: {
   entries: AlertEntry[]
   autoRunLimit: number
@@ -28,6 +30,8 @@ export function SingleModelPanel({
   onBusyChange: (busy: boolean) => void
   collapseSignal?: number
   onModelChange?: (model: string) => void
+  /** Label of the average in the ISO Compliance tab ("Device ISO control score" in the Devices window). */
+  isoScoreLabel?: string
 }) {
   const [model, setModel] = useState(models[0])
 
@@ -155,6 +159,7 @@ export function SingleModelPanel({
               { key: 'analysis', label: '🧩 Analysis' },
               { key: 'classification', label: '🥧 Event Classification' },
               { key: 'signatures', label: '📊 Top Signatures' },
+              { key: 'iso', label: '🛡️ ISO Compliance' },
             ]}
           />
           {tab === 'ranking' && (
@@ -181,6 +186,7 @@ export function SingleModelPanel({
             <EventClassification entries={ranEntries} filename="event_classification.pdf" />
           )}
           {tab === 'signatures' && <TopSignatures entries={ranEntries} filename="top_signatures.pdf" />}
+          {tab === 'iso' && <IsoCompliance entries={ranEntries} filename="iso_compliance.pdf" scoreLabel={isoScoreLabel} />}
           {tab === 'timing' && (
             <TimingView
               processed={result.processed}

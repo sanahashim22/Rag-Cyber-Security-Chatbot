@@ -279,3 +279,49 @@ export interface DeviceFile {
   modified_ms: number
   problem: string | null
 }
+
+/** Score of one ISO control for one rule: 1 followed, 0.5 partially, 0 not followed, "NA" not applicable. */
+export type IsoScore = 0 | 0.5 | 1 | 'NA'
+
+export interface IsoControlScore {
+  control: string | null
+  name: string | null
+  score: IsoScore
+  reason: string
+}
+
+export interface IsoRow {
+  index: number
+  alert_id: number | string | null
+  message: string
+  rule: string
+  classification: string
+  /** where the controls came from: the rule itself, its class fallback, or nothing */
+  source: 'rule' | 'class' | 'none'
+  controls: IsoControlScore[]
+  not_followed: string[]
+  partially_followed: string[]
+  status: 'scored' | 'na' | 'not_mapped'
+  following: number | null
+  not_following: number | null
+}
+
+export interface IsoControlCount {
+  control: string
+  name: string
+  alerts: number
+}
+
+export interface IsoResult {
+  total: number
+  scored: number
+  na: number
+  not_mapped: number
+  score: number | null
+  not_following: number | null
+  failed_controls: IsoControlCount[]
+  partial_controls: IsoControlCount[]
+  rows: IsoRow[]
+  mapped_by: string
+  source: string
+}

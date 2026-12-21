@@ -147,6 +147,7 @@ export default function App() {
               onBusyChange={setDevicesBusy}
               collapseSignal={devicesCollapse}
               onModelChange={setDevicesModel}
+              isoScoreLabel="Device ISO control score"
             />
             </>
           )}

@@ -742,3 +742,20 @@ details.expander .expander-body > * + * { margin-top: 14px; }
 .stat-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
 .stat-chip { display: inline-flex; align-items: baseline; gap: 6px; padding: 4px 10px; border: 1px solid var(--border-card); border-radius: 999px; background: rgba(255, 255, 255, 0.03); font-size: 12px; color: var(--text-muted); }
 .stat-chip b { color: var(--text-strong); font-size: 13px; }
+
+/* ISO Compliance tab */
+.iso-table td { padding: 10px 12px; }
+.iso-table td.num, .iso-table th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.iso-alert { font-weight: 600; color: var(--text-strong); min-width: 200px; }
+.iso-rule { font-family: ui-monospace, Consolas, monospace; font-size: 12px; white-space: nowrap; }
+.iso-control { display: flex; gap: 8px; align-items: baseline; font-size: 13px; margin: 2px 0; min-width: 260px; }
+.iso-badge { flex: 0 0 auto; display: inline-block; min-width: 30px; text-align: center; padding: 1px 6px; border-radius: 6px; font-size: 11px; font-weight: 700; border: 1px solid; }
+.iso-ok { color: #3fb950; border-color: rgba(63, 185, 80, 0.5); background: rgba(46, 160, 67, 0.12); }
+.iso-partial { color: #f0b429; border-color: rgba(245, 158, 11, 0.5); background: rgba(245, 158, 11, 0.12); }
+.iso-fail { color: #ff6b6b; border-color: rgba(255, 75, 75, 0.5); background: rgba(255, 75, 75, 0.12); }
+.iso-na { color: var(--text-muted); border-color: var(--border-card); background: rgba(255, 255, 255, 0.03); }
+.iso-total td { font-weight: 700; color: var(--text-strong); background: rgba(88, 166, 255, 0.07) !important; position: sticky; bottom: 0; }
+.iso-score-chip { border-color: rgba(88, 166, 255, 0.5); }
+.iso-failed { list-style: none; padding: 0; margin: 0 0 8px; }
+.iso-failed li { padding: 4px 0; font-size: 14px; }
+.iso-note { font-style: italic; margin-top: 12px; }

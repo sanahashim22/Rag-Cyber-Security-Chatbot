@@ -1,7 +1,7 @@
 from fastapi import APIRouter
 
 from . import alert_inputs_service as svc
-from . import classification_service, signature_service
+from . import classification_service, iso_service, signature_service
 from .schemas import ClassificationRequest, PullAlertsRequest
 
 router = APIRouter(prefix="/api/alerts", tags=["alerts"])
@@ -49,3 +49,11 @@ def top_signatures(req: ClassificationRequest):
     """Top Signatures - alerts counted per rule (engine + gid:sid), with
     sources / destinations / ports per signature. Pure counting, no LLM."""
     return signature_service.top_signatures(req.entries)
+
+
+@router.post("/iso-compliance")
+def iso_compliance(req: ClassificationRequest):
+    """ISO Compliance - each alert's related ISO/IEC 27001:2022 controls and
+    stored scores (iso_rule_controls.json), its Following %, and the
+    average. Pure lookup + math, no LLM."""
+    return iso_service.assess(req.entries)

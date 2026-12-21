@@ -1,4 +1,5 @@
 import type {
+  IsoResult,
   AlertEntry,
   ClassificationResult,
   ComparisonResult,
@@ -48,6 +49,8 @@ export const api = {
     req<ClassificationResult>('/alerts/classification', { method: 'POST', body: JSON.stringify({ entries }) }),
   topSignatures: (entries: AlertEntry[]) =>
     req<TopSignaturesResult>('/alerts/top-signatures', { method: 'POST', body: JSON.stringify({ entries }) }),
+  isoCompliance: (entries: AlertEntry[]) =>
+    req<IsoResult>('/alerts/iso-compliance', { method: 'POST', body: JSON.stringify({ entries }) }),
   idsWindowLengths: () => req<{ lengths: string[] }>('/alerts/ids-dashboard-window-lengths'),
 
   remoteDevices: (body: { base_url: string; token: string; length: string }) =>
