@@ -5,33 +5,63 @@ from pathlib import Path
 MD = """# ISO/IEC 27001:2022 mapping of IDS rules with Foundation-Sec-8B-Instruct
 
 **Setup (once):**
-1. *Settings → Accelerator → **GPU T4 x2*** (the 16 GB model is split over both GPUs; a single P100 is too small for it in fp16).
-2. *Settings → Internet → **On*** (to download the model from Hugging Face - public, no token needed).
-3. *Add Input → Upload* → upload **`iso_rules_input.json`** (made on your PC by `python kaggle_iso/export_rules.py ...`).
-4. **Run all.**
+1. *Settings → Accelerator → **GPU T4 x2*** (the 16 GB model is split over both GPUs).
+2. *Settings → Internet → **On*** (downloads the model from Hugging Face - public, no token).
+3. *Add Input → Upload → New dataset* → upload **all** files from `RAGStream/kaggle_iso/upload/`
+   (`iso_rules_top.json`, `iso_rules_chunk01.json` …).
 
-**Result:** `/kaggle/working/mapped.json` → *Output* panel → download → put it in `RAGStream/kaggle_iso/` on your PC.
-It's saved every 25 rules, so a stopped run continues where it left off (re-run all)."""
+**Each run:** set `PART` in the first cell (`'top'`, then `'chunk01'`, `'chunk02'` …) →
+**Save Version → Save & Run All (Commit)**. It runs on Kaggle's servers, so your PC can be switched off.
+
+**Saving:** after every batch of `BATCH` rules → `/kaggle/working/mapped_<PART>.json`.
+If a run stops early: *Add Input → Your Work → this notebook* (its last output) and run the same `PART`
+again - it skips the rules already in that file and continues.
+
+**Result:** the version's *Output* tab → download `mapped_<PART>.json` → put it in `RAGStream/kaggle_iso/results/`."""
 
 CELLS = [
-    ("code", """# Kaggle's preinstalled transformers/accelerate are recent enough - no upgrade
-# (upgrading pulls newer huggingface-hub/pillow and prints harmless conflict warnings)
-!pip -q install accelerate
+    ("code", """# ======== change for each run ========
+PART = 'top'        # 'top' = most-alerting rules first, then 'chunk01', 'chunk02', ...
+BATCH = 10          # rules per batch; the file is saved after every batch
+USE_VLLM = True     # fast engine; if its install/start fails: set False, Run -> Factory reset, run again
+# =====================================
+if USE_VLLM:
+    !pip -q install vllm
+else:
+    !pip -q install accelerate
 !nvidia-smi --query-gpu=name,memory.total --format=csv"""),
     ("code", """import glob, json, os, re, time
-paths = glob.glob('/kaggle/input/**/iso_rules_input.json', recursive=True)
-assert paths, 'Upload iso_rules_input.json first: Add Input -> Upload'
+paths = [p for p in glob.glob(f'/kaggle/input/**/iso_rules_{PART}.json', recursive=True)]
+assert paths, f'iso_rules_{PART}.json not found - add the dataset with the files from kaggle_iso/upload/'
 data = json.load(open(paths[0], encoding='utf-8'))
 CONTROLS, RULES = data['controls'], data['rules']
-print(len(RULES), 'rules,', len(CONTROLS), 'controls  <-', paths[0])"""),
-    ("code", """import torch
-from transformers import AutoTokenizer, AutoModelForCausalLM
-MODEL_ID = 'fdtn-ai/Foundation-Sec-8B-Instruct'
+OUT = f'/kaggle/working/mapped_{PART}.json'
+
+# resume: anything already saved here, or in an earlier run's output added as input
+done = {}
+for p in glob.glob(f'/kaggle/input/**/mapped_{PART}.json', recursive=True) + [OUT]:
+    if os.path.exists(p):
+        prev = json.load(open(p, encoding='utf-8'))
+        done.update(prev)
+        print(f'resuming: {len(prev)} rules already in {p}')
+print(f'{PART}: {len(RULES)} rules, {len(CONTROLS)} controls, {len(done)} done  <- {paths[0]}')"""),
+    ("code", """MODEL_ID = 'fdtn-ai/Foundation-Sec-8B-Instruct'
 t0 = time.time()
-tok = AutoTokenizer.from_pretrained(MODEL_ID)
-model = AutoModelForCausalLM.from_pretrained(MODEL_ID, torch_dtype=torch.float16, device_map='auto')
-model.eval()
-print(f'model loaded in {time.time() - t0:.0f}s on', {str(p.device) for p in model.parameters()})"""),
+if USE_VLLM:
+    from vllm import LLM, SamplingParams
+    # both T4s work together; the long shared prompt (93 controls + examples) is computed once and reused
+    llm = LLM(model=MODEL_ID, dtype='half', tensor_parallel_size=2, enable_prefix_caching=True,
+              max_model_len=4096, gpu_memory_utilization=0.90)
+    SAMPLING = SamplingParams(temperature=0, max_tokens=220)
+else:
+    import torch
+    from transformers import AutoTokenizer, AutoModelForCausalLM
+    tok = AutoTokenizer.from_pretrained(MODEL_ID)
+    tok.padding_side = 'left'
+    if tok.pad_token is None:
+        tok.pad_token = tok.eos_token
+    model = AutoModelForCausalLM.from_pretrained(MODEL_ID, torch_dtype=torch.float16, device_map='auto').eval()
+print(f'model loaded in {time.time() - t0:.0f}s')"""),
     ("code", r'''CONTROL_LINES = '\n'.join(f'{k} {v}' for k, v in CONTROLS.items())
 
 SYSTEM = f"""You are a cybersecurity compliance analyst. You map ONE IDS rule (Snort or Suricata) to ISO/IEC 27001:2022 Annex A controls.
@@ -39,7 +69,10 @@ SYSTEM = f"""You are a cybersecurity compliance analyst. You map ONE IDS rule (S
 Allowed controls (use only these IDs):
 {CONTROL_LINES}
 
-Pick 1 to 3 controls that an alert from THIS rule gives real evidence about. Most controls (HR, physical, supplier, policy) rarely apply. Do not add A.8.16 to every rule.
+Choose EVERY control that an alert from this rule gives real evidence about - usually 2, sometimes 1 or 3:
+- the control for the threat itself (malware A.8.7, vulnerability/exploit A.8.8, authentication A.8.5, cryptography A.8.24, secure coding A.8.28 ...)
+- plus the control for how it got through or what it exposes (network security A.8.20, web/DNS filtering A.8.23, data leakage A.8.12, configuration A.8.9, credentials A.5.17, awareness A.6.3, acceptable use A.5.10 ...)
+Use only 1 control when only one really applies. HR, physical, supplier and policy controls rarely apply. Do not add A.8.16 (monitoring) to every rule.
 
 Score each chosen control by what the alert shows:
 1    = only an attempt, scan, probe or normal/informational traffic; nothing got through
@@ -48,8 +81,8 @@ Score each chosen control by what the alert shows:
 "NA" = the rule relates to no control (pure protocol/decoder anomaly, file-type identification) - then "control" is null
 A malware DOWNLOAD attempt is 0.5 (not proven installed).
 
-Answer with JSON only, nothing else:
-{{"controls": [{{"control": "A.8.7", "score": 0, "reason": "at most 10 words"}}]}}"""
+Answer with JSON only, nothing else. Each reason at most 8 words:
+{{"controls": [{{"control": "A.8.7", "score": 0, "reason": "..."}}, {{"control": "A.8.23", "score": 0.5, "reason": "..."}}]}}"""
 
 def rule_text(r):
     lines = [f"Rule: {r['key']}", f"Message: {r['msg']}"]
@@ -59,22 +92,43 @@ def rule_text(r):
             lines.append(f'{label}: {r[k]}')
     return '\n'.join(lines)
 
-# a few worked examples (from the hand-mapped rules, not the ones being tested)
+def C(control, score, reason):
+    return {'control': control, 'score': score, 'reason': reason}
+
+# worked examples (each answer reviewed by hand)
 EXAMPLES = [
     ({'key': 'snort:122:3', 'msg': '(port_scan) TCP portsweep', 'builtin_module': 'port_scan'},
-     {'controls': [{'control': 'A.8.20', 'score': 1, 'reason': 'Port scan attempt only'}]}),
+     [C('A.8.20', 1, 'Port scan attempt only')]),
     ({'key': 'suricata:1:2009208', 'msg': 'ET MALWARE Possible Downadup/Conficker-C P2P encrypted traffic UDP Ping Packet', 'category': 'ET MALWARE', 'classtype': 'trojan-activity', 'severity': 'Major'},
-     {'controls': [{'control': 'A.8.7', 'score': 0, 'reason': 'Conficker malware traffic from host'}]}),
+     [C('A.8.7', 0, 'Conficker traffic from an infected host'), C('A.8.8', 0.5, 'Host likely missing MS08-067 patch')]),
     ({'key': 'suricata:1:2031491', 'msg': 'ET INFO TLSv1.0 Used in Session', 'category': 'ET INFO', 'classtype': 'misc-activity', 'severity': 'Informational'},
-     {'controls': [{'control': 'A.8.24', 'score': 0.5, 'reason': 'Outdated TLS 1.0 in use'}]}),
+     [C('A.8.24', 0.5, 'Outdated TLS 1.0 in use')]),
     ({'key': 'suricata:1:2210054', 'msg': 'SURICATA STREAM excessive retransmissions', 'category': 'SURICATA', 'classtype': 'protocol-command-decode'},
-     {'controls': [{'control': None, 'score': 'NA', 'reason': 'TCP stream anomaly; no security meaning'}]}),
+     [C(None, 'NA', 'TCP stream anomaly; no security meaning')]),
+    ({'key': 'suricata:1:2006445', 'msg': 'ET WEB_SERVER Possible SQL Injection Attempt SELECT FROM in HTTP URI', 'category': 'ET WEB_SERVER', 'classtype': 'web-application-attack', 'severity': 'Major'},
+     [C('A.8.28', 0.5, 'SQL injection reached the web app'), C('A.8.8', 0.5, 'Web app may be vulnerable')]),
+    ({'key': 'suricata:1:2036701', 'msg': 'ET PHISHING Successful Microsoft Credential Phish 2022-05-26', 'category': 'ET PHISHING', 'classtype': 'social-engineering', 'severity': 'Critical'},
+     [C('A.6.3', 0, 'User submitted credentials to phishing page'), C('A.5.17', 0, 'Account password now exposed')]),
+    ({'key': 'suricata:1:2522001', 'msg': 'ET TOR Known Tor Relay/Router (Not Exit) Node Traffic group 2', 'category': 'ET TOR', 'classtype': 'misc-attack', 'severity': 'Informational'},
+     [C('A.8.23', 0.5, 'Tor traffic not blocked'), C('A.5.10', 0.5, 'Anonymiser use against acceptable use')]),
+    ({'key': 'suricata:1:2045911', 'msg': 'ET INFO Observed DNS over HTTPS Domain in TLS SNI (adguard .agadez .net)', 'category': 'ET INFO', 'classtype': 'misc-activity', 'severity': 'Informational'},
+     [C('A.8.23', 0.5, 'DoH can bypass DNS filtering')]),
+    ({'key': 'suricata:1:2002383', 'msg': 'ET SCAN Potential FTP Brute-Force attempt response', 'category': 'ET SCAN', 'classtype': 'unsuccessful-user', 'severity': 'Informational'},
+     [C('A.8.5', 1, 'Brute-force login attempt, not successful'), C('A.8.20', 0.5, 'FTP login exposed to the network')]),
+    ({'key': 'snort:1:1859', 'msg': 'SERVER-WEBAPP Oracle JavaServer default password login attempt'},
+     [C('A.8.5', 0.5, 'Default-password login attempted'), C('A.5.17', 0.5, 'Default credentials may still exist')]),
+    ({'key': 'suricata:1:2009767', 'msg': 'ET SCAN Multiple NBTStat Query Responses to External Destination, Possible Automated Windows Network Enumeration', 'category': 'ET SCAN', 'classtype': 'attempted-recon', 'severity': 'Informational'},
+     [C('A.8.20', 0.5, 'NetBIOS info sent to an outside host'), C('A.8.12', 0.5, 'Host and workgroup names leaked')]),
+    ({'key': 'snort:1:52134', 'msg': 'MALWARE-OTHER Win.Trojan.Agent variant download attempt', 'explanation': 'This event is generated when Win.Trojan.Agent is detected being downloaded on the network.'},
+     [C('A.8.7', 0.5, 'Malware download seen, install not proven'), C('A.8.23', 0.5, 'Malicious file not filtered')]),
+    ({'key': 'snort:1:23666', 'msg': 'FILE-IDENTIFY MP3 file magic detected'},
+     [C(None, 'NA', 'File type identification only')]),
 ]
 
 def messages(rule, retry_note=None):
     msgs = [{'role': 'system', 'content': SYSTEM}]
     for r, ans in EXAMPLES:
-        msgs += [{'role': 'user', 'content': rule_text(r)}, {'role': 'assistant', 'content': json.dumps(ans)}]
+        msgs += [{'role': 'user', 'content': rule_text(r)}, {'role': 'assistant', 'content': json.dumps({'controls': ans})}]
     msgs.append({'role': 'user', 'content': rule_text(rule) + (f'\n\n{retry_note}' if retry_note else '')})
     return msgs
 
@@ -86,7 +140,7 @@ def parse(text):
         obj = json.loads(m.group(0))
     except Exception:
         return None
-    out = []
+    out, seen = [], set()
     for c in obj.get('controls', []):
         ctrl, s = c.get('control'), c.get('score')
         if isinstance(s, str) and s.strip().upper() in ('NA', 'N/A'):
@@ -96,55 +150,80 @@ def parse(text):
                 s = float(s)
             except Exception:
                 return None
-            if s not in (0, 0.5, 1):
+            if s not in (0, 0.5, 1) or ctrl not in CONTROLS:
                 return None
             s = 0.5 if s == 0.5 else int(s)
-            if ctrl not in CONTROLS:
-                return None
+        if ctrl in seen:
+            continue
+        seen.add(ctrl)
         out.append({'control': ctrl, 'score': s, 'reason': str(c.get('reason', ''))[:120]})
+    if any(c['score'] == 'NA' for c in out) and len(out) > 1:   # NA plus real controls: keep the real ones
+        out = [c for c in out if c['score'] != 'NA']
     return out[:3] or None
 
-@torch.no_grad()
-def ask(rule, retry_note=None):
-    # return_dict=True: same result on old and new transformers versions
-    enc = tok.apply_chat_template(messages(rule, retry_note), add_generation_prompt=True,
-                                  return_tensors='pt', return_dict=True).to(model.device)
-    gen = model.generate(**enc, max_new_tokens=160, do_sample=False, pad_token_id=tok.eos_token_id)
-    return tok.decode(gen[0, enc['input_ids'].shape[1]:], skip_special_tokens=True)
+def ask_batch(rules, retry_note=None):
+    convs = [messages(r, retry_note) for r in rules]
+    if USE_VLLM:
+        return [o.outputs[0].text for o in llm.chat(convs, SAMPLING, use_tqdm=False)]
+    texts = [tok.apply_chat_template(c, add_generation_prompt=True, tokenize=False) for c in convs]
+    enc = tok(texts, return_tensors='pt', padding=True, add_special_tokens=False).to(model.device)
+    with torch.no_grad():
+        gen = model.generate(**enc, max_new_tokens=220, do_sample=False, pad_token_id=tok.pad_token_id)
+    return tok.batch_decode(gen[:, enc['input_ids'].shape[1]:], skip_special_tokens=True)
 
-print(SYSTEM[:600], '...')'''),
-    ("code", """OUT = '/kaggle/working/mapped.json'
-done = json.load(open(OUT)) if os.path.exists(OUT) else {}
-raw_log, failed = {}, []
+print(SYSTEM[:500], '...')'''),
+    ("code", """RETRY = 'Your answer must be ONLY the JSON object, using control IDs from the allowed list and scores 0, 0.5, 1 or "NA".'
+RAW = f'/kaggle/working/raw_{PART}.json'
+raw_log = json.load(open(RAW, encoding='utf-8')) if os.path.exists(RAW) else {}
+failed = []
+
+def save_json(obj, path):  # write to a temp file, then swap: a stop mid-write never breaks the saved file
+    tmp = path + '.tmp'
+    with open(tmp, 'w', encoding='utf-8') as f:
+        json.dump(obj, f, ensure_ascii=False)
+    os.replace(tmp, path)
+
 todo = [r for r in RULES if r['key'] not in done]
-print(f'{len(done)} already done, {len(todo)} to go')
-
+print(f'{len(done)} already done, {len(todo)} to go, batches of {BATCH}')
 t0 = time.time()
-for i, r in enumerate(todo, 1):
-    text = ask(r)
-    res = parse(text)
-    if res is None:  # one retry, telling it what was wrong
-        text = ask(r, 'Your answer must be ONLY the JSON object, using control IDs from the allowed list and scores 0, 0.5, 1 or "NA".')
+for b in range(0, len(todo), BATCH):
+    batch = todo[b:b + BATCH]
+    answers = ask_batch(batch)
+    bad = []
+    for r, text in zip(batch, answers):
+        raw_log[r['key']] = text
         res = parse(text)
-    raw_log[r['key']] = text
-    if res is None:
-        failed.append(r['key'])
-    else:
-        done[r['key']] = res
-    if i % 25 == 0 or i == len(todo):
-        json.dump(done, open(OUT, 'w'), ensure_ascii=False)
-        el = time.time() - t0
-        print(f'{i}/{len(todo)}  {el:.0f}s  ({el / i:.1f}s per rule)')
+        if res is None:
+            bad.append(r)
+        else:
+            done[r['key']] = res
+    if bad:  # one retry for answers that weren't valid JSON / used unknown IDs
+        for r, text in zip(bad, ask_batch(bad, RETRY)):
+            raw_log[r['key']] = text
+            res = parse(text)
+            if res is None:
+                failed.append(r['key'])
+            else:
+                done[r['key']] = res
+    save_json(done, OUT)
+    save_json(raw_log, RAW)
+    n = b + len(batch)
+    el = time.time() - t0
+    if n % (BATCH * 10) == 0 or n == len(todo):
+        left = (len(todo) - n) * el / n
+        print(f'{n}/{len(todo)}  {el / 60:.1f} min  ({el / n:.2f}s per rule, ~{left / 60:.0f} min left)  saved {len(done)}')
 
 el = time.time() - t0
 per = el / max(1, len(todo))
-print(f'\\nDONE {len(todo)} rules in {el:.0f}s = {per:.1f}s per rule; failed to parse: {len(failed)} {failed}')
-print(f'All 117,668 rules one-by-one at this speed: {117668 * per / 3600:.1f} hours (batched generation will be much faster)')
-json.dump(raw_log, open('/kaggle/working/raw_answers.json', 'w'), ensure_ascii=False, indent=1)"""),
+print(f'\\nDONE {PART}: {len(todo)} rules in {el / 60:.1f} min = {per:.2f}s per rule; failed: {len(failed)} {failed[:20]}')
+print(f'A 6000-rule part at this speed: {6000 * per / 3600:.1f} h')"""),
     ("code", """import pandas as pd
-pd.set_option('display.max_colwidth', 90)
+from collections import Counter
+pd.set_option('display.max_colwidth', 80)
+print('controls per rule:', dict(Counter(len(v) for v in done.values())))
+print('scores:', dict(Counter(str(c['score']) for v in done.values() for c in v)))
 rows = []
-for r in RULES:
+for r in RULES[:200]:
     for c in done.get(r['key'], [{'control': '-', 'score': 'FAILED', 'reason': raw_log.get(r['key'], '')[:80]}]):
         rows.append({'rule': r['key'], 'message': r['msg'][:70], 'control': c['control'], 'score': c['score'], 'reason': c['reason']})
 pd.DataFrame(rows)"""),

@@ -37,3 +37,6 @@ RAGStream/iso_rule_controls.db.tmp
 # Kaggle ISO-mapping run: the rules file uploaded to Kaggle and the answers
 # downloaded back (generated data, made by RAGStream/kaggle_iso/export_rules.py)
 RAGStream/kaggle_iso/*.json
+RAGStream/kaggle_iso/*.csv
+RAGStream/kaggle_iso/upload/
+RAGStream/kaggle_iso/results/
