@@ -106,9 +106,11 @@ def parse(text):
 
 @torch.no_grad()
 def ask(rule, retry_note=None):
-    ids = tok.apply_chat_template(messages(rule, retry_note), add_generation_prompt=True, return_tensors='pt').to(model.device)
-    gen = model.generate(ids, max_new_tokens=160, do_sample=False, pad_token_id=tok.eos_token_id)
-    return tok.decode(gen[0, ids.shape[1]:], skip_special_tokens=True)
+    # return_dict=True: same result on old and new transformers versions
+    enc = tok.apply_chat_template(messages(rule, retry_note), add_generation_prompt=True,
+                                  return_tensors='pt', return_dict=True).to(model.device)
+    gen = model.generate(**enc, max_new_tokens=160, do_sample=False, pad_token_id=tok.eos_token_id)
+    return tok.decode(gen[0, enc['input_ids'].shape[1]:], skip_special_tokens=True)
 
 print(SYSTEM[:600], '...')'''),
     ("code", """OUT = '/kaggle/working/mapped.json'
