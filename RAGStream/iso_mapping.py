@@ -50,28 +50,14 @@ def rule_key(engine: Any, gid: Any, sid: Any) -> str:
     return f"{engine}:{gid}:{sid}"
 
 
-def lookup(engine: Any, gid: Any, sid: Any, class_short: str,
-           db_rows: Dict[str, List[Dict[str, Any]]] | None = None, prefer: str = "model") -> Tuple[List[Dict[str, Any]], str]:
-    """(controls, source) - source is "rule" (hand-mapped, iso_rule_controls.json),
-    "model" (Foundation-Sec-8B-Instruct, kaggle_iso/results), "pattern" (every
-    intel.db rule, iso_db_mapping.py), "class" or "none".
-    db_rows: iso_db_mapping.lookup_many() for the keys being assessed.
-    prefer="model": Foundation-Sec's mapping wins over the hand-mapped one where it has the rule."""
-    m = mapping()
-    key = rule_key(engine, gid, sid)
-    if prefer == "model":
-        rows = (db_rows or {}).get(key)
-        if rows and rows[0].get("src") == "model":
-            return rows, "model"
-    rows = m["by_sid"].get(key)
+def lookup(engine: Any, gid: Any, sid: Any, db_rows: Dict[str, List[Dict[str, Any]]] | None = None
+           ) -> Tuple[List[Dict[str, Any]], str]:
+    """(controls, source) - source is "model" (Foundation-Sec-8B-Instruct's per-rule
+    mapping, kaggle_iso/results via iso_db_mapping.lookup_many) or "none" (not mapped
+    by it yet). Only Foundation-Sec's answers are used."""
+    rows = (db_rows or {}).get(rule_key(engine, gid, sid))
     if rows:
-        return rows, "rule"
-    rows = (db_rows or {}).get(key)
-    if rows:
-        return rows, rows[0].get("src", "pattern")
-    rows = m["by_class"].get(class_short)
-    if rows:
-        return rows, "class"
+        return rows, "model"
     return [], "none"
 
 

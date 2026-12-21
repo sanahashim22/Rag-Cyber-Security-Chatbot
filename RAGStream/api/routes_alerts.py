@@ -54,6 +54,6 @@ def top_signatures(req: ClassificationRequest):
 @router.post("/iso-compliance")
 def iso_compliance(req: IsoRequest):
     """ISO Compliance - each alert's related ISO/IEC 27001:2022 controls and
-    stored scores (iso_rule_controls.json), its Following %, and the
-    average. Pure lookup + math, no LLM."""
-    return iso_service.assess(req.entries, prefer=req.prefer)
+    scores from Foundation-Sec-8B-Instruct's per-rule mapping (kaggle_iso/results),
+    its Following %, and the average. Pure lookup + math at request time."""
+    return iso_service.assess(req.entries)

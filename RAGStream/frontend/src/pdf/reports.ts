@@ -5,7 +5,7 @@
 import { jsPDF } from 'jspdf'
 import { autoTable, type CellHookData, type RowInput, type UserOptions } from 'jspdf-autotable'
 import type { ClassificationResult, CountedValue, IsoResult, IsoScore, TopSignaturesResult } from '../api/types'
-import { ISO_NOTE, isoIntro, pctText, scoreText, SOURCE_LABEL } from '../components/IsoCompliance'
+import { ISO_INTRO, ISO_NOTE, pctText, scoreText } from '../components/IsoCompliance'
 import { formatPKT } from '../components/Common'
 import { PRIORITY_WORD, buildSlices, colorFor, pct } from '../components/EventClassification'
 import { ENGINE_COLORS, ENGINE_LABEL, ruleId, time } from '../components/TopSignatures'
@@ -372,7 +372,7 @@ export function isoCompliancePdf(data: IsoResult, scoreLabel: string, filename: 
   const title = 'ISO/IEC 27001:2022 Compliance'
   let { doc, y } = startReport(title, data.total)
   y = paragraph(doc, y,
-    isoIntro(data.prefer) + ' ' +
+    ISO_INTRO + ' ' +
     'Score per control: 1 followed, 0.5 partially followed, 0 not followed, N/A not applicable. An alert\'s Following % is ' +
     'the average of its scored controls; N/A and not-mapped alerts are left out of the total.')
 
@@ -381,21 +381,19 @@ export function isoCompliancePdf(data: IsoResult, scoreLabel: string, filename: 
   doc.setFont('helvetica', 'bold').setFontSize(13).setTextColor(...TEXT)
   doc.text(clean(`${scoreLabel}: ${pctText(data.score)}`), M, y + 4)
   doc.setFont('helvetica', 'normal').setFontSize(8.5).setTextColor(...MUTED)
-  doc.text(clean(`Alerts assessed ${data.total} · scored ${data.scored} · N/A ${data.na} · not mapped ${data.not_mapped}`), M, y + 9.5)
-  const bySource = (['rule', 'model', 'pattern', 'class'] as const).filter((s) => data.sources?.[s])
-    .map((s) => `${SOURCE_LABEL[s]} ${data.sources[s]}`).join(' · ')
-  doc.text(clean(`Controls from: ${bySource || '-'} (alerts) · Foundation-Sec has mapped ${data.rules_model} of ${data.rules_total} rules`), M, y + 14)
+  doc.text(clean(`Alerts assessed ${data.total} · scored ${data.scored} · N/A ${data.na} · not mapped yet ${data.not_mapped}`), M, y + 9.5)
+  doc.text(clean(`Foundation-Sec has mapped ${data.rules_model} of the ${data.rules_total} rules in these alerts`), M, y + 14)
   y += 19
 
   // per-alert table
   const controlsText = (r: IsoResult['rows'][number]) =>
-    r.status === 'not_mapped' ? 'Not mapped'
+    r.status === 'not_mapped' ? 'Not mapped by Foundation-Sec yet'
       : r.controls.map((c) => c.control ? `[${scoreText(c.score)}] ${c.control} ${c.name} - ${c.reason}` : `[N/A] ${c.reason}`).join('\n')
   const pctCell = (r: IsoResult['rows'][number], v: number | null) => r.status === 'scored' ? pctText(v) : r.status === 'na' ? 'N/A' : '-'
   y = table(doc, {
     startY: y,
     head: [['#', 'Alert', 'Related controls', 'Not followed', 'Partially', 'Following', 'Not following']],
-    body: data.rows.map((r) => [r.index, clean(`${r.message}\n${r.rule}${r.source === 'rule' || r.source === 'none' ? '' : ` (${SOURCE_LABEL[r.source]})`}`), clean(controlsText(r)),
+    body: data.rows.map((r) => [r.index, clean(`${r.message}\n${r.rule}`), clean(controlsText(r)),
       r.not_followed.join(', ') || '-', r.partially_followed.join(', ') || '-', pctCell(r, r.following), pctCell(r, r.not_following)]),
     foot: [['', { content: clean(`${scoreLabel} (average of ${data.scored} scored alerts)`), colSpan: 4 }, pctText(data.score), pctText(data.not_following)]],
     showFoot: 'lastPage',

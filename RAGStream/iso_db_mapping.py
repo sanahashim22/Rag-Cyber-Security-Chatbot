@@ -15,7 +15,8 @@ Foundation-Sec-8B-Instruct's per-rule mapping (run on Kaggle, kaggle_iso/) is
 loaded from kaggle_iso/results/mapped_{top,extra,chunkNN}.json into table
 model_controls (every control ID and score checked) and wins over the
 pattern rows; the db is rebuilt when a results file is added or changed.
-Lookup order: hand-mapped > Foundation-Sec > pattern > class.
+The ISO tab uses ONLY Foundation-Sec's answers (lookup_many reads model_controls);
+the pattern table is kept for reference but not used by the app.
 
     python iso_db_mapping.py build     # (re)build now and print the counts
     python iso_db_mapping.py stats     # counts of the existing build
@@ -440,36 +441,18 @@ def _ensure_built() -> bool:
     return True
 
 
-def model_keys(keys: List[str]) -> set:
-    """Which of these rules Foundation-Sec has mapped."""
-    if not keys or not _ensure_built():
-        return set()
-    out = set()
-    with closing(sqlite3.connect(f"file:{ISO_DB}?mode=ro", uri=True)) as db:
-        for i in range(0, len(keys), 500):
-            chunk = keys[i:i + 500]
-            out |= {k for (k,) in db.execute(
-                f"SELECT DISTINCT rule_key FROM model_controls WHERE rule_key IN ({','.join('?' * len(chunk))})", chunk)}
-    return out
-
-
 def lookup_many(keys: List[str]) -> Dict[str, List[Dict[str, Any]]]:
-    """rule_key -> its controls, for the keys found in iso_rule_controls.db: Foundation-Sec's
-    mapping when it has the rule, else the pattern one. Each control carries "src" ("model"/"pattern")."""
+    """rule_key -> Foundation-Sec's controls for it, for the keys it has mapped."""
     if not keys or not _ensure_built():
         return {}
     out: Dict[str, List[Dict[str, Any]]] = {}
     with closing(sqlite3.connect(f"file:{ISO_DB}?mode=ro", uri=True)) as db:
-        for table, src in (("model_controls", "model"), ("rule_controls", "pattern")):
-            todo = [k for k in keys if k not in out]
-            found: Dict[str, List[Dict[str, Any]]] = {}
-            for i in range(0, len(todo), 500):
-                chunk = todo[i:i + 500]
-                q = f"SELECT rule_key, control, score, reason FROM {table} WHERE rule_key IN ({','.join('?' * len(chunk))})"
-                for k, c, s, r in db.execute(q, chunk):
-                    found.setdefault(k, []).append({"control": c, "score": s if s == NA else float(s) if s == "0.5" else int(float(s)),
-                                                    "reason": r, "src": src})
-            out.update(found)
+        for i in range(0, len(keys), 500):
+            chunk = keys[i:i + 500]
+            q = f"SELECT rule_key, control, score, reason FROM model_controls WHERE rule_key IN ({','.join('?' * len(chunk))})"
+            for k, c, s, r in db.execute(q, chunk):
+                out.setdefault(k, []).append({"control": c, "score": s if s == NA else float(s) if s == "0.5" else int(float(s)),
+                                              "reason": r})
     return out
 
 

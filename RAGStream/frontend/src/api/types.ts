@@ -296,8 +296,8 @@ export interface IsoRow {
   message: string
   rule: string
   classification: string
-  /** where the controls came from: hand-mapped rule, Foundation-Sec's per-rule mapping, intel.db pattern mapping, class fallback, or nothing */
-  source: IsoSource
+  /** "model": Foundation-Sec-8B-Instruct's per-rule mapping; "none": not mapped by it yet */
+  source: 'model' | 'none'
   controls: IsoControlScore[]
   not_followed: string[]
   partially_followed: string[]
@@ -312,9 +312,6 @@ export interface IsoControlCount {
   alerts: number
 }
 
-export type IsoSource = 'rule' | 'model' | 'pattern' | 'class' | 'none'
-export type IsoPrefer = 'hand' | 'model'
-
 export interface IsoResult {
   total: number
   scored: number
@@ -325,9 +322,6 @@ export interface IsoResult {
   failed_controls: IsoControlCount[]
   partial_controls: IsoControlCount[]
   rows: IsoRow[]
-  /** alerts per source */
-  sources: Partial<Record<IsoSource, number>>
-  prefer: IsoPrefer
   /** distinct rules in these alerts / how many of them Foundation-Sec has mapped */
   rules_total: number
   rules_model: number
