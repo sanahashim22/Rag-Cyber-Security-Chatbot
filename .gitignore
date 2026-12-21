@@ -40,3 +40,4 @@ RAGStream/kaggle_iso/*.json
 RAGStream/kaggle_iso/*.csv
 RAGStream/kaggle_iso/upload/
 RAGStream/kaggle_iso/results/
+RAGStream/kaggle_iso/*.db

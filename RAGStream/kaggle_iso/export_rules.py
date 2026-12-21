@@ -14,6 +14,12 @@ never goes there - only these small JSON files are uploaded as ONE Kaggle datase
     python kaggle_iso/export_rules.py --chunks --skip-csv kaggle_iso/top_rules.csv
         -> kaggle_iso/upload/iso_rules_chunk01.json ... chunk20.json
 
+    # 3) rules the IDS runs that intel.db has no docs for (no Talos page): from the
+    #    IDS PC's rule list kaggle_iso/ids_rules.db (unpacked from their repo's
+    #    data/rule-index/ids_rules.db.xz) - message, classtype, rule text
+    python kaggle_iso/export_rules.py --extra --skip-csv kaggle_iso/top_rules.csv
+        -> kaggle_iso/upload/iso_rules_extra.json
+
     # small test with chosen rules
     python kaggle_iso/export_rules.py --keys suricata:1:2068278 snort:1:56730 --name test
 
@@ -32,7 +38,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 INTEL_DB = ROOT / "intel.db"
+IDS_INDEX = HERE / "ids_rules.db"   # the IDS PC's rule list (optional)
 UPLOAD = HERE / "upload"
+RULE_TEXT_CHARS = 500
 EXPLANATION_CHARS = 500
 
 
@@ -45,6 +53,18 @@ def _all_rules(db: sqlite3.Connection):
         yield {"key": f"snort:{g}:{s}", "msg": m, "explanation": (e or "").strip()}
     for g, s, m, mo in db.execute("SELECT gid, sid, msg, module FROM snort_builtin_rules ORDER BY gid, sid"):
         yield {"key": f"snort:{g}:{s}", "msg": m, "builtin_module": mo}
+
+
+def _index_rules() -> dict:
+    """The IDS PC's rule list (every rule Snort/Suricata runs) -> {key: rule}, or {} if absent."""
+    if not IDS_INDEX.exists():
+        return {}
+    out = {}
+    with closing(sqlite3.connect(f"file:{IDS_INDEX.as_posix()}?mode=ro", uri=True)) as db:
+        for e, g, s, m, ct, txt in db.execute("SELECT engine, gid, sid, msg, classtype, rule_text FROM rules"):
+            key = f"{e}:{g or 1}:{s}"
+            out[key] = {"key": key, "msg": m, "classtype": ct, "rule_text": (txt or "")[:RULE_TEXT_CHARS]}
+    return out
 
 
 def _csv_rules(path: Path) -> list[dict]:
@@ -103,6 +123,7 @@ def main() -> None:
     ap.add_argument("--keys", nargs="*", help="engine:gid:sid keys to export")
     ap.add_argument("--csv", help="ranked CSV of the most-alerting rules (from the IDS PC)")
     ap.add_argument("--chunks", action="store_true", help="every other intel.db rule, split into parts")
+    ap.add_argument("--extra", action="store_true", help="rules in ids_rules.db that intel.db lacks")
     ap.add_argument("--size", type=int, default=6000, help="rules per part (default 6000)")
     ap.add_argument("--skip-csv", help="leave out the rules in this CSV (already done as 'top')")
     ap.add_argument("--name", help="part name (default: top / test)")
@@ -115,15 +136,21 @@ def main() -> None:
 
     if a.csv:
         top = _csv_rules(Path(a.csv))
-        out, missing = [], []
+        index = _index_rules()
+        out, from_index, msg_only = [], [], []
         for r in top:
             if r["key"] in by_key:
                 out.append(by_key[r["key"]])
-            else:  # not in intel.db (e.g. a newer Talos rule): use the CSV's message
-                missing.append(r["key"])
+            elif r["key"] in index:  # no docs in intel.db: the IDS's own rule list
+                from_index.append(r["key"])
+                out.append(index[r["key"]])
+            else:
+                msg_only.append(r["key"])
                 out.append(r)
-        if missing:
-            print(f"{len(missing)} not in intel.db, sent with the CSV message only: {missing}")
+        if from_index:
+            print(f"{len(from_index)} not in intel.db, taken from ids_rules.db: {from_index}")
+        if msg_only:
+            print(f"{len(msg_only)} in neither, sent with the CSV message only: {msg_only}")
         _write(a.name or "top", controls, out)
     elif a.keys:
         want = set(a.keys)
@@ -132,6 +159,13 @@ def main() -> None:
         if missing:
             print("not in intel.db:", sorted(missing))
         _write(a.name or "test", controls, out)
+    elif a.extra:
+        index = _index_rules()
+        if not index:
+            raise SystemExit(f"{IDS_INDEX} not found")
+        skip = {r["key"] for r in _csv_rules(Path(a.skip_csv))} if a.skip_csv else set()
+        out = [r for k, r in sorted(index.items()) if k not in by_key and k not in skip]
+        _write(a.name or "extra", controls, out)
     elif a.chunks:
         skip = {r["key"] for r in _csv_rules(Path(a.skip_csv))} if a.skip_csv else set()
         rest = [r for r in rules if r["key"] not in skip]
@@ -140,7 +174,7 @@ def main() -> None:
             _write(f"chunk{n:02d}", controls, rest[i:i + a.size])
         print(f"{len(rest)} rules in {n} parts (left out {len(rules) - len(rest)} from {a.skip_csv})")
     else:
-        ap.error("give --csv, --keys or --chunks")
+        ap.error("give --csv, --keys, --chunks or --extra")
 
 
 if __name__ == "__main__":

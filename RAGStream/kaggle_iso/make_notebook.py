@@ -8,7 +8,7 @@ MD = """# ISO/IEC 27001:2022 mapping of IDS rules with Foundation-Sec-8B-Instruc
 1. *Settings → Accelerator → **GPU T4 x2*** (the 16 GB model is split over both GPUs).
 2. *Settings → Internet → **On*** (downloads the model from Hugging Face - public, no token).
 3. *Add Input → Upload → New dataset* → upload **all** files from `RAGStream/kaggle_iso/upload/`
-   (`iso_rules_top.json`, `iso_rules_chunk01.json` …).
+   (`iso_rules_top.json`, `iso_rules_extra.json`, `iso_rules_chunk01.json` …).
 
 **Each run:** set `PART` in the first cell (`'top'`, then `'chunk01'`, `'chunk02'` …) →
 **Save Version → Save & Run All (Commit)**. It runs on Kaggle's servers, so your PC can be switched off.
@@ -21,7 +21,7 @@ again - it skips the rules already in that file and continues.
 
 CELLS = [
     ("code", """# ======== change for each run ========
-PART = 'top'        # 'top' = most-alerting rules first, then 'chunk01', 'chunk02', ...
+PART = 'top'        # 'top' = most-alerting rules first, then 'extra', 'chunk01', 'chunk02', ...
 BATCH = 10          # rules per batch; the file is saved after every batch
 USE_VLLM = True     # fast engine; if its install/start fails: set False, Run -> Factory reset, run again
 # =====================================
@@ -87,7 +87,8 @@ Answer with JSON only, nothing else. Each reason at most 8 words:
 def rule_text(r):
     lines = [f"Rule: {r['key']}", f"Message: {r['msg']}"]
     for k, label in (('category', 'Category'), ('classtype', 'Classtype'), ('severity', 'Severity'),
-                     ('explanation', 'Explanation'), ('builtin_module', 'Snort built-in module')):
+                     ('explanation', 'Explanation'), ('builtin_module', 'Snort built-in module'),
+                     ('rule_text', 'Rule text')):
         if r.get(k):
             lines.append(f'{label}: {r[k]}')
     return '\n'.join(lines)
