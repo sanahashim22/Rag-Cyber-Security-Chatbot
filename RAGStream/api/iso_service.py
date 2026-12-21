@@ -16,6 +16,7 @@ from __future__ import annotations
 from collections import Counter
 from typing import Any, Dict, List
 
+import iso_db_mapping
 import iso_mapping
 
 from .classification_service import _resolve
@@ -28,12 +29,20 @@ def assess(entries: List[Dict[str, Any]]) -> Dict[str, Any]:
     failed: Counter = Counter()
     partial: Counter = Counter()
 
+    def _alert(entry: Any) -> Dict[str, Any]:
+        a = entry.get("alert", entry) if isinstance(entry, dict) else {}
+        return a if isinstance(a, dict) else {}
+
+    # one batched query for every rule that isn't hand-mapped
+    keys = {iso_mapping.rule_key(a.get("engine"), a.get("gid"), a.get("sid")) for a in map(_alert, entries)}
+    db_rows = iso_db_mapping.lookup_many(sorted(k for k in keys if k not in m["by_sid"]))
+
     for i, entry in enumerate(entries, start=1):
         alert = entry.get("alert", entry) if isinstance(entry, dict) else {}
         if not isinstance(alert, dict):
             continue
         cls = _resolve(alert.get("classification"), alert.get("priority"))
-        mapped, source = iso_mapping.lookup(alert.get("engine"), alert.get("gid"), alert.get("sid"), cls["short"])
+        mapped, source = iso_mapping.lookup(alert.get("engine"), alert.get("gid"), alert.get("sid"), cls["short"], db_rows)
 
         controls = [
             {"control": c["control"], "name": names.get(c["control"]) if c["control"] else None,

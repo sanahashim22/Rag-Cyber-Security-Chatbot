@@ -10,6 +10,10 @@ export const SCORE_LABEL: Record<string, string> = { '1': 'Followed', '0.5': 'Pa
 
 export const scoreText = (s: IsoScore) => (s === 'NA' ? 'N/A' : String(s))
 const scoreClass = (s: IsoScore) => (s === 'NA' ? 'na' : s === 1 ? 'ok' : s === 0.5 ? 'partial' : 'fail')
+export const SOURCE_LABEL: Record<string, string> = {
+  rule: 'hand-mapped', pattern: 'intel.db pattern', class: 'via class', none: '',
+}
+
 export const pctText = (v: number | null) => (v == null ? '—' : `${v.toFixed(1)}%`)
 
 function ControlBadge({ c }: { c: IsoControlScore }) {
@@ -59,7 +63,7 @@ export function IsoCompliance({ entries, filename, scoreLabel }: { entries: Aler
     <>
       <SectionLabel>ISO/IEC 27001:2022 Compliance</SectionLabel>
       <p className="small-muted" style={{ marginTop: 0 }}>
-        Each alert's rule is looked up in a one-time mapping of IDS rules to related Annex A controls, made by {data.mapped_by.replace(/ \(.*\)$/, '')}.
+        Each alert's rule is looked up in a one-time mapping of IDS rules to related Annex A controls, made by Claude Opus 5.5: rules seen in your files are hand-mapped, every other intel.db rule (~117,700) is mapped by pattern, and anything else falls back to its class.
         Score per control: <b>1</b> followed · <b>0.5</b> partially followed · <b>0</b> not followed · <b>N/A</b> not
         applicable. An alert's Following % is the average of its scored controls; N/A and not-mapped alerts are left out
         of the total.
@@ -94,7 +98,7 @@ export function IsoCompliance({ entries, filename, scoreLabel }: { entries: Aler
                 <td className="iso-alert">{r.message}</td>
                 <td className="iso-rule">
                   {r.rule}
-                  {r.source === 'class' && <div className="small-muted">via class {r.classification}</div>}
+                  <div className="small-muted">{SOURCE_LABEL[r.source]}{r.source === 'class' ? ` ${r.classification}` : ''}</div>
                 </td>
                 <td>
                   {r.status === 'not_mapped' ? (

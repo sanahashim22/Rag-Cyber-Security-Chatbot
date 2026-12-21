@@ -296,8 +296,8 @@ export interface IsoRow {
   message: string
   rule: string
   classification: string
-  /** where the controls came from: the rule itself, its class fallback, or nothing */
-  source: 'rule' | 'class' | 'none'
+  /** where the controls came from: hand-mapped rule, intel.db pattern mapping, class fallback, or nothing */
+  source: 'rule' | 'pattern' | 'class' | 'none'
   controls: IsoControlScore[]
   not_followed: string[]
   partially_followed: string[]

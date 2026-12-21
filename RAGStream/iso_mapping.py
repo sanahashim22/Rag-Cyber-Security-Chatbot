@@ -10,7 +10,8 @@ Score = how well the control still holds when the rule fires:
   0    not followed       - the attack worked or the device is infected
   "NA" not applicable     - the rule relates to no ISO control
 
-Lookup order: by_sid ("engine:gid:sid") -> by_class (classtype short name) -> not mapped.
+Lookup order: by_sid ("engine:gid:sid", hand-mapped) -> every intel.db rule
+(iso_rule_controls.db, see iso_db_mapping.py) -> by_class (classtype) -> not mapped.
 
 New rules later - list the ones in alert_inputs/ and device_alerts/ that have
 no rule-level mapping yet (they still get the class fallback meanwhile):
@@ -49,12 +50,19 @@ def rule_key(engine: Any, gid: Any, sid: Any) -> str:
     return f"{engine}:{gid}:{sid}"
 
 
-def lookup(engine: Any, gid: Any, sid: Any, class_short: str) -> Tuple[List[Dict[str, Any]], str]:
-    """(controls, source) - source is "rule", "class" or "none"."""
+def lookup(engine: Any, gid: Any, sid: Any, class_short: str,
+           db_rows: Dict[str, List[Dict[str, Any]]] | None = None) -> Tuple[List[Dict[str, Any]], str]:
+    """(controls, source) - source is "rule" (hand-mapped, iso_rule_controls.json),
+    "pattern" (every intel.db rule, iso_db_mapping.py), "class" or "none".
+    db_rows: iso_db_mapping.lookup_many() for the keys being assessed."""
     m = mapping()
-    rows = m["by_sid"].get(rule_key(engine, gid, sid))
+    key = rule_key(engine, gid, sid)
+    rows = m["by_sid"].get(key)
     if rows:
         return rows, "rule"
+    rows = (db_rows or {}).get(key)
+    if rows:
+        return rows, "pattern"
     rows = m["by_class"].get(class_short)
     if rows:
         return rows, "class"

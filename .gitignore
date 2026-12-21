@@ -28,3 +28,8 @@ RAGStream/frontend/*.tsbuildinfo
 # One device's alert files (pulled from / sent by IDS-Dashboard) - working data
 RAGStream/device_alerts/*
 !RAGStream/device_alerts/.gitkeep
+
+# ISO control mapping for every intel.db rule - generated from intel.db by
+# RAGStream/iso_db_mapping.py (rebuilt automatically when intel.db changes)
+RAGStream/iso_rule_controls.db
+RAGStream/iso_rule_controls.db.tmp

@@ -372,7 +372,7 @@ export function isoCompliancePdf(data: IsoResult, scoreLabel: string, filename: 
   const title = 'ISO/IEC 27001:2022 Compliance'
   let { doc, y } = startReport(title, data.total)
   y = paragraph(doc, y,
-    `Each alert's rule is looked up in a one-time mapping of IDS rules to related Annex A controls, made by ${data.mapped_by.replace(/ \(.*\)$/, '')}. ` +
+    'Each alert\'s rule is looked up in a one-time mapping of IDS rules to related Annex A controls, made by Claude Opus 5.5: rules seen in the alert files are hand-mapped, every other intel.db rule (~117,700) is mapped by pattern, and anything else falls back to its class. ' +
     'Score per control: 1 followed, 0.5 partially followed, 0 not followed, N/A not applicable. An alert\'s Following % is ' +
     'the average of its scored controls; N/A and not-mapped alerts are left out of the total.')
 
@@ -392,7 +392,7 @@ export function isoCompliancePdf(data: IsoResult, scoreLabel: string, filename: 
   y = table(doc, {
     startY: y,
     head: [['#', 'Alert', 'Related controls', 'Not followed', 'Partially', 'Following', 'Not following']],
-    body: data.rows.map((r) => [r.index, clean(`${r.message}\n${r.rule}`), clean(controlsText(r)),
+    body: data.rows.map((r) => [r.index, clean(`${r.message}\n${r.rule}${r.source === 'pattern' ? ' (pattern)' : r.source === 'class' ? ' (class)' : ''}`), clean(controlsText(r)),
       r.not_followed.join(', ') || '-', r.partially_followed.join(', ') || '-', pctCell(r, r.following), pctCell(r, r.not_following)]),
     foot: [['', { content: clean(`${scoreLabel} (average of ${data.scored} scored alerts)`), colSpan: 4 }, pctText(data.score), pctText(data.not_following)]],
     showFoot: 'lastPage',
