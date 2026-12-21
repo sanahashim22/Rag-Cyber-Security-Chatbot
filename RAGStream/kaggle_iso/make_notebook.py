@@ -69,10 +69,10 @@ SYSTEM = f"""You are a cybersecurity compliance analyst. You map ONE IDS rule (S
 Allowed controls (use only these IDs):
 {CONTROL_LINES}
 
-Choose EVERY control that an alert from this rule gives real evidence about - usually 2, sometimes 1 or 3:
+Choose the controls that an alert from this rule gives real evidence about - 1 or 2, NEVER more than 2:
 - the control for the threat itself (malware A.8.7, vulnerability/exploit A.8.8, authentication A.8.5, cryptography A.8.24, secure coding A.8.28 ...)
 - plus the control for how it got through or what it exposes (network security A.8.20, web/DNS filtering A.8.23, data leakage A.8.12, configuration A.8.9, credentials A.5.17, awareness A.6.3, acceptable use A.5.10 ...)
-Use only 1 control when only one really applies. Do not add A.8.16 (monitoring) to every rule.
+Use only 1 control when only one really applies. If more seem related, keep the 2 strongest. Do not add A.8.16 (monitoring) to every rule.
 Never use physical controls (A.7.x) or people controls (A.6.x) for network alerts - except A.6.3 for phishing / social engineering.
 
 Give "NA" for:
@@ -183,7 +183,7 @@ def parse(text):
         out.append({'control': ctrl, 'score': s, 'reason': str(c.get('reason', ''))[:120]})
     if any(c['score'] == 'NA' for c in out) and len(out) > 1:   # NA plus real controls: keep the real ones
         out = [c for c in out if c['score'] != 'NA']
-    return out[:3] or None
+    return out[:2] or None   # at most 2 controls per rule
 
 _PROVEN = re.compile(r'MALWARE-CNC|\bCNC\b|\bC2\b|check-?in|beacon|successful|exfil|ET MALWARE|ET TROJAN|ET PHISHING', re.I)
 
