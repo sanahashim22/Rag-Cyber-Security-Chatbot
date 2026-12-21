@@ -22,11 +22,13 @@ import iso_mapping
 from .classification_service import _resolve
 
 
-def assess(entries: List[Dict[str, Any]]) -> Dict[str, Any]:
+def assess(entries: List[Dict[str, Any]], prefer: str = "model") -> Dict[str, Any]:
+    prefer = "hand" if prefer == "hand" else "model"
     m = iso_mapping.mapping()
     names = m["controls"]
     rows: List[Dict[str, Any]] = []
     failed: Counter = Counter()
+    sources: Counter = Counter()
     partial: Counter = Counter()
 
     def _alert(entry: Any) -> Dict[str, Any]:
@@ -35,14 +37,15 @@ def assess(entries: List[Dict[str, Any]]) -> Dict[str, Any]:
 
     # one batched query for every rule that isn't hand-mapped
     keys = {iso_mapping.rule_key(a.get("engine"), a.get("gid"), a.get("sid")) for a in map(_alert, entries)}
-    db_rows = iso_db_mapping.lookup_many(sorted(k for k in keys if k not in m["by_sid"]))
+    db_rows = iso_db_mapping.lookup_many(sorted(keys if prefer == "model" else (k for k in keys if k not in m["by_sid"])))
 
     for i, entry in enumerate(entries, start=1):
         alert = entry.get("alert", entry) if isinstance(entry, dict) else {}
         if not isinstance(alert, dict):
             continue
         cls = _resolve(alert.get("classification"), alert.get("priority"))
-        mapped, source = iso_mapping.lookup(alert.get("engine"), alert.get("gid"), alert.get("sid"), cls["short"], db_rows)
+        mapped, source = iso_mapping.lookup(alert.get("engine"), alert.get("gid"), alert.get("sid"), cls["short"], db_rows, prefer)
+        sources[source] += 1
 
         controls = [
             {"control": c["control"], "name": names.get(c["control"]) if c["control"] else None,
@@ -94,6 +97,12 @@ def assess(entries: List[Dict[str, Any]]) -> Dict[str, Any]:
         "failed_controls": _list(failed),
         "partial_controls": _list(partial),
         "rows": rows,
+        "sources": dict(sources),
+        "prefer": prefer,
+        # distinct rules in these alerts, and how many of them Foundation-Sec has mapped
+        "rules_total": len(keys),
+        "rules_model": sum(1 for k in keys if (db_rows.get(k) or [{}])[0].get("src") == "model")
+        if prefer == "model" else len(iso_db_mapping.model_keys(sorted(keys))),
         "mapped_by": m.get("mapped_by", ""),
         "source": m.get("source", ""),
     }

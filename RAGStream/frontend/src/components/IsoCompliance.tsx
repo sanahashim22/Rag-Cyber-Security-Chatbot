@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { api } from '../api/client'
-import type { AlertEntry, IsoControlScore, IsoScore } from '../api/types'
+import type { AlertEntry, IsoControlScore, IsoPrefer, IsoScore } from '../api/types'
 import { Callout, SectionLabel } from './Common'
 
 export const ISO_NOTE = 'Indicative score from IDS network evidence only — not an ISO certification assessment.'
@@ -11,8 +11,16 @@ export const SCORE_LABEL: Record<string, string> = { '1': 'Followed', '0.5': 'Pa
 export const scoreText = (s: IsoScore) => (s === 'NA' ? 'N/A' : String(s))
 const scoreClass = (s: IsoScore) => (s === 'NA' ? 'na' : s === 1 ? 'ok' : s === 0.5 ? 'partial' : 'fail')
 export const SOURCE_LABEL: Record<string, string> = {
-  rule: 'hand-mapped', pattern: 'intel.db pattern', class: 'via class', none: '',
+  rule: 'hand-mapped', model: 'Foundation-Sec', pattern: 'intel.db pattern', class: 'via class', none: '',
 }
+
+/** How the controls were found - shared by the tab and its PDF. */
+export const isoIntro = (prefer: IsoPrefer) =>
+  'Each alert\'s rule is looked up in a one-time mapping of IDS rules to related Annex A controls: ' +
+  (prefer === 'model'
+    ? 'Foundation-Sec-8B-Instruct\'s per-rule mapping (run on Kaggle) is used first, then the rules hand-mapped by Claude Opus 5.5, '
+    : 'rules hand-mapped by Claude Opus 5.5 are used first, then Foundation-Sec-8B-Instruct\'s per-rule mapping (run on Kaggle), ') +
+  'then a pattern mapping of every other intel.db rule, and anything else falls back to its class.'
 
 export const pctText = (v: number | null) => (v == null ? '—' : `${v.toFixed(1)}%`)
 
@@ -35,16 +43,38 @@ function ControlBadge({ c }: { c: IsoControlScore }) {
 export function IsoCompliance({ entries, filename, scoreLabel }: { entries: AlertEntry[]; filename: string; scoreLabel: string }) {
   const [downloading, setDownloading] = useState(false)
   const [downloadError, setDownloadError] = useState<string | null>(null)
+  const [prefer, setPrefer] = useState<IsoPrefer>(() => (localStorage.getItem('iso-prefer') === 'hand' ? 'hand' : 'model'))
+  const choose = (p: IsoPrefer) => {
+    setPrefer(p)
+    localStorage.setItem('iso-prefer', p)
+  }
 
   const { data, error, isLoading } = useQuery({
-    queryKey: ['iso-compliance', entries],
-    queryFn: () => api.isoCompliance(entries),
+    queryKey: ['iso-compliance', entries, prefer],
+    queryFn: () => api.isoCompliance(entries, prefer),
     staleTime: Infinity,
   })
 
-  if (isLoading) return <Callout kind="info">Looking up ISO controls for each alert…</Callout>
-  if (error) return <Callout kind="error">Could not load the ISO assessment: {String(error)}</Callout>
+  const picker = (
+    <div className="iso-prefer">
+      <span className="small-muted">Use first:</span>
+      {(['model', 'hand'] as IsoPrefer[]).map((p) => (
+        <label key={p} className={`toggle-chip${prefer === p ? ' checked' : ''}`}>
+          <input type="radio" name="iso-prefer" checked={prefer === p} onChange={() => choose(p)} />
+          <span className="chip-dot" />
+          {p === 'hand' ? 'Hand-mapped (Claude)' : 'Foundation-Sec (Kaggle results)'}
+        </label>
+      ))}
+    </div>
+  )
+
+  if (isLoading) return <>{picker}<Callout kind="info">Looking up ISO controls for each alert…</Callout></>
+  if (error) return <>{picker}<Callout kind="error">Could not load the ISO assessment: {String(error)}</Callout></>
   if (!data || !data.total) return <Callout kind="info">No alerts to assess.</Callout>
+  const bySource = (['rule', 'model', 'pattern', 'class', 'none'] as const)
+    .filter((s) => data.sources?.[s])
+    .map((s) => `${s === 'none' ? 'not mapped' : SOURCE_LABEL[s]} ${data.sources[s]}`)
+    .join(' · ')
 
   const download = async () => {
     setDownloading(true)
@@ -62,8 +92,9 @@ export function IsoCompliance({ entries, filename, scoreLabel }: { entries: Aler
   return (
     <>
       <SectionLabel>ISO/IEC 27001:2022 Compliance</SectionLabel>
+      {picker}
       <p className="small-muted" style={{ marginTop: 0 }}>
-        Each alert's rule is looked up in a one-time mapping of IDS rules to related Annex A controls, made by Claude Opus 5.5: rules seen in your files are hand-mapped, every other intel.db rule (~117,700) is mapped by pattern, and anything else falls back to its class.
+        {isoIntro(prefer)}{' '}
         Score per control: <b>1</b> followed · <b>0.5</b> partially followed · <b>0</b> not followed · <b>N/A</b> not
         applicable. An alert's Following % is the average of its scored controls; N/A and not-mapped alerts are left out
         of the total.
@@ -76,6 +107,10 @@ export function IsoCompliance({ entries, filename, scoreLabel }: { entries: Aler
         <span className="stat-chip">Not mapped: <b>{data.not_mapped}</b></span>
         <span className="stat-chip iso-score-chip">{scoreLabel}: <b>{pctText(data.score)}</b></span>
       </div>
+      <p className="small-muted" style={{ margin: '8px 0 0' }}>
+        Controls from: {bySource || '—'} (alerts) · Foundation-Sec has mapped <b>{data.rules_model}</b> of the{' '}
+        {data.rules_total} rule{data.rules_total === 1 ? '' : 's'} in these alerts.
+      </p>
 
       <div className="table-scroll tall" style={{ marginTop: 12 }}>
         <table className="data-table iso-table">

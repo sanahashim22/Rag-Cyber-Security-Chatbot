@@ -24,6 +24,13 @@ class ClassificationRequest(BaseModel):
     entries: List[Dict[str, Any]]
 
 
+class IsoRequest(BaseModel):
+    entries: List[Dict[str, Any]]
+    # which per-rule mapping to use first: "model" (Foundation-Sec-8B-Instruct's,
+    # from kaggle_iso/results - the default) or "hand" (Claude's hand-mapped rules)
+    prefer: str = "model"
+
+
 class RunComparisonRequest(BaseModel):
     entries: List[Dict[str, Any]]
     run_judge: bool = True

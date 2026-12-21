@@ -759,3 +759,4 @@ details.expander .expander-body > * + * { margin-top: 14px; }
 .iso-failed { list-style: none; padding: 0; margin: 0 0 8px; }
 .iso-failed li { padding: 4px 0; font-size: 14px; }
 .iso-note { font-style: italic; margin-top: 12px; }
+.iso-prefer { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 10px; }

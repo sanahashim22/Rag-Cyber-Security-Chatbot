@@ -11,6 +11,12 @@ Saved to iso_rule_controls.db (table rule_controls), rebuilt automatically
 when intel.db is newer. The 121 hand-mapped rules in iso_rule_controls.json
 still win over this; the classtype fallback catches anything not in intel.db.
 
+Foundation-Sec-8B-Instruct's per-rule mapping (run on Kaggle, kaggle_iso/) is
+loaded from kaggle_iso/results/mapped_{top,extra,chunkNN}.json into table
+model_controls (every control ID and score checked) and wins over the
+pattern rows; the db is rebuilt when a results file is added or changed.
+Lookup order: hand-mapped > Foundation-Sec > pattern > class.
+
     python iso_db_mapping.py build     # (re)build now and print the counts
     python iso_db_mapping.py stats     # counts of the existing build
 """
@@ -32,6 +38,9 @@ INTEL_DB = ROOT / "intel.db"
 ISO_DB = ROOT / "iso_rule_controls.db"
 NA = "NA"
 MAPPED_BY = "Claude Opus 5.5 (patterns)"
+RESULTS_DIR = ROOT / "kaggle_iso" / "results"
+MODEL_NAME = "Foundation-Sec-8B-Instruct"
+_RESULT_FILE = re.compile(r"^mapped_(top|extra|chunk\d+)\.json$")
 
 Ctrl = Tuple[Optional[str], Any, str]  # (control, score, reason)
 
@@ -303,6 +312,51 @@ def map_builtin(msg: str, module: str) -> List[Ctrl]:
 
 
 # --------------------------------------------------------------- build / lookup
+def _result_files() -> List[Path]:
+    if not RESULTS_DIR.is_dir():
+        return []
+    return sorted(f for f in RESULTS_DIR.iterdir() if _RESULT_FILE.match(f.name))
+
+
+def _results_sig() -> str:
+    return json.dumps([(f.name, f.stat().st_mtime, f.stat().st_size) for f in _result_files()])
+
+
+def _model_rows() -> Tuple[List[Tuple[str, Optional[str], str, str]], Dict[str, int]]:
+    """Foundation-Sec's answers from the results files, each control ID and score checked."""
+    controls = json.loads((ROOT / "iso_rule_controls.json").read_text(encoding="utf-8"))["controls"]
+    rows: List[Tuple[str, Optional[str], str, str]] = []
+    report = {"files": 0, "rules": 0, "skipped_rules": 0}
+    seen = set()
+    for f in _result_files():
+        try:
+            data = json.loads(f.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        report["files"] += 1
+        for key, ctrls in data.items():
+            if key in seen or not re.fullmatch(r"(snort|suricata):\d+:\d+", key) or not isinstance(ctrls, list):
+                continue
+            good = []
+            for c in ctrls:
+                ctrl, s = (c or {}).get("control"), (c or {}).get("score")
+                if s == NA and ctrl is None:
+                    good.append((None, NA))
+                elif ctrl in controls and s in (0, 0.5, 1):
+                    good.append((ctrl, _fmt(float(s))))
+                else:
+                    good = []
+                    break
+            if not good:
+                report["skipped_rules"] += 1
+                continue
+            seen.add(key)
+            report["rules"] += 1
+            reasons = [str((c or {}).get("reason", ""))[:160] for c in ctrls]
+            rows += [(key, ctrl, s, r) for (ctrl, s), r in zip(good, reasons)]
+    return rows, report
+
+
 def build(intel_db: Path = INTEL_DB, out_db: Path = ISO_DB) -> Dict[str, Any]:
     tmp = out_db.with_suffix(".db.tmp")
     tmp.unlink(missing_ok=True)
@@ -319,14 +373,19 @@ def build(intel_db: Path = INTEL_DB, out_db: Path = ISO_DB) -> Dict[str, Any]:
             for c, s, r in map_builtin(msg or "", module or ""):
                 rows.append((f"snort:{gid}:{sid}", c, s, r))
 
+    model, report = _model_rows()
     with closing(sqlite3.connect(tmp)) as db:
         db.execute("CREATE TABLE rule_controls (rule_key TEXT NOT NULL, control TEXT, score TEXT NOT NULL, reason TEXT NOT NULL)")
+        db.execute("CREATE TABLE model_controls (rule_key TEXT NOT NULL, control TEXT, score TEXT NOT NULL, reason TEXT NOT NULL)")
+        db.executemany("INSERT INTO model_controls VALUES (?, ?, ?, ?)", model)
+        db.execute("CREATE INDEX idx_model_rule ON model_controls(rule_key)")
         db.execute("CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT)")
         db.executemany("INSERT INTO rule_controls VALUES (?, ?, ?, ?)", [(k, c, str(s), r) for k, c, s, r in rows])
         db.execute("CREATE INDEX idx_rule ON rule_controls(rule_key)")
         db.executemany("INSERT INTO meta VALUES (?, ?)", [
             ("mapped_by", MAPPED_BY), ("intel_db_mtime", str(intel_db.stat().st_mtime)),
             ("source", "ISO/IEC 27001:2022 Annex A"),
+            ("results_sig", _results_sig()), ("model_report", json.dumps(report)),
         ])
         db.commit()
     tmp.replace(out_db)
@@ -342,7 +401,17 @@ def stats(out_db: Path = ISO_DB) -> Dict[str, Any]:
     for scores in per_rule.values():
         nums = [float(s) for s in scores if s != NA]
         worst[NA if not nums else _fmt(min(nums))] += 1
-    return {"rules": len(per_rule), "control_rows": sum(len(v) for v in per_rule.values()), "by_rule_score": dict(worst)}
+    model: Counter = Counter()
+    report: Dict[str, Any] = {}
+    with closing(sqlite3.connect(f"file:{out_db}?mode=ro", uri=True)) as db:
+        try:
+            for (k,) in db.execute("SELECT rule_key FROM model_controls"):
+                model[k] += 1
+            report = json.loads(db.execute("SELECT value FROM meta WHERE key='model_report'").fetchone()[0])
+        except Exception:
+            pass
+    return {"rules": len(per_rule), "control_rows": sum(len(v) for v in per_rule.values()), "by_rule_score": dict(worst),
+            "foundation_sec_rules": len(model), "foundation_sec_load": report}
 
 
 def _fmt(x: float) -> str:
@@ -363,24 +432,44 @@ def _ensure_built() -> bool:
             try:
                 with closing(sqlite3.connect(f"file:{ISO_DB}?mode=ro", uri=True)) as db:
                     built_for = float(db.execute("SELECT value FROM meta WHERE key='intel_db_mtime'").fetchone()[0])
+                    sig = db.execute("SELECT value FROM meta WHERE key='results_sig'").fetchone()
             except Exception:
-                built_for = -1
-            if built_for != INTEL_DB.stat().st_mtime:
+                built_for, sig = -1, None
+            if built_for != INTEL_DB.stat().st_mtime or sig is None or sig[0] != _results_sig():
                 build()
     return True
 
 
+def model_keys(keys: List[str]) -> set:
+    """Which of these rules Foundation-Sec has mapped."""
+    if not keys or not _ensure_built():
+        return set()
+    out = set()
+    with closing(sqlite3.connect(f"file:{ISO_DB}?mode=ro", uri=True)) as db:
+        for i in range(0, len(keys), 500):
+            chunk = keys[i:i + 500]
+            out |= {k for (k,) in db.execute(
+                f"SELECT DISTINCT rule_key FROM model_controls WHERE rule_key IN ({','.join('?' * len(chunk))})", chunk)}
+    return out
+
+
 def lookup_many(keys: List[str]) -> Dict[str, List[Dict[str, Any]]]:
-    """rule_key -> its controls, for the keys found in iso_rule_controls.db."""
+    """rule_key -> its controls, for the keys found in iso_rule_controls.db: Foundation-Sec's
+    mapping when it has the rule, else the pattern one. Each control carries "src" ("model"/"pattern")."""
     if not keys or not _ensure_built():
         return {}
     out: Dict[str, List[Dict[str, Any]]] = {}
     with closing(sqlite3.connect(f"file:{ISO_DB}?mode=ro", uri=True)) as db:
-        for i in range(0, len(keys), 500):
-            chunk = keys[i:i + 500]
-            q = f"SELECT rule_key, control, score, reason FROM rule_controls WHERE rule_key IN ({','.join('?' * len(chunk))})"
-            for k, c, s, r in db.execute(q, chunk):
-                out.setdefault(k, []).append({"control": c, "score": s if s == NA else float(s) if s == "0.5" else int(float(s)), "reason": r})
+        for table, src in (("model_controls", "model"), ("rule_controls", "pattern")):
+            todo = [k for k in keys if k not in out]
+            found: Dict[str, List[Dict[str, Any]]] = {}
+            for i in range(0, len(todo), 500):
+                chunk = todo[i:i + 500]
+                q = f"SELECT rule_key, control, score, reason FROM {table} WHERE rule_key IN ({','.join('?' * len(chunk))})"
+                for k, c, s, r in db.execute(q, chunk):
+                    found.setdefault(k, []).append({"control": c, "score": s if s == NA else float(s) if s == "0.5" else int(float(s)),
+                                                    "reason": r, "src": src})
+            out.update(found)
     return out
 
 
