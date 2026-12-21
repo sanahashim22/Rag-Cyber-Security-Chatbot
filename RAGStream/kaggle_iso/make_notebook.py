@@ -72,12 +72,19 @@ Allowed controls (use only these IDs):
 Choose EVERY control that an alert from this rule gives real evidence about - usually 2, sometimes 1 or 3:
 - the control for the threat itself (malware A.8.7, vulnerability/exploit A.8.8, authentication A.8.5, cryptography A.8.24, secure coding A.8.28 ...)
 - plus the control for how it got through or what it exposes (network security A.8.20, web/DNS filtering A.8.23, data leakage A.8.12, configuration A.8.9, credentials A.5.17, awareness A.6.3, acceptable use A.5.10 ...)
-Use only 1 control when only one really applies. HR, physical, supplier and policy controls rarely apply. Do not add A.8.16 (monitoring) to every rule.
+Use only 1 control when only one really applies. Do not add A.8.16 (monitoring) to every rule.
+Never use physical controls (A.7.x) or people controls (A.6.x) for network alerts - except A.6.3 for phishing / social engineering.
+
+Give "NA" for:
+- packet decoder, TCP stream and protocol-normalisation anomalies (bad header lengths, TCP window/timestamp/reset problems, truncated or oversized HTTP fields, out-of-order TLS hellos, QUIC decrypt failures)
+- ordinary network housekeeping (broadcast, multicast/IGMP, ICMP unreachable/time exceeded, certificate observed from a normal CA, OS connectivity checks)
+ICMP ping/echo, ARP requests, port/host scans and service discovery = A.8.20 with score 1.
 
 Score each chosen control by what the alert shows:
 1    = only an attempt, scan, probe or normal/informational traffic; nothing got through
 0.5  = a weakness or bad practice is visible (insecure protocol, exposed service, exploit reached a service with unknown result, policy-violating app), but no damage is shown
-0    = the attack worked or the host is compromised/infected (malware C2 check-in, successful phish, data exfiltration)
+0    = the alert itself proves the attack worked or a host is infected (malware C2/CnC traffic, check-in, successful phish, data exfiltration)
+An exploit, overflow, injection or DoS "attempt" only shows it was tried: 0.5 (1 if clearly harmless) - never 0.
 "NA" = the rule relates to no control (pure protocol/decoder anomaly, file-type identification) - then "control" is null
 A malware DOWNLOAD attempt is 0.5 (not proven installed).
 
@@ -124,6 +131,20 @@ EXAMPLES = [
      [C('A.8.7', 0.5, 'Malware download seen, install not proven'), C('A.8.23', 0.5, 'Malicious file not filtered')]),
     ({'key': 'snort:1:23666', 'msg': 'FILE-IDENTIFY MP3 file magic detected'},
      [C(None, 'NA', 'File type identification only')]),
+    ({'key': 'snort:116:4', 'msg': 'IPv4 options found with bad lengths', 'builtin_module': 'ipv4'},
+     [C(None, 'NA', 'Packet decoder anomaly')]),
+    ({'key': 'snort:129:6', 'msg': 'window size (after scaling) larger than policy allows', 'builtin_module': 'stream_tcp'},
+     [C(None, 'NA', 'TCP stream anomaly')]),
+    ({'key': 'snort:137:1', 'msg': 'invalid client HELLO after server HELLO detected', 'builtin_module': 'ssl'},
+     [C(None, 'NA', 'TLS handshake protocol anomaly')]),
+    ({'key': 'suricata:1:2100408', 'msg': 'GPL ICMP Echo Reply', 'category': 'GPL ICMP', 'classtype': 'misc-activity', 'severity': 'Informational'},
+     [C('A.8.20', 1, 'Normal ping reply')]),
+    ({'key': 'snort:1:1751', 'msg': 'SERVER-OTHER cachefsd buffer overflow attempt', 'explanation': 'Buffer overflow in the fscache_setup function of cachefsd in Solaris 2.6, 7, and 8 allows local users to gain root privileges via a long mount argument.'},
+     [C('A.8.8', 0.5, 'Overflow attempt reached the service'), C('A.8.20', 0.5, 'Vulnerable service reachable on network')]),
+    ({'key': 'snort:1:16368', 'msg': 'MALWARE-CNC Win.Trojan.Hydraq variant outbound connection', 'explanation': 'This event indicates the possible presence of the Worm or Virus named Hydraq/Aurora on the monitored network.'},
+     [C('A.8.7', 0, 'Infected host contacting its C2 server'), C('A.8.23', 0.5, 'C2 traffic not blocked')]),
+    ({'key': 'suricata:1:2029257', 'msg': 'ET INFO Observed Lets Encrypt Certificate for Suspicious TLD (.top)', 'category': 'ET INFO', 'classtype': 'bad-unknown', 'severity': 'Minor'},
+     [C('A.8.23', 0.5, 'Suspicious-TLD site not filtered')]),
 ]
 
 def messages(rule, retry_note=None):
@@ -154,6 +175,8 @@ def parse(text):
             if s not in (0, 0.5, 1) or ctrl not in CONTROLS:
                 return None
             s = 0.5 if s == 0.5 else int(s)
+        if ctrl and (ctrl.startswith('A.7.') or (ctrl.startswith('A.6.') and ctrl != 'A.6.3')):
+            continue  # physical / people controls: not something a network alert shows
         if ctrl in seen:
             continue
         seen.add(ctrl)
@@ -161,6 +184,17 @@ def parse(text):
     if any(c['score'] == 'NA' for c in out) and len(out) > 1:   # NA plus real controls: keep the real ones
         out = [c for c in out if c['score'] != 'NA']
     return out[:3] or None
+
+_PROVEN = re.compile(r'MALWARE-CNC|\bCNC\b|\bC2\b|check-?in|beacon|successful|exfil|ET MALWARE|ET TROJAN|ET PHISHING', re.I)
+
+def guard(rule, res):
+    """'attempt' rules only show an attack was tried: a 0 becomes 0.5 unless the rule shows infection/success."""
+    text = rule.get('msg', '') + ' ' + str(rule.get('category', ''))
+    if 'attempt' in rule.get('msg', '').lower() and not _PROVEN.search(text) and rule.get('classtype') != 'trojan-activity':
+        for c in res:
+            if c['score'] == 0:
+                c['score'] = 0.5
+    return res
 
 def ask_batch(rules, retry_note=None):
     convs = [messages(r, retry_note) for r in rules]
@@ -197,7 +231,7 @@ for b in range(0, len(todo), BATCH):
         if res is None:
             bad.append(r)
         else:
-            done[r['key']] = res
+            done[r['key']] = guard(r, res)
     if bad:  # one retry for answers that weren't valid JSON / used unknown IDs
         for r, text in zip(bad, ask_batch(bad, RETRY)):
             raw_log[r['key']] = text
@@ -205,7 +239,7 @@ for b in range(0, len(todo), BATCH):
             if res is None:
                 failed.append(r['key'])
             else:
-                done[r['key']] = res
+                done[r['key']] = guard(r, res)
     save_json(done, OUT)
     save_json(raw_log, RAW)
     n = b + len(batch)
