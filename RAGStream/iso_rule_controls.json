@@ -1,0 +1,1334 @@
+{
+ "source": "ISO/IEC 27001:2022 Annex A",
+ "mapped_by": "Claude Opus 5.5 (claude-opus-5-5)",
+ "created": "2026-12-21",
+ "note": "One-time mapping of IDS rules to related Annex A controls. Score = how well the control still holds when this rule fires. Keys are engine:gid:sid. Lookup: by_sid -> by_class -> not mapped.",
+ "scale": {
+  "1": "Followed",
+  "0.5": "Partially followed",
+  "0": "Not followed",
+  "NA": "Not applicable"
+ },
+ "controls": {
+  "A.5.1": "Policies for information security",
+  "A.5.2": "Information security roles and responsibilities",
+  "A.5.3": "Segregation of duties",
+  "A.5.4": "Management responsibilities",
+  "A.5.5": "Contact with authorities",
+  "A.5.6": "Contact with special interest groups",
+  "A.5.7": "Threat intelligence",
+  "A.5.8": "Information security in project management",
+  "A.5.9": "Inventory of information and other associated assets",
+  "A.5.10": "Acceptable use of information and other associated assets",
+  "A.5.11": "Return of assets",
+  "A.5.12": "Classification of information",
+  "A.5.13": "Labelling of information",
+  "A.5.14": "Information transfer",
+  "A.5.15": "Access control",
+  "A.5.16": "Identity management",
+  "A.5.17": "Authentication information",
+  "A.5.18": "Access rights",
+  "A.5.19": "Information security in supplier relationships",
+  "A.5.20": "Addressing information security within supplier agreements",
+  "A.5.21": "Managing information security in the ICT supply chain",
+  "A.5.22": "Monitoring, review and change management of supplier services",
+  "A.5.23": "Information security for use of cloud services",
+  "A.5.24": "Information security incident management planning and preparation",
+  "A.5.25": "Assessment and decision on information security events",
+  "A.5.26": "Response to information security incidents",
+  "A.5.27": "Learning from information security incidents",
+  "A.5.28": "Collection of evidence",
+  "A.5.29": "Information security during disruption",
+  "A.5.30": "ICT readiness for business continuity",
+  "A.5.31": "Legal, statutory, regulatory and contractual requirements",
+  "A.5.32": "Intellectual property rights",
+  "A.5.33": "Protection of records",
+  "A.5.34": "Privacy and protection of PII",
+  "A.5.35": "Independent review of information security",
+  "A.5.36": "Compliance with policies, rules and standards for information security",
+  "A.5.37": "Documented operating procedures",
+  "A.6.1": "Screening",
+  "A.6.2": "Terms and conditions of employment",
+  "A.6.3": "Information security awareness, education and training",
+  "A.6.4": "Disciplinary process",
+  "A.6.5": "Responsibilities after termination or change of employment",
+  "A.6.6": "Confidentiality or non-disclosure agreements",
+  "A.6.7": "Remote working",
+  "A.6.8": "Information security event reporting",
+  "A.7.1": "Physical security perimeters",
+  "A.7.2": "Physical entry",
+  "A.7.3": "Securing offices, rooms and facilities",
+  "A.7.4": "Physical security monitoring",
+  "A.7.5": "Protecting against physical and environmental threats",
+  "A.7.6": "Working in secure areas",
+  "A.7.7": "Clear desk and clear screen",
+  "A.7.8": "Equipment siting and protection",
+  "A.7.9": "Security of assets off-premises",
+  "A.7.10": "Storage media",
+  "A.7.11": "Supporting utilities",
+  "A.7.12": "Cabling security",
+  "A.7.13": "Equipment maintenance",
+  "A.7.14": "Secure disposal or re-use of equipment",
+  "A.8.1": "User endpoint devices",
+  "A.8.2": "Privileged access rights",
+  "A.8.3": "Information access restriction",
+  "A.8.4": "Access to source code",
+  "A.8.5": "Secure authentication",
+  "A.8.6": "Capacity management",
+  "A.8.7": "Protection against malware",
+  "A.8.8": "Management of technical vulnerabilities",
+  "A.8.9": "Configuration management",
+  "A.8.10": "Information deletion",
+  "A.8.11": "Data masking",
+  "A.8.12": "Data leakage prevention",
+  "A.8.13": "Information backup",
+  "A.8.14": "Redundancy of information processing facilities",
+  "A.8.15": "Logging",
+  "A.8.16": "Monitoring activities",
+  "A.8.17": "Clock synchronization",
+  "A.8.18": "Use of privileged utility programs",
+  "A.8.19": "Installation of software on operational systems",
+  "A.8.20": "Networks security",
+  "A.8.21": "Security of network services",
+  "A.8.22": "Segregation of networks",
+  "A.8.23": "Web filtering",
+  "A.8.24": "Use of cryptography",
+  "A.8.25": "Secure development life cycle",
+  "A.8.26": "Application security requirements",
+  "A.8.27": "Secure system architecture and engineering principles",
+  "A.8.28": "Secure coding",
+  "A.8.29": "Security testing in development and acceptance",
+  "A.8.30": "Outsourced development",
+  "A.8.31": "Separation of development, test and production environments",
+  "A.8.32": "Change management",
+  "A.8.33": "Test information",
+  "A.8.34": "Protection of information systems during audit testing"
+ },
+ "by_sid": {
+  "snort:112:1": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "Unicast ARP request; no spoofing proven"
+   }
+  ],
+  "snort:116:414": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Packet/stream anomaly; no security meaning"
+   }
+  ],
+  "snort:116:444": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Packet/stream anomaly; no security meaning"
+   }
+  ],
+  "snort:116:58": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Packet/stream anomaly; no security meaning"
+   }
+  ],
+  "snort:119:19": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Packet/stream anomaly; no security meaning"
+   }
+  ],
+  "snort:119:261": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Packet/stream anomaly; no security meaning"
+   }
+  ],
+  "snort:122:21": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "Port scan attempt only"
+   }
+  ],
+  "snort:122:23": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "Port scan attempt only"
+   }
+  ],
+  "snort:122:3": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "Port scan attempt only"
+   }
+  ],
+  "snort:129:15": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Packet/stream anomaly; no security meaning"
+   }
+  ],
+  "snort:129:3": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Packet/stream anomaly; no security meaning"
+   }
+  ],
+  "snort:129:4": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Packet/stream anomaly; no security meaning"
+   }
+  ],
+  "snort:137:2": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "TLS handshake anomaly; no attack shown"
+   }
+  ],
+  "snort:1:1018": [
+   {
+    "control": "A.8.5",
+    "score": 0.5,
+    "reason": "Password-change page attack reached server"
+   }
+  ],
+  "snort:1:1029": [
+   {
+    "control": "A.8.26",
+    "score": 0.5,
+    "reason": "Web attack reached the app; result unknown"
+   }
+  ],
+  "snort:1:1048": [
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Directory listing request reached server"
+   }
+  ],
+  "snort:1:1070": [
+   {
+    "control": "A.8.8",
+    "score": 1,
+    "reason": "Probe for vulnerable web app; attempt only"
+   }
+  ],
+  "snort:1:1122": [
+   {
+    "control": "A.8.3",
+    "score": 0.5,
+    "reason": "Request for sensitive file reached server"
+   }
+  ],
+  "snort:1:1129": [
+   {
+    "control": "A.8.3",
+    "score": 0.5,
+    "reason": "Request for sensitive file reached server"
+   }
+  ],
+  "snort:1:1142": [
+   {
+    "control": "A.8.3",
+    "score": 0.5,
+    "reason": "Request for sensitive file reached server"
+   }
+  ],
+  "snort:1:1165": [
+   {
+    "control": "A.8.3",
+    "score": 0.5,
+    "reason": "Request for sensitive file reached server"
+   }
+  ],
+  "snort:1:1199": [
+   {
+    "control": "A.8.26",
+    "score": 0.5,
+    "reason": "Web attack reached the app; result unknown"
+   }
+  ],
+  "snort:1:1201": [
+   {
+    "control": "A.8.3",
+    "score": 1,
+    "reason": "Server refused the request (403)"
+   }
+  ],
+  "snort:1:1213": [
+   {
+    "control": "A.8.3",
+    "score": 0.5,
+    "reason": "Request for sensitive file reached server"
+   }
+  ],
+  "snort:1:1232": [
+   {
+    "control": "A.8.3",
+    "score": 0.5,
+    "reason": "Request for sensitive file reached server"
+   }
+  ],
+  "snort:1:1245": [
+   {
+    "control": "A.8.8",
+    "score": 1,
+    "reason": "Probe for vulnerable web app; attempt only"
+   }
+  ],
+  "snort:1:1250": [
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Router config attempt reached device"
+   }
+  ],
+  "snort:1:1254": [
+   {
+    "control": "A.8.26",
+    "score": 0.5,
+    "reason": "Remote command attempt reached web app"
+   }
+  ],
+  "snort:1:1288": [
+   {
+    "control": "A.8.8",
+    "score": 1,
+    "reason": "Probe for vulnerable web app; attempt only"
+   }
+  ],
+  "snort:1:1384": [
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "UPnP service active on the network"
+   },
+   {
+    "control": "A.8.8",
+    "score": 1,
+    "reason": "Legacy UPnP exploit pattern; attempt only"
+   }
+  ],
+  "snort:1:1400": [
+   {
+    "control": "A.8.26",
+    "score": 0.5,
+    "reason": "Web attack reached the app; result unknown"
+   }
+  ],
+  "snort:1:1487": [
+   {
+    "control": "A.8.8",
+    "score": 1,
+    "reason": "Probe for vulnerable web app; attempt only"
+   }
+  ],
+  "snort:1:1499": [
+   {
+    "control": "A.8.8",
+    "score": 1,
+    "reason": "Probe for vulnerable web app; attempt only"
+   }
+  ],
+  "snort:1:1521": [
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Server-status page may be exposed"
+   }
+  ],
+  "snort:1:1540": [
+   {
+    "control": "A.8.8",
+    "score": 1,
+    "reason": "Probe for vulnerable web app; attempt only"
+   }
+  ],
+  "snort:1:1604": [
+   {
+    "control": "A.8.26",
+    "score": 0.5,
+    "reason": "Directory traversal reached the app"
+   }
+  ],
+  "snort:1:1646": [
+   {
+    "control": "A.8.8",
+    "score": 1,
+    "reason": "Probe for vulnerable web app; attempt only"
+   }
+  ],
+  "snort:1:1772": [
+   {
+    "control": "A.8.8",
+    "score": 1,
+    "reason": "Probe for vulnerable web app; attempt only"
+   }
+  ],
+  "snort:1:1859": [
+   {
+    "control": "A.8.5",
+    "score": 0.5,
+    "reason": "Default-password login attempted"
+   },
+   {
+    "control": "A.5.17",
+    "score": 0.5,
+    "reason": "Default credentials may still exist"
+   }
+  ],
+  "snort:1:1875": [
+   {
+    "control": "A.8.8",
+    "score": 1,
+    "reason": "Probe for vulnerable web app; attempt only"
+   }
+  ],
+  "snort:1:1917": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "UPnP discovery; normal local chatter"
+   }
+  ],
+  "snort:1:1947": [
+   {
+    "control": "A.8.26",
+    "score": 0.5,
+    "reason": "Command execution attempt reached web app"
+   }
+  ],
+  "snort:1:2002": [
+   {
+    "control": "A.8.26",
+    "score": 0.5,
+    "reason": "Web attack reached the app; result unknown"
+   }
+  ],
+  "snort:1:2056": [
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "HTTP TRACE should be disabled"
+   }
+  ],
+  "snort:1:2086": [
+   {
+    "control": "A.8.8",
+    "score": 1,
+    "reason": "Probe for vulnerable web app; attempt only"
+   }
+  ],
+  "snort:1:2091": [
+   {
+    "control": "A.8.8",
+    "score": 1,
+    "reason": "Vulnerability scanner probe only"
+   }
+  ],
+  "snort:1:2152": [
+   {
+    "control": "A.8.8",
+    "score": 1,
+    "reason": "Probe for vulnerable web app; attempt only"
+   }
+  ],
+  "snort:1:254": [
+   {
+    "control": "A.8.21",
+    "score": 0.5,
+    "reason": "Possible spoofed DNS response"
+   }
+  ],
+  "snort:1:25520": [
+   {
+    "control": "A.8.1",
+    "score": 1,
+    "reason": "Mobile device seen; no threat"
+   }
+  ],
+  "snort:1:25521": [
+   {
+    "control": "A.8.1",
+    "score": 1,
+    "reason": "Mobile device seen; no threat"
+   }
+  ],
+  "snort:1:2565": [
+   {
+    "control": "A.8.8",
+    "score": 1,
+    "reason": "Probe for vulnerable web app; attempt only"
+   }
+  ],
+  "snort:1:29456": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "Unusual ping; recon only"
+   }
+  ],
+  "snort:1:31978": [
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Shellshock attempt reached CGI"
+   }
+  ],
+  "snort:1:384": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "Ping only; nothing got through"
+   }
+  ],
+  "snort:1:402": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "ICMP port unreachable; normal network error"
+   }
+  ],
+  "snort:1:43289": [
+   {
+    "control": "A.8.3",
+    "score": 0.5,
+    "reason": "Request for sensitive file reached server"
+   }
+  ],
+  "snort:1:50447": [
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Direct-IP HTTP bypasses domain filtering"
+   }
+  ],
+  "snort:1:509": [
+   {
+    "control": "A.8.26",
+    "score": 0.5,
+    "reason": "Web attack reached the app; result unknown"
+   }
+  ],
+  "snort:1:51037": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "IGMP query; normal multicast traffic"
+   }
+  ],
+  "snort:1:59597": [
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Exploit traffic reached TLS service"
+   }
+  ],
+  "snort:1:650": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Shellcode in traffic; execution not confirmed"
+   }
+  ],
+  "snort:1:65062": [
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "DoS exploit reached NTP service"
+   }
+  ],
+  "snort:1:937": [
+   {
+    "control": "A.8.8",
+    "score": 1,
+    "reason": "Probe for vulnerable web app; attempt only"
+   }
+  ],
+  "snort:1:962": [
+   {
+    "control": "A.8.8",
+    "score": 1,
+    "reason": "Probe for vulnerable web app; attempt only"
+   }
+  ],
+  "snort:1:966": [
+   {
+    "control": "A.8.26",
+    "score": 0.5,
+    "reason": "Web attack reached the app; result unknown"
+   }
+  ],
+  "snort:1:974": [
+   {
+    "control": "A.8.26",
+    "score": 0.5,
+    "reason": "Web attack reached the app; result unknown"
+   }
+  ],
+  "snort:1:978": [
+   {
+    "control": "A.8.26",
+    "score": 0.5,
+    "reason": "Web attack reached the app; result unknown"
+   }
+  ],
+  "snort:1:987": [
+   {
+    "control": "A.8.8",
+    "score": 1,
+    "reason": "Probe for vulnerable web app; attempt only"
+   }
+  ],
+  "snort:3:65537": [
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Exploit attempt reached exposed service"
+   },
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Port 20002 reachable from outside"
+   }
+  ],
+  "suricata:1:2000538": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "Nmap scan attempt only"
+   }
+  ],
+  "suricata:1:2002752": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Fires on any internal-IP traffic; informational"
+   }
+  ],
+  "suricata:1:2003394": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Spyware-like user agent; infection unconfirmed"
+   }
+  ],
+  "suricata:1:2006408": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "HTTP allowed on non-standard port"
+   }
+  ],
+  "suricata:1:2008446": [
+   {
+    "control": "A.8.21",
+    "score": 0.5,
+    "reason": "Possible DNS cache poisoning"
+   }
+  ],
+  "suricata:1:2009208": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Conficker malware traffic from host"
+   }
+  ],
+  "suricata:1:2009767": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "NetBIOS info sent to outside host"
+   },
+   {
+    "control": "A.8.12",
+    "score": 0.5,
+    "reason": "Host names/workgroup leaked"
+   }
+  ],
+  "suricata:1:2009768": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "NetBIOS info sent to outside host"
+   },
+   {
+    "control": "A.8.12",
+    "score": 0.5,
+    "reason": "Host names/workgroup leaked"
+   }
+  ],
+  "suricata:1:2016149": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "Normal NAT traversal (STUN)"
+   }
+  ],
+  "suricata:1:2016150": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "Normal NAT traversal (STUN)"
+   }
+  ],
+  "suricata:1:2026774": [
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Encrypted DNS can bypass DNS filtering"
+   }
+  ],
+  "suricata:1:2030340": [
+   {
+    "control": "A.8.8",
+    "score": 0,
+    "reason": "Vulnerable GnuTLS behaviour observed"
+   },
+   {
+    "control": "A.8.24",
+    "score": 0.5,
+    "reason": "Session tickets weakly protected"
+   }
+  ],
+  "suricata:1:2030387": [
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Ripple20 pattern; patch status unknown"
+   }
+  ],
+  "suricata:1:2031488": [
+   {
+    "control": "A.8.24",
+    "score": 0.5,
+    "reason": "Obsolete SSLv2 in use"
+   }
+  ],
+  "suricata:1:2031491": [
+   {
+    "control": "A.8.24",
+    "score": 0.5,
+    "reason": "Outdated TLS 1.0 in use"
+   }
+  ],
+  "suricata:1:2033078": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "STUN on non-standard high port allowed"
+   }
+  ],
+  "suricata:1:2035190": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Certificate observed; informational"
+   }
+  ],
+  "suricata:1:2035192": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Certificate observed; informational"
+   }
+  ],
+  "suricata:1:2036220": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Android connectivity check; normal behaviour"
+   }
+  ],
+  "suricata:1:2036224": [
+   {
+    "control": "A.8.8",
+    "score": 1,
+    "reason": "Low-confidence OGNL hunting match; attempt only"
+   }
+  ],
+  "suricata:1:2047866": [
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "DNS over HTTPS can bypass DNS filtering"
+   }
+  ],
+  "suricata:1:2071342": [
+   {
+    "control": "A.8.24",
+    "score": 1,
+    "reason": "TLS 1.2 negotiated; still acceptable"
+   }
+  ],
+  "suricata:1:2100384": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "Ping only; nothing got through"
+   }
+  ],
+  "suricata:1:2100402": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "ICMP port unreachable; normal network error"
+   }
+  ],
+  "suricata:1:2100650": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Shellcode in traffic; execution not confirmed"
+   }
+  ],
+  "suricata:1:2101384": [
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "UPnP service active on the network"
+   },
+   {
+    "control": "A.8.8",
+    "score": 1,
+    "reason": "Legacy UPnP exploit pattern; attempt only"
+   }
+  ],
+  "suricata:1:2101917": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "UPnP discovery; normal local chatter"
+   }
+  ],
+  "suricata:1:2200007": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Packet/stream anomaly; no security meaning"
+   }
+  ],
+  "suricata:1:2210016": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Packet/stream anomaly; no security meaning"
+   }
+  ],
+  "suricata:1:2210020": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Packet/stream anomaly; no security meaning"
+   }
+  ],
+  "suricata:1:2210029": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Packet/stream anomaly; no security meaning"
+   }
+  ],
+  "suricata:1:2210037": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Packet/stream anomaly; no security meaning"
+   }
+  ],
+  "suricata:1:2210038": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Packet/stream anomaly; no security meaning"
+   }
+  ],
+  "suricata:1:2210041": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Packet/stream anomaly; no security meaning"
+   }
+  ],
+  "suricata:1:2210044": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Packet/stream anomaly; no security meaning"
+   }
+  ],
+  "suricata:1:2210045": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Packet/stream anomaly; no security meaning"
+   }
+  ],
+  "suricata:1:2210046": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Packet/stream anomaly; no security meaning"
+   }
+  ],
+  "suricata:1:2210048": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Packet/stream anomaly; no security meaning"
+   }
+  ],
+  "suricata:1:2210049": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Packet/stream anomaly; no security meaning"
+   }
+  ],
+  "suricata:1:2210051": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Packet/stream anomaly; no security meaning"
+   }
+  ],
+  "suricata:1:2210054": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Packet/stream anomaly; no security meaning"
+   }
+  ],
+  "suricata:1:2210061": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Packet/stream anomaly; no security meaning"
+   }
+  ],
+  "suricata:1:2210062": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Packet/stream anomaly; no security meaning"
+   }
+  ],
+  "suricata:1:2210065": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Packet/stream anomaly; no security meaning"
+   }
+  ],
+  "suricata:1:2221036": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Packet/stream anomaly; no security meaning"
+   }
+  ],
+  "suricata:1:2224003": [
+   {
+    "control": "A.8.24",
+    "score": 0.5,
+    "reason": "Weak IKE PRF in VPN negotiation"
+   }
+  ],
+  "suricata:1:2224004": [
+   {
+    "control": "A.8.24",
+    "score": 0.5,
+    "reason": "Weak IKE authentication algorithm"
+   }
+  ],
+  "suricata:1:2224005": [
+   {
+    "control": "A.8.24",
+    "score": 0.5,
+    "reason": "Weak Diffie-Hellman group in IKE"
+   }
+  ],
+  "suricata:1:2231000": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Packet/stream anomaly; no security meaning"
+   }
+  ],
+  "suricata:1:2231001": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Packet/stream anomaly; no security meaning"
+   }
+  ],
+  "suricata:1:2260001": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Packet/stream anomaly; no security meaning"
+   }
+  ],
+  "suricata:1:2260002": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Packet/stream anomaly; no security meaning"
+   }
+  ]
+ },
+ "by_class": {
+  "attempted-admin": [
+   {
+    "control": "A.8.2",
+    "score": 0.5,
+    "reason": "Admin privilege attempt reached host"
+   }
+  ],
+  "attempted-user": [
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Exploit attempt reached service"
+   }
+  ],
+  "client-side-exploit": [
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Client exploit reached endpoint"
+   }
+  ],
+  "command-and-control": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware talking to its controller"
+   }
+  ],
+  "credential-theft": [
+   {
+    "control": "A.8.5",
+    "score": 0,
+    "reason": "Credentials stolen"
+   }
+  ],
+  "domain-c2": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Host contacted known C2 domain"
+   }
+  ],
+  "exploit-kit": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Exploit kit traffic reached host"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious site not filtered"
+   }
+  ],
+  "file-format": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malicious file seen in traffic"
+   }
+  ],
+  "inappropriate-content": [
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Inappropriate content not filtered"
+   }
+  ],
+  "malware-cnc": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware talking to its controller"
+   }
+  ],
+  "policy-violation": [
+   {
+    "control": "A.5.10",
+    "score": 0.5,
+    "reason": "Traffic against acceptable-use policy"
+   }
+  ],
+  "shellcode-detect": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Executable code seen in traffic"
+   }
+  ],
+  "successful-admin": [
+   {
+    "control": "A.8.2",
+    "score": 0,
+    "reason": "Admin privileges gained"
+   }
+  ],
+  "successful-user": [
+   {
+    "control": "A.8.5",
+    "score": 0,
+    "reason": "User privileges gained"
+   }
+  ],
+  "targeted-activity": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Targeted malicious activity seen"
+   }
+  ],
+  "trojan-activity": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Trojan activity from host"
+   }
+  ],
+  "unsuccessful-user": [
+   {
+    "control": "A.8.5",
+    "score": 1,
+    "reason": "Privilege attempt failed"
+   }
+  ],
+  "web-application-attack": [
+   {
+    "control": "A.8.26",
+    "score": 0.5,
+    "reason": "Web attack reached the app; result unknown"
+   }
+  ],
+  "attempted-dos": [
+   {
+    "control": "A.8.6",
+    "score": 1,
+    "reason": "DoS attempt only"
+   }
+  ],
+  "attempted-recon": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "Recon attempt only"
+   }
+  ],
+  "bad-unknown": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Suspicious traffic allowed"
+   }
+  ],
+  "coin-mining": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Crypto mining running on host"
+   }
+  ],
+  "default-login-attempt": [
+   {
+    "control": "A.8.5",
+    "score": 0.5,
+    "reason": "Default-password login attempted"
+   }
+  ],
+  "denial-of-service": [
+   {
+    "control": "A.8.6",
+    "score": 0.5,
+    "reason": "DoS attack in progress"
+   }
+  ],
+  "external-ip-check": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "External IP lookup; common malware step"
+   }
+  ],
+  "misc-attack": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Attack traffic allowed"
+   }
+  ],
+  "non-standard-protocol": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Non-standard protocol allowed"
+   }
+  ],
+  "pup-activity": [
+   {
+    "control": "A.8.19",
+    "score": 0.5,
+    "reason": "Unwanted program installed"
+   }
+  ],
+  "rpc-portmap-decode": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "RPC query only"
+   }
+  ],
+  "sdf": [
+   {
+    "control": "A.8.12",
+    "score": 0,
+    "reason": "Sensitive data sent over network"
+   }
+  ],
+  "social-engineering": [
+   {
+    "control": "A.6.3",
+    "score": 0.5,
+    "reason": "Phishing/social engineering reached users"
+   }
+  ],
+  "successful-dos": [
+   {
+    "control": "A.8.6",
+    "score": 0,
+    "reason": "Service denied"
+   }
+  ],
+  "successful-recon-largescale": [
+   {
+    "control": "A.8.12",
+    "score": 0,
+    "reason": "Large information leak"
+   }
+  ],
+  "successful-recon-limited": [
+   {
+    "control": "A.8.12",
+    "score": 0.5,
+    "reason": "Limited information leak"
+   }
+  ],
+  "suspicious-filename-detect": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Suspicious file name in traffic"
+   }
+  ],
+  "suspicious-login": [
+   {
+    "control": "A.8.5",
+    "score": 0.5,
+    "reason": "Login with suspicious username"
+   }
+  ],
+  "system-call-detect": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "System call code in traffic"
+   }
+  ],
+  "unusual-client-port-connection": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Client on unusual port allowed"
+   }
+  ],
+  "web-application-activity": [
+   {
+    "control": "A.8.8",
+    "score": 1,
+    "reason": "Probe for vulnerable web app; attempt only"
+   }
+  ],
+  "icmp-event": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "ICMP only; nothing got through"
+   }
+  ],
+  "network-scan": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "Scan attempt only"
+   }
+  ],
+  "misc-activity": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Miscellaneous activity; informational"
+   }
+  ],
+  "not-suspicious": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Not suspicious traffic"
+   }
+  ],
+  "protocol-command-decode": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Protocol decode event; informational"
+   }
+  ],
+  "string-detect": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Suspicious string in allowed traffic"
+   }
+  ],
+  "unknown": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Unknown traffic type"
+   }
+  ],
+  "tcp-connection": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Plain TCP connection; informational"
+   }
+  ],
+  "none": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Rule has no class; informational"
+   }
+  ]
+ }
+}
