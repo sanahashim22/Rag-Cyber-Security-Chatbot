@@ -32,7 +32,7 @@ export default function App() {
   const { data: scan } = useQuery({ queryKey: ['alerts-scan'], queryFn: api.scanAlerts, refetchInterval: 4000 })
 
   // IDS-Dashboard connection - not shown in the UI; change it here.
-  const idsBaseUrl = 'http://172.16.19.98:8501'
+  const idsBaseUrl = 'http://172.16.23.240:8501'
   const idsToken = 'waa9-75nh-ahvr-mjdt'
   const [fileChoice, setFileChoice] = useState(ALL_FILES_CHOICE)
   const [alertsBusy, setAlertsBusy] = useState(false)
