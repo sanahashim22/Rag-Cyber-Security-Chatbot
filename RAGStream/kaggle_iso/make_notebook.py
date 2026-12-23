@@ -92,7 +92,7 @@ Answer with JSON only, nothing else. Each reason at most 8 words:
 {{"controls": [{{"control": "A.8.7", "score": 0, "reason": "..."}}, {{"control": "A.8.23", "score": 0.5, "reason": "..."}}]}}"""
 
 def rule_text(r):
-    lines = [f"Rule: {r['key']}", f"Message: {r['msg']}"]
+    lines = [f"Rule: {r['key']}", f"Message: {r.get('msg') or '(no message)'}"]
     for k, label in (('category', 'Category'), ('classtype', 'Classtype'), ('severity', 'Severity'),
                      ('explanation', 'Explanation'), ('builtin_module', 'Snort built-in module'),
                      ('rule_text', 'Rule text')):
@@ -189,8 +189,9 @@ _PROVEN = re.compile(r'MALWARE-CNC|\bCNC\b|\bC2\b|check-?in|beacon|successful|ex
 
 def guard(rule, res):
     """'attempt' rules only show an attack was tried: a 0 becomes 0.5 unless the rule shows infection/success."""
-    text = rule.get('msg', '') + ' ' + str(rule.get('category', ''))
-    if 'attempt' in rule.get('msg', '').lower() and not _PROVEN.search(text) and rule.get('classtype') != 'trojan-activity':
+    msg = rule.get('msg') or ''  # a few rules have no message
+    text = msg + ' ' + str(rule.get('category') or '')
+    if 'attempt' in msg.lower() and not _PROVEN.search(text) and rule.get('classtype') != 'trojan-activity':
         for c in res:
             if c['score'] == 0:
                 c['score'] = 0.5
@@ -260,7 +261,7 @@ print('scores:', dict(Counter(str(c['score']) for v in done.values() for c in v)
 rows = []
 for r in RULES[:200]:
     for c in done.get(r['key'], [{'control': '-', 'score': 'FAILED', 'reason': raw_log.get(r['key'], '')[:80]}]):
-        rows.append({'rule': r['key'], 'message': r['msg'][:70], 'control': c['control'], 'score': c['score'], 'reason': c['reason']})
+        rows.append({'rule': r['key'], 'message': (r.get('msg') or '')[:70], 'control': c['control'], 'score': c['score'], 'reason': c['reason']})
 pd.DataFrame(rows)"""),
 ]
 
