@@ -4,7 +4,6 @@ import { api } from '../api/client'
 import type { AlertEntry, IsoControlScore, IsoScore } from '../api/types'
 import { Callout, SectionLabel } from './Common'
 
-export const ISO_NOTE = 'Indicative score from IDS network evidence only — not an ISO certification assessment.'
 
 export const SCORE_LABEL: Record<string, string> = { '1': 'Followed', '0.5': 'Partially followed', '0': 'Not followed', NA: 'Not applicable' }
 
@@ -150,8 +149,6 @@ export function IsoCompliance({ entries, filename, scoreLabel }: { entries: Aler
           Partially followed: {data.partial_controls.map((c) => `${c.control} ${c.name} (${c.alerts})`).join(' · ')}
         </p>
       )}
-
-      <p className="small-muted iso-note">{ISO_NOTE}</p>
 
       <div style={{ marginTop: 10 }}>
         <button onClick={download} disabled={downloading}>

@@ -5,7 +5,7 @@
 import { jsPDF } from 'jspdf'
 import { autoTable, type CellHookData, type RowInput, type UserOptions } from 'jspdf-autotable'
 import type { ClassificationResult, CountedValue, IsoResult, IsoScore, TopSignaturesResult } from '../api/types'
-import { ISO_INTRO, ISO_NOTE, pctText, scoreText } from '../components/IsoCompliance'
+import { ISO_INTRO, pctText, scoreText } from '../components/IsoCompliance'
 import { formatPKT } from '../components/Common'
 import { PRIORITY_WORD, buildSlices, colorFor, pct } from '../components/EventClassification'
 import { ENGINE_COLORS, ENGINE_LABEL, ruleId, time } from '../components/TopSignatures'
@@ -431,6 +431,5 @@ export function isoCompliancePdf(data: IsoResult, scoreLabel: string, filename: 
       columnStyles: { 0: { cellWidth: 20, fontStyle: 'bold' }, 2: { halign: 'right', cellWidth: 16 } },
     }) + 5
   }
-  paragraph(doc, y + 2, ISO_NOTE)
   finish(doc, title, filename)
 }
