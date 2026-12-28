@@ -32,6 +32,32 @@ function ControlBadge({ c }: { c: IsoControlScore }) {
   )
 }
 
+/** Control | Name | Alerts - same layout as the PDF's summary tables. */
+function ControlTable({ rows, kind }: { rows: { control: string; name: string; alerts: number }[]; kind: 'fail' | 'partial' }) {
+  return (
+    <div className="table-scroll" style={{ marginTop: 4, marginBottom: 12 }}>
+      <table className={`data-table iso-summary iso-summary-${kind}`}>
+        <thead>
+          <tr>
+            <th>Control</th>
+            <th>Name</th>
+            <th className="num">Alerts</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((c) => (
+            <tr key={c.control}>
+              <td className="iso-summary-id">{c.control}</td>
+              <td>{c.name}</td>
+              <td className="num">{c.alerts}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
 export function IsoCompliance({ entries, filename, scoreLabel }: { entries: AlertEntry[]; filename: string; scoreLabel: string }) {
   const [downloading, setDownloading] = useState(false)
   const [downloadError, setDownloadError] = useState<string | null>(null)
@@ -133,21 +159,15 @@ export function IsoCompliance({ entries, filename, scoreLabel }: { entries: Aler
 
       <SectionLabel>Controls not followed</SectionLabel>
       {data.failed_controls.length ? (
-        <ul className="iso-failed">
-          {data.failed_controls.map((c) => (
-            <li key={c.control}>
-              <span className="iso-badge iso-fail">0</span> <b>{c.control}</b> {c.name}
-              <span className="small-muted"> — {c.alerts} alert{c.alerts === 1 ? '' : 's'}</span>
-            </li>
-          ))}
-        </ul>
+        <ControlTable rows={data.failed_controls} kind="fail" />
       ) : (
         <p className="small-muted" style={{ marginTop: 0 }}>None — no alert showed a control clearly failing.</p>
       )}
       {data.partial_controls.length > 0 && (
-        <p className="small-muted">
-          Partially followed: {data.partial_controls.map((c) => `${c.control} ${c.name} (${c.alerts})`).join(' · ')}
-        </p>
+        <>
+          <SectionLabel>Controls partially followed</SectionLabel>
+          <ControlTable rows={data.partial_controls} kind="partial" />
+        </>
       )}
 
       <div style={{ marginTop: 10 }}>

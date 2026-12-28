@@ -756,5 +756,8 @@ details.expander .expander-body > * + * { margin-top: 14px; }
 .iso-na { color: var(--text-muted); border-color: var(--border-card); background: rgba(255, 255, 255, 0.03); }
 .iso-total td { font-weight: 700; color: var(--text-strong); background: rgba(88, 166, 255, 0.07) !important; position: sticky; bottom: 0; }
 .iso-score-chip { border-color: rgba(88, 166, 255, 0.5); }
-.iso-failed { list-style: none; padding: 0; margin: 0 0 8px; }
-.iso-failed li { padding: 4px 0; font-size: 14px; }
+.iso-summary { width: auto; min-width: 420px; }
+.iso-summary td.num, .iso-summary th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.iso-summary-id { font-weight: 700; color: var(--text-strong); white-space: nowrap; }
+table.data-table.iso-summary-fail th { background: rgba(215, 58, 58, 0.85); color: #fff; }
+table.data-table.iso-summary-partial th { background: rgba(214, 140, 0, 0.85); color: #fff; }
