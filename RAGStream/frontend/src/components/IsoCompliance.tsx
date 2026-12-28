@@ -35,7 +35,7 @@ function ControlBadge({ c }: { c: IsoControlScore }) {
 /** Control | Name | Alerts - same layout as the PDF's summary tables. */
 function ControlTable({ rows, kind }: { rows: { control: string; name: string; alerts: number }[]; kind: 'fail' | 'partial' }) {
   return (
-    <div className="table-scroll" style={{ marginTop: 4, marginBottom: 12 }}>
+    <div className="table-scroll iso-summary-wrap" style={{ marginTop: 4, marginBottom: 12 }}>
       <table className={`data-table iso-summary iso-summary-${kind}`}>
         <thead>
           <tr>
