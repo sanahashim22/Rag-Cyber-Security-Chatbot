@@ -1,0 +1,8536 @@
+[
+ {
+  "rule": "snort:1:33825",
+  "file": "mapped_chunk16.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "OS-WINDOWS Microsoft Windows SMB NTLM NULL session attempt",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "SMB null session attempt detected"
+   },
+   {
+    "control": "A.8.5",
+    "score": 0.5,
+    "reason": "Weak authentication method used"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:35688",
+  "file": "mapped_chunk16.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "PROTOCOL-OTHER MiniUPNP rootdesc.xml file request",
+  "before": [
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Exploit attempt reached vulnerable service"
+   },
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Vulnerable UPnP service reachable on network"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:36531",
+  "file": "mapped_chunk16.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "General network anomaly detected"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:36815",
+  "file": "mapped_chunk16.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "SERVER-OTHER MIT Kerberos 5 SPNEGO incoming token detected",
+  "before": [
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Vulnerability attempt detected on Kerberos service"
+   },
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Service potentially reachable and vulnerable on network"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:36816",
+  "file": "mapped_chunk16.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "SERVER-OTHER MIT Kerberos 5 IAKERB outbound token detected",
+  "before": [
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Vulnerable Kerberos service detected"
+   },
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Service reachable on network"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:37418",
+  "file": "mapped_chunk16.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "MALWARE-BACKDOOR Adzok RAT inbound connection",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Adzok RAT infection detected"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "RAT traffic not blocked"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:37546",
+  "file": "mapped_chunk16.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "SERVER-OTHER Veritas NetBackup Volume Manager connection attempt",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Connection attempt to a potentially vulnerable service"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Service may be vulnerable to exploitation"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:38461",
+  "file": "mapped_chunk16.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "OS-WINDOWS DCERPC Bind auth level packet privacy connection detected",
+  "before": [
+   {
+    "control": "A.8.24",
+    "score": 0.5,
+    "reason": "Privacy level set to 'packet privacy' indicates encryption used"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:40065",
+  "file": "mapped_chunk17.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "OS-WINDOWS Microsoft Windows NFS Server NULL pointer dereference denial-of-service attempt",
+  "before": [
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Denial-of-service attempt against vulnerable service"
+   },
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Vulnerable NFS server reachable on network"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:40519",
+  "file": "mapped_chunk17.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "MALWARE-CNC Unix.Trojan.Mirai variant post compromise download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Post-compromise malware download detected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely compromised and vulnerable"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:40520",
+  "file": "mapped_chunk17.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "MALWARE-CNC Unix.Trojan.Mirai variant post compromise download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Post-compromise malware download detected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely compromised and vulnerable"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:40521",
+  "file": "mapped_chunk17.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "MALWARE-CNC Unix.Trojan.Mirai variant post compromise download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Post-compromise malware download detected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely compromised and vulnerable"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:40908",
+  "file": "mapped_chunk17.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "SERVER-OTHER Foscam C1 backdoor account ftp login attempt",
+  "before": [
+   {
+    "control": "A.8.5",
+    "score": 0.5,
+    "reason": "Backdoor login attempt, access gained"
+   },
+   {
+    "control": "A.8.17",
+    "score": 0.5,
+    "reason": "Weak authentication practices"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:41081",
+  "file": "mapped_chunk17.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "SERVER-OTHER Tarantool initial connection banner detected",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Exposed service banner detected"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:42256",
+  "file": "mapped_chunk17.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "OS-WINDOWS Microsoft Windows SMB anonymous user session setup request detected",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Anonymous SMB session attempt detected"
+   },
+   {
+    "control": "A.8.5",
+    "score": 0.5,
+    "reason": "Potential unauthorized access attempt"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:42332",
+  "file": "mapped_chunk17.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "MALWARE-CNC Win.Trojan.Doublepulsar variant ping command",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Infected host sending command to C2"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely compromised by Doublepulsar"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:43002",
+  "file": "mapped_chunk17.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "PROTOCOL-OTHER NETBIOS SMB IPC share access attempt",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "SMB IPC access attempt detected"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Possible misconfiguration or vulnerability in SMB service"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:43003",
+  "file": "mapped_chunk17.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "PROTOCOL-OTHER NETBIOS SMB IPC share access attempt",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "SMB IPC access attempt detected"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Possible misconfiguration or vulnerability in SMB service"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:43067",
+  "file": "mapped_chunk17.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "PROTOCOL-IMAP IMAP CRAM-MD5 authentication attempt",
+  "before": [
+   {
+    "control": "A.8.5",
+    "score": 0.5,
+    "reason": "Authentication method in use"
+   },
+   {
+    "control": "A.8.17",
+    "score": 0.5,
+    "reason": "CRAM-MD5 may not be as secure as other methods"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:43080",
+  "file": "mapped_chunk17.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "BROWSER-OTHER Foscam IP Camera User-Agent string detected",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Unusual user-agent from IP camera"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Camera may be misconfigured or compromised"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:43099",
+  "file": "mapped_chunk17.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "SERVER-WEBAPP Simple SCADA web-socket connection initialization attempt",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Web-socket connection attempt to SCADA system"
+   },
+   {
+    "control": "A.8.28",
+    "score": 0.5,
+    "reason": "Potential exposure of SCADA system to web-based attacks"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:43891",
+  "file": "mapped_chunk17.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "MALWARE-OTHER Win.Malware.Emotet variant lateral propagation",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware propagation detected within network"
+   },
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Malware moving laterally across network"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:44165",
+  "file": "mapped_chunk17.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "SERVER-WEBAPP websocket protocol upgrade request detected",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Websocket protocol usage detected on network"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:45515",
+  "file": "mapped_chunk17.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "NETBIOS SMB SESSION_SETUP subcommand detected",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "SMB session setup command detected on network"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:48553",
+  "file": "mapped_chunk18.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "FILE-IDENTIFY Omron CX-Supervisor project file file download request",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malicious file download attempt detected"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Possible insecure configuration allowing malicious file"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:48554",
+  "file": "mapped_chunk18.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "FILE-IDENTIFY Omron CX-Supervisor project file file attachment detected",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malicious file download attempt detected"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Possible insecure configuration allowing malicious file"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:48555",
+  "file": "mapped_chunk18.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "FILE-IDENTIFY Omron CX-Supervisor project file file attachment detected",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malicious file download attempt detected"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Possible insecure configuration allowing malicious file"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:48556",
+  "file": "mapped_chunk18.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "FILE-IDENTIFY Omron CX-Supervisor project file file attachment detected",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malicious file download attempt detected"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Possible insecure configuration allowing malicious file"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:49495",
+  "file": "mapped_chunk18.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "FILE-OFFICE Microsoft Office MSCOMCTL ActiveX control tabstrip method access",
+  "before": [
+   {
+    "control": "A.8.28",
+    "score": 0.5,
+    "reason": "Potential exploitation of an ActiveX control vulnerability"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host may be vulnerable to exploitation"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:49497",
+  "file": "mapped_chunk18.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "FILE-OFFICE Microsoft Office MSCOMCTL ActiveX control tabstrip method access",
+  "before": [
+   {
+    "control": "A.8.28",
+    "score": 0.5,
+    "reason": "Potential exploit attempt against ActiveX control"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host may be vulnerable to exploitation"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:49512",
+  "file": "mapped_chunk18.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "MALWARE-CNC Unix.Trojan.Mirai variant post compromise download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Post-compromise malware download detected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely compromised and vulnerable"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:49513",
+  "file": "mapped_chunk18.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "MALWARE-CNC Unix.Trojan.Mirai variant post compromise download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Post-compromise malware download detected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely compromised and vulnerable"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:49514",
+  "file": "mapped_chunk18.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "MALWARE-CNC Unix.Trojan.Mirai variant post compromise download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Post-compromise malware download detected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely compromised and vulnerable"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:49515",
+  "file": "mapped_chunk18.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "MALWARE-CNC Unix.Trojan.Mirai variant post compromise download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Post-compromise malware download detected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely compromised and vulnerable"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:49516",
+  "file": "mapped_chunk18.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "MALWARE-CNC Unix.Trojan.Mirai variant post compromise download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Post-compromise malware download detected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely compromised and vulnerable"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:49517",
+  "file": "mapped_chunk18.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "MALWARE-CNC Unix.Trojan.Mirai variant post compromise download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Post-compromise malware download detected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely compromised and vulnerable"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:49518",
+  "file": "mapped_chunk18.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "MALWARE-CNC Unix.Trojan.Mirai variant post compromise download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Post-compromise malware download detected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely compromised and vulnerable"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:49519",
+  "file": "mapped_chunk18.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "MALWARE-CNC Unix.Trojan.Mirai variant post compromise download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Post-compromise malware download detected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely compromised and vulnerable"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:49520",
+  "file": "mapped_chunk18.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "MALWARE-CNC Unix.Trojan.Mirai variant post compromise download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Post-compromise malware download detected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely compromised and vulnerable"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:49632",
+  "file": "mapped_chunk18.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "SERVER-OTHER Atvise SCADA arbitrary file disclosure attempt",
+  "before": [
+   {
+    "control": "A.8.28",
+    "score": 0.5,
+    "reason": "Web app vulnerability exploited"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Service may be vulnerable to file disclosure"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:49633",
+  "file": "mapped_chunk18.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "SERVER-OTHER Atvise SCADA arbitrary file disclosure attempt",
+  "before": [
+   {
+    "control": "A.8.28",
+    "score": 0.5,
+    "reason": "Web app vulnerability exploited"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Service may be vulnerable to file disclosure"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:49791",
+  "file": "mapped_chunk18.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "MALWARE-CNC Unix.Trojan.Mirai variant post compromise download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Post-compromise malware download detected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely compromised and vulnerable"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:49792",
+  "file": "mapped_chunk18.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "MALWARE-CNC Unix.Trojan.Mirai variant post compromise download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Post-compromise malware download detected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely compromised and vulnerable"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:49793",
+  "file": "mapped_chunk18.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "MALWARE-CNC Unix.Trojan.Mirai variant post compromise download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Post-compromise malware download detected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely compromised and vulnerable"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:49794",
+  "file": "mapped_chunk18.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "MALWARE-CNC Unix.Trojan.Mirai variant post compromise download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Post-compromise malware download detected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely compromised and vulnerable"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:50870",
+  "file": "mapped_chunk18.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "APP-DETECT Quagga password challenge detected",
+  "before": [
+   {
+    "control": "A.8.5",
+    "score": 0.5,
+    "reason": "Password challenge suggests weak authentication"
+   },
+   {
+    "control": "A.5.17",
+    "score": 0.5,
+    "reason": "Credentials potentially at risk"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:51268",
+  "file": "mapped_chunk18.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "FILE-OTHER Photodex ProShow Producer v5.0.3256 download load file attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malicious file download attempt detected"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Possible insecure configuration allowing unauthorized downloads"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:53213",
+  "file": "mapped_chunk18.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "PROTOCOL-OTHER MQTT Connect control packet detected",
+  "before": [
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "MQTT service potentially vulnerable to DoS"
+   },
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "MQTT service reachable and could be attacked"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:54156",
+  "file": "mapped_chunk18.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "POLICY-OTHER LDAP bind success",
+  "before": [
+   {
+    "control": "A.5.10",
+    "score": 0.5,
+    "reason": "Policy violation: unauthorized LDAP bind"
+   },
+   {
+    "control": "A.8.5",
+    "score": 0.5,
+    "reason": "Successful bind may indicate valid credentials"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:56310",
+  "file": "mapped_chunk19.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "PROTOCOL-RPC Windows Network File System RPCSEC_GSS_INIT message attempt",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Potential DoS attempt against NFS service"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Service vulnerability may exist"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:57168",
+  "file": "mapped_chunk19.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "MALWARE-CNC Win.Backdoor.ObliqueRAT outbound connection attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Backdoor implant contacting its CnC server"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely compromised and backdoored"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:57169",
+  "file": "mapped_chunk19.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "MALWARE-CNC Win.Backdoor.ObliqueRAT outbound connection attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Backdoor implant contacting its CnC server"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely compromised and backdoored"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:57170",
+  "file": "mapped_chunk19.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "MALWARE-CNC Win.Backdoor.ObliqueRAT outbound connection attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Backdoor implant contacting its CnC server"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely compromised and backdoored"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:57171",
+  "file": "mapped_chunk19.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "MALWARE-CNC Win.Backdoor.ObliqueRAT outbound connection attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Backdoor implant contacting its CnC server"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely compromised and backdoored"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:57172",
+  "file": "mapped_chunk19.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "MALWARE-CNC Win.Backdoor.ObliqueRAT outbound connection attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Backdoor implant contacting its CnC server"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely compromised and backdoored"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:57173",
+  "file": "mapped_chunk19.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "MALWARE-CNC Win.Backdoor.ObliqueRAT outbound connection attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Backdoor implant contacting its CnC server"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely compromised and backdoored"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:57174",
+  "file": "mapped_chunk19.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "MALWARE-CNC Win.Backdoor.ObliqueRAT outbound connection attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Backdoor implant contacting its CnC server"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely compromised and backdoored"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:57965",
+  "file": "mapped_chunk19.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "OS-WINDOWS Microsoft Windows EFSRPC bind detected",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Potential NTLM hash relay attack attempt"
+   },
+   {
+    "control": "A.8.5",
+    "score": 0.5,
+    "reason": "Possible weak authentication mechanism used"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:58114",
+  "file": "mapped_chunk19.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "OS-WINDOWS Microsoft Windows EFSRPC bind detected",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Potential NTLM hash relay attack attempt"
+   },
+   {
+    "control": "A.8.5",
+    "score": 0.5,
+    "reason": "Possible weak authentication mechanism used"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:58771",
+  "file": "mapped_chunk19.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "MALWARE-CNC Rat.Trojan.Netwire variant cnc connection",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Netwire RAT CnC connection detected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely compromised by Netwire RAT"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:59117",
+  "file": "mapped_chunk19.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "PROTOCOL-OTHER Git LFS object request detected",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Potential Git LFS abuse detected"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Possible insecure configuration allowing LFS"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:60203",
+  "file": "mapped_chunk19.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "OS-WINDOWS Microsoft Windows SRVSVC bind detected",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Potential exploit attempt against Windows service"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Service vulnerability possibly being exploited"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:61546",
+  "file": "mapped_chunk19.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "SERVER-OTHER OpenSSH deprecated client version string expiration",
+  "before": [
+   {
+    "control": "A.8.24",
+    "score": 0.5,
+    "reason": "Use of deprecated SSH version string"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:61548",
+  "file": "mapped_chunk19.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "SERVER-OTHER OpenSSH deprecated WinSCP version detected",
+  "before": [
+   {
+    "control": "A.8.28",
+    "score": 0.5,
+    "reason": "Potential insecure client software used"
+   },
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Insecure client version visible on network"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:61549",
+  "file": "mapped_chunk19.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "SERVER-OTHER OpenSSH deprecated PuTTY version detected",
+  "before": [
+   {
+    "control": "A.8.28",
+    "score": 0.5,
+    "reason": "Potential vulnerability in SSH server due to old client version"
+   },
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Deprecated client version communicating over network"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:61686",
+  "file": "mapped_chunk19.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "SERVER-OTHER Multiple products oversized HTTP Content-Length header value",
+  "before": [
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Insecure configuration potentially allowing DoS"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:63396",
+  "file": "mapped_chunk19.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "NETBIOS Server Message Block bind NETLOGON interface attempt",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "NETLOGON interface exposed on network"
+   },
+   {
+    "control": "A.8.12",
+    "score": 0.5,
+    "reason": "Sensitive data transfer potentially at risk"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:63938",
+  "file": "mapped_chunk19.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "MALWARE-CNC Win.Trojan.BugSleep outbound communication attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Infected host attempting to communicate with CNC server"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely compromised and communicating with CNC"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:64398",
+  "file": "mapped_chunk19.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "PROTOCOL-IMAP IMAP CRAM-MD5 second identifier attempt",
+  "before": [
+   {
+    "control": "A.8.5",
+    "score": 0.5,
+    "reason": "Possible unauthorized IMAP access attempt"
+   },
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "IMAP service exposed to potential unauthorized access"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:64676",
+  "file": "mapped_chunk19.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "OS-WINDOWS Microsoft Windows PPTP denial-of-service attempt",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "DoS attempt against PPTP service"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Service vulnerability potentially exploited"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:64727",
+  "file": "mapped_chunk20.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "PROTOCOL-OTHER Digium Asterisk Skinny Channel OnHook message detected",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Asterisk Skinny protocol traffic detected"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:64729",
+  "file": "mapped_chunk20.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "PROTOCOL-OTHER Digium Asterisk Skinny Channel OffHook message detected",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Asterisk Skinny message detected on network"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Potential insecure configuration if not expected"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:64789",
+  "file": "mapped_chunk20.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "APP-DETECT Erlang/OTP SSH server detected",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "SSH server type exposed on network"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Server configuration may expose version"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:300135",
+  "file": "mapped_chunk20.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "PROTOCOL-RPC Portmapper NLM GETADDR call attempt",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "RPC service request visible on network"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Portmapper configuration may be insecure"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:300137",
+  "file": "mapped_chunk20.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "PROTOCOL-RPC Portmapper NLM GETADDR call attempt",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "RPC service request visible on network"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Portmapper configuration may be insecure"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:301190",
+  "file": "mapped_chunk20.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "APP-DETECT Asterisk Call Manager version 4.0.3 detected",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Exposed Asterisk Call Manager version"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Potential configuration weakness"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:301213",
+  "file": "mapped_chunk20.json",
+  "problem": "5: helper (noalert) rule given a score",
+  "msg": "SERVER-OTHER Redis SSH authorized keys file overwrite attempt",
+  "before": [
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Exploit attempt against Redis service"
+   },
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Service vulnerability exposed on network"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Helper rule (noalert); never raises an alert"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:33271",
+  "file": "mapped_chunk16.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "EXPLOIT-KIT Angler exploit kit Adobe Flash SWF exploit download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Exploit download detected, infection not proven"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Adobe Flash vulnerability being exploited"
+   },
+   {
+    "control": "A.8.28",
+    "score": 0.5,
+    "reason": "Exploit kit targeting insecure SWF"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Adobe Flash vulnerability being exploited"
+   },
+   {
+    "control": "A.8.28",
+    "score": 0.5,
+    "reason": "Exploit kit targeting insecure SWF"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:33272",
+  "file": "mapped_chunk16.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "EXPLOIT-KIT Angler exploit kit Adobe Flash SWF exploit download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Exploit download detected, infection not proven"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Adobe Flash vulnerability being exploited"
+   },
+   {
+    "control": "A.8.28",
+    "score": 0.5,
+    "reason": "Exploit kit targeting insecure SWF"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Adobe Flash vulnerability being exploited"
+   },
+   {
+    "control": "A.8.28",
+    "score": 0.5,
+    "reason": "Exploit kit targeting insecure SWF"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:33273",
+  "file": "mapped_chunk16.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "EXPLOIT-KIT Angler exploit kit Adobe Flash SWF exploit download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Exploit download detected, infection not proven"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Adobe Flash vulnerability being exploited"
+   },
+   {
+    "control": "A.8.28",
+    "score": 0.5,
+    "reason": "Exploit kit targeting insecure SWF"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Adobe Flash vulnerability being exploited"
+   },
+   {
+    "control": "A.8.28",
+    "score": 0.5,
+    "reason": "Exploit kit targeting insecure SWF"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:33274",
+  "file": "mapped_chunk16.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "EXPLOIT-KIT Angler exploit kit Adobe Flash SWF exploit download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Exploit download detected, infection not proven"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Adobe Flash vulnerability being exploited"
+   },
+   {
+    "control": "A.8.28",
+    "score": 0.5,
+    "reason": "Exploit kit targeting insecure SWF"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Adobe Flash vulnerability being exploited"
+   },
+   {
+    "control": "A.8.28",
+    "score": 0.5,
+    "reason": "Exploit kit targeting insecure SWF"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:33286",
+  "file": "mapped_chunk16.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "EXPLOIT-KIT Angler exploit kit Adobe Flash SWF exploit download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Exploit download detected, infection not proven"
+   },
+   {
+    "control": "A.8.28",
+    "score": 0.5,
+    "reason": "Exploit targeting Adobe Flash, insecure protocol used"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.28",
+    "score": 0.5,
+    "reason": "Exploit targeting Adobe Flash, insecure protocol used"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:33618",
+  "file": "mapped_chunk16.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "MALWARE-BACKDOOR Win.Trojan.lubot download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, infection not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malware not blocked by filtering"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malware not blocked by filtering"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:33619",
+  "file": "mapped_chunk16.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "MALWARE-BACKDOOR Win.Trojan.lubot download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, infection not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malware not blocked by filtering"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malware not blocked by filtering"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:33939",
+  "file": "mapped_chunk16.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "MALWARE-OTHER Executable control panel file attachment detected",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, infection not proven"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Executable file attachment, potential configuration issue"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Executable file attachment, potential configuration issue"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:33940",
+  "file": "mapped_chunk16.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "MALWARE-OTHER Executable control panel file attachment detected",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, infection not proven"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Executable file attachment, potential configuration issue"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Executable file attachment, potential configuration issue"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:33941",
+  "file": "mapped_chunk16.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "MALWARE-OTHER Executable control panel file download request",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, install not proven"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Possible configuration issue allowing malware download"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Possible configuration issue allowing malware download"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:33942",
+  "file": "mapped_chunk16.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "MALWARE-OTHER Executable control panel file download request",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, install not proven"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Possible configuration issue allowing malware download"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Possible configuration issue allowing malware download"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:33943",
+  "file": "mapped_chunk16.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "MALWARE-OTHER Executable control panel file download request",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, install not proven"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Possible configuration issue allowing malware download"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Possible configuration issue allowing malware download"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:33981",
+  "file": "mapped_chunk16.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "EXPLOIT-KIT Nuclear exploit kit flash file download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Exploit kit activity detected, host likely compromised"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Flash vulnerability possibly present"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Flash vulnerability possibly present"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:33983",
+  "file": "mapped_chunk16.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "EXPLOIT-KIT Nuclear exploit kit obfuscated file download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, infection not proven"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Adobe Reader vulnerability possibly exploited"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Obfuscated file download not detected"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Adobe Reader vulnerability possibly exploited"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Obfuscated file download not detected"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:34332",
+  "file": "mapped_chunk16.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "EXPLOIT-KIT Fiesta exploit kit Oracle Java exploit download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Java exploit download detected, infection not proven"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Java vulnerability possibly exploited"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Java vulnerability possibly exploited"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:34334",
+  "file": "mapped_chunk16.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "EXPLOIT-KIT Fiesta exploit kit Adobe Reader exploit download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Adobe Reader exploit download detected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to Adobe Reader exploit"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to Adobe Reader exploit"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:34720",
+  "file": "mapped_chunk16.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "EXPLOIT-KIT Angler exploit kit exploit download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Angler exploit kit download detected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to exploit"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to exploit"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:37416",
+  "file": "mapped_chunk16.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "MALWARE-BACKDOOR Adzok RAT download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Adzok RAT download detected, host likely compromised"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host may have unpatched vulnerabilities"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host may have unpatched vulnerabilities"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:37417",
+  "file": "mapped_chunk16.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "MALWARE-BACKDOOR Adzok RAT server file download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, host likely infected"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malware communication not blocked"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malware communication not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:37421",
+  "file": "mapped_chunk16.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "MALWARE-BACKDOOR Adzok RAT download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Adzok RAT download detected, host likely compromised"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host may have unpatched vulnerabilities"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host may have unpatched vulnerabilities"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:37422",
+  "file": "mapped_chunk16.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "MALWARE-BACKDOOR Adzok RAT server file download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, host likely infected"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malware communication not blocked"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malware communication not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:38629",
+  "file": "mapped_chunk16.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "FILE-FLASH Angler exploit kit Adobe Flash SWF exploit download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malicious Flash file download detected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Exploit reached a vulnerable service"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Exploit reached a vulnerable service"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:38630",
+  "file": "mapped_chunk16.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "FILE-FLASH Angler exploit kit Adobe Flash SWF exploit download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malicious Flash file download detected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Exploit reached a vulnerable service"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Exploit reached a vulnerable service"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:38631",
+  "file": "mapped_chunk16.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "FILE-FLASH Angler exploit kit Adobe Flash SWF exploit download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malicious Flash file download detected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Exploit reached a vulnerable service"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Exploit reached a vulnerable service"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:38632",
+  "file": "mapped_chunk16.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "FILE-FLASH Angler exploit kit Adobe Flash SWF exploit download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Exploit download detected, but not confirmed execution"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Vulnerability in Adobe Flash possibly exploited"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Vulnerability in Adobe Flash possibly exploited"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:38633",
+  "file": "mapped_chunk16.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "FILE-FLASH Nuclear exploit kit Adobe Flash SWF exploit download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malicious Flash file download detected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Exploit reached a vulnerable service"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Exploit reached a vulnerable service"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:38634",
+  "file": "mapped_chunk16.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "FILE-FLASH Nuclear exploit kit Adobe Flash SWF exploit download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malicious Flash file download detected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Exploit reached a vulnerable service"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Exploit reached a vulnerable service"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:38635",
+  "file": "mapped_chunk16.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "FILE-FLASH Nuclear exploit kit Adobe Flash SWF exploit download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malicious Flash file download detected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Exploit reached a vulnerable service"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Exploit reached a vulnerable service"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:38636",
+  "file": "mapped_chunk16.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "FILE-FLASH Nuclear exploit kit Adobe Flash SWF exploit download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malicious Flash file download detected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Exploit reached a vulnerable service"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Exploit reached a vulnerable service"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:39974",
+  "file": "mapped_chunk17.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "MALWARE-OTHER Andr.Trojan.KungFu variant download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, install not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malware not blocked by filtering"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malware not blocked by filtering"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:39975",
+  "file": "mapped_chunk17.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "MALWARE-OTHER Andr.Trojan.KungFu variant download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, install not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malware not blocked by filtering"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malware not blocked by filtering"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:43684",
+  "file": "mapped_chunk17.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "MALWARE-OTHER Win.Trojan.Nemucod variant file download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, install not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:44078",
+  "file": "mapped_chunk17.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "MALWARE-OTHER Win.Trojan.Nemucod file download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, install not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malware file not filtered"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malware file not filtered"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:46986",
+  "file": "mapped_chunk18.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "MALWARE-OTHER Win.Ransomware.Annabelle file download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Ransomware download detected, infection not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Ransomware file not blocked"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Ransomware file not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:46987",
+  "file": "mapped_chunk18.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "MALWARE-OTHER Win.Ransomware.Annabelle file download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Ransomware download detected, infection not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Ransomware file not blocked"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Ransomware file not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:46988",
+  "file": "mapped_chunk18.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "MALWARE-OTHER Win.Ransomware.MBRLock file download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Ransomware download detected, infection not proven"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to MBR ransomware"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to MBR ransomware"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:46989",
+  "file": "mapped_chunk18.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "MALWARE-OTHER Win.Ransomware.MBRLock file download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Ransomware download detected, infection not proven"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to MBR ransomware"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to MBR ransomware"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:47844",
+  "file": "mapped_chunk18.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "MALWARE-OTHER Win.Downloader.DDECmdExec variant download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, installation not proven"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Potential vulnerability allowing DDECmdExec execution"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Potential vulnerability allowing DDECmdExec execution"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:47845",
+  "file": "mapped_chunk18.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "MALWARE-OTHER Win.Downloader.DDECmdExec variant download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, installation not proven"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Potential vulnerability allowing DDECmdExec execution"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Potential vulnerability allowing DDECmdExec execution"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:47846",
+  "file": "mapped_chunk18.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "MALWARE-OTHER Win.Downloader.DDECmdExec variant download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, installation not proven"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Potential vulnerability allowing DDECmdExec execution"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Potential vulnerability allowing DDECmdExec execution"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:47847",
+  "file": "mapped_chunk18.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "MALWARE-OTHER Win.Downloader.DDECmdExec variant download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, installation not proven"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Potential vulnerability allowing DDECmdExec execution"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Potential vulnerability allowing DDECmdExec execution"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:47848",
+  "file": "mapped_chunk18.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "MALWARE-OTHER Win.Downloader.DDECmdExec variant download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, installation not proven"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Potential vulnerability allowing DDECmdExec execution"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Potential vulnerability allowing DDECmdExec execution"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:47849",
+  "file": "mapped_chunk18.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "MALWARE-OTHER Win.Downloader.DDECmdExec variant download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, installation not proven"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Potential vulnerability allowing DDECmdExec execution"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Potential vulnerability allowing DDECmdExec execution"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:48569",
+  "file": "mapped_chunk18.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "MALWARE-TOOLS JexBoss webshell download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Webshell download attempt detected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Server likely vulnerable to exploit"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Server likely vulnerable to exploit"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:51118",
+  "file": "mapped_chunk18.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "MALWARE-OTHER Download of malicious PowerShell script",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malicious PowerShell script download detected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to exploitation"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to exploitation"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:51536",
+  "file": "mapped_chunk18.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "MALWARE-OTHER Unix.Trojan.Agent IoT backdoor download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "IoT backdoor download detected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Potential vulnerability in IoT device"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Potential vulnerability in IoT device"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:54187",
+  "file": "mapped_chunk18.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "MALWARE-OTHER Win.Ransomware.RagnarLocker initial download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Ransomware download detected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely compromised by exploit"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely compromised by exploit"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:54188",
+  "file": "mapped_chunk18.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "MALWARE-OTHER Win.Ransomware.RagnarLocker initial download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Ransomware download detected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely compromised by exploit"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely compromised by exploit"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:56284",
+  "file": "mapped_chunk19.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "MALWARE-OTHER Win.Trojan.Crat malicious executable download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malicious executable download detected"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Possible configuration issue allowing malware download"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Possible configuration issue allowing malware download"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:300203",
+  "file": "mapped_chunk20.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "MALWARE-OTHER Win.Trojan.Mimikatz binary download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Mimikatz binary download detected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "System likely vulnerable to credential theft"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "System likely vulnerable to credential theft"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:300204",
+  "file": "mapped_chunk20.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "MALWARE-OTHER Win.Ransomware.AvosLocker ransomware binary download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Ransomware binary download detected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to exploit"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to exploit"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:300370",
+  "file": "mapped_chunk20.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "MALWARE-OTHER Win.Malware.LightNeuron mail transfer agent download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, install not proven"
+   },
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Malware using network to transfer"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Malware using network to transfer"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:300371",
+  "file": "mapped_chunk20.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "MALWARE-OTHER Win.Malware.LightNeuron mail transfer agent download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, install not proven"
+   },
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Malware using network to transfer"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Malware using network to transfer"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:300398",
+  "file": "mapped_chunk20.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "MALWARE-OTHER Win.Trojan.Turla Crutch backdoor download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Backdoor download detected from an infected host"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to Turla Crutch"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to Turla Crutch"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:300556",
+  "file": "mapped_chunk20.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "MALWARE-OTHER Revoked.CRT.HookSignTool maliciously signed driver download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Maliciously signed driver downloaded"
+   },
+   {
+    "control": "A.8.24",
+    "score": 0.5,
+    "reason": "Revoked certificate used for signing"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.24",
+    "score": 0.5,
+    "reason": "Revoked certificate used for signing"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:300557",
+  "file": "mapped_chunk20.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "MALWARE-OTHER Revoked.CRT.HookSignTool maliciously signed driver download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Maliciously signed driver downloaded"
+   },
+   {
+    "control": "A.8.24",
+    "score": 0.5,
+    "reason": "Revoked certificate used for signing"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.24",
+    "score": 0.5,
+    "reason": "Revoked certificate used for signing"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:300558",
+  "file": "mapped_chunk20.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "MALWARE-OTHER Revoked.CRT.HookSignTool maliciously signed driver download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Maliciously signed driver downloaded"
+   },
+   {
+    "control": "A.8.24",
+    "score": 0.5,
+    "reason": "Revoked certificate used for signing"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.24",
+    "score": 0.5,
+    "reason": "Revoked certificate used for signing"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:300559",
+  "file": "mapped_chunk20.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "MALWARE-OTHER Revoked.CRT.HookSignTool maliciously signed driver download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Maliciously signed driver downloaded"
+   },
+   {
+    "control": "A.8.24",
+    "score": 0.5,
+    "reason": "Revoked certificate used for signing"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.24",
+    "score": 0.5,
+    "reason": "Revoked certificate used for signing"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:300560",
+  "file": "mapped_chunk20.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "MALWARE-OTHER Revoked.CRT.HookSignTool maliciously signed driver download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Maliciously signed driver downloaded"
+   },
+   {
+    "control": "A.8.24",
+    "score": 0.5,
+    "reason": "Revoked certificate used for signing"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.24",
+    "score": 0.5,
+    "reason": "Revoked certificate used for signing"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:300561",
+  "file": "mapped_chunk20.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "MALWARE-OTHER Revoked.CRT.HookSignTool maliciously signed driver download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Maliciously signed driver downloaded"
+   },
+   {
+    "control": "A.8.24",
+    "score": 0.5,
+    "reason": "Revoked certificate used for signing"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.24",
+    "score": 0.5,
+    "reason": "Revoked certificate used for signing"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:300562",
+  "file": "mapped_chunk20.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "MALWARE-OTHER Revoked.CRT.HookSignTool maliciously signed driver download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Maliciously signed driver downloaded"
+   },
+   {
+    "control": "A.8.24",
+    "score": 0.5,
+    "reason": "Revoked certificate used for signing"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.24",
+    "score": 0.5,
+    "reason": "Revoked certificate used for signing"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:300563",
+  "file": "mapped_chunk20.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "MALWARE-OTHER Revoked.CRT.HookSignTool maliciously signed driver download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Maliciously signed driver downloaded"
+   },
+   {
+    "control": "A.8.24",
+    "score": 0.5,
+    "reason": "Revoked certificate used for signing"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.24",
+    "score": 0.5,
+    "reason": "Revoked certificate used for signing"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:300564",
+  "file": "mapped_chunk20.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "MALWARE-OTHER Revoked.CRT.HookSignTool maliciously signed driver download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Maliciously signed driver downloaded"
+   },
+   {
+    "control": "A.8.24",
+    "score": 0.5,
+    "reason": "Revoked certificate used for signing"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.24",
+    "score": 0.5,
+    "reason": "Revoked certificate used for signing"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:300565",
+  "file": "mapped_chunk20.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "MALWARE-OTHER Revoked.CRT.HookSignTool maliciously signed driver download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Maliciously signed driver downloaded"
+   },
+   {
+    "control": "A.8.24",
+    "score": 0.5,
+    "reason": "Revoked certificate used for signing"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.24",
+    "score": 0.5,
+    "reason": "Revoked certificate used for signing"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:300566",
+  "file": "mapped_chunk20.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "MALWARE-OTHER Revoked.CRT.HookSignTool maliciously signed driver download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Maliciously signed driver downloaded"
+   },
+   {
+    "control": "A.8.24",
+    "score": 0.5,
+    "reason": "Revoked certificate used for signing"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.24",
+    "score": 0.5,
+    "reason": "Revoked certificate used for signing"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:300567",
+  "file": "mapped_chunk20.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "MALWARE-OTHER Revoked.CRT.HookSignTool maliciously signed driver download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Maliciously signed driver downloaded"
+   },
+   {
+    "control": "A.8.24",
+    "score": 0.5,
+    "reason": "Revoked certificate used for signing"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.24",
+    "score": 0.5,
+    "reason": "Revoked certificate used for signing"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:300568",
+  "file": "mapped_chunk20.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "MALWARE-OTHER Revoked.CRT.HookSignTool maliciously signed driver download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Maliciously signed driver downloaded"
+   },
+   {
+    "control": "A.8.24",
+    "score": 0.5,
+    "reason": "Revoked certificate used for signing"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.24",
+    "score": 0.5,
+    "reason": "Revoked certificate used for signing"
+   }
+  ]
+ },
+ {
+  "rule": "snort:3:38244",
+  "file": "mapped_chunk20.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "EXPLOIT-KIT Angler exploit kit Flash exploit file download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Flash exploit download detected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to Flash exploit"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to Flash exploit"
+   }
+  ]
+ },
+ {
+  "rule": "snort:3:38245",
+  "file": "mapped_chunk20.json",
+  "problem": "6: malware delivered scored 0",
+  "msg": "EXPLOIT-KIT Angler exploit kit Flash exploit file download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Flash exploit download detected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to Flash exploit"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to Flash exploit"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:36202",
+  "file": "mapped_chunk16.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Trojan.Yakes variant dropper",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware dropper detected, infection not proven"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Host may have unpatched vulnerabilities"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Host may have unpatched vulnerabilities"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:38525",
+  "file": "mapped_chunk16.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-OTHER Win.Trojan.Troll dropper document file detected",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware dropper detected, infection not proven"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Possible configuration issue allowing malware"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Possible configuration issue allowing malware"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:38526",
+  "file": "mapped_chunk16.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-OTHER Win.Trojan.Troll dropper document file detected",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware dropper detected, infection not proven"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Possible configuration issue allowing malware"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Possible configuration issue allowing malware"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:39856",
+  "file": "mapped_chunk17.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Trojan.Sharik variant executable download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, install not proven"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to exploit"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to exploit"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:39857",
+  "file": "mapped_chunk17.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Trojan.Sharik variant executable download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, install not proven"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to exploit"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to exploit"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:40611",
+  "file": "mapped_chunk17.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Trojan.Zeus variant download attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, install not proven"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to Zeus"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to Zeus"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:41290",
+  "file": "mapped_chunk17.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "INDICATOR-SHELLCODE Windows x86 download execute",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Shellcode download attempt, execution not proven"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Service vulnerability possibly exploited"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Exploit attempt; success not shown"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Service vulnerability possibly exploited"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:41477",
+  "file": "mapped_chunk17.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Trojan.Vibrio file download - 4g3vg334",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, install not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malware file not filtered"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malware file not filtered"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:41658",
+  "file": "mapped_chunk17.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-OTHER Win.Trojan.MagicHound dropper document file detected",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware dropper detected, infection not proven"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Possible configuration weakness allowing malware"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Possible configuration weakness allowing malware"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:41659",
+  "file": "mapped_chunk17.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-OTHER Win.Trojan.MagicHound dropper document file detected",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware dropper detected, infection not proven"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Possible configuration weakness allowing malware"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Possible configuration weakness allowing malware"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:42098",
+  "file": "mapped_chunk17.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Trojan.Winpud encoded payload download attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, install not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Encrypted payload not detected by filters"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Encrypted payload not detected by filters"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:42099",
+  "file": "mapped_chunk17.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Trojan.Winpud encoded payload download attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, install not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Encrypted payload not detected by filters"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Encrypted payload not detected by filters"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:42242",
+  "file": "mapped_chunk17.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Downloader.Dimnie file download attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, install not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:43292",
+  "file": "mapped_chunk17.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Andr.Adware.Judy malicious dex file download attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, install not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:43293",
+  "file": "mapped_chunk17.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Andr.Adware.Judy malicious java file download attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, install not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:43603",
+  "file": "mapped_chunk17.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "FILE-OTHER Schneider Electric ClearSCADA malicious OPF file",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malicious file attempt, crash not proven"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Vulnerable configuration or software version"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Exploit attempt; success not shown"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Vulnerable configuration or software version"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:44610",
+  "file": "mapped_chunk17.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Trojan.Locky dropper variant outbound request detected",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Dropper making outbound request, infection not proven"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to Locky infection"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to Locky infection"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:44611",
+  "file": "mapped_chunk17.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Trojan.Locky dropper variant outbound request detected",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Dropper making outbound request, infection not proven"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to Locky infection"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to Locky infection"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:44760",
+  "file": "mapped_chunk17.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Trojan.Reyptson ransomware download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Ransomware download detected, install not proven"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to ransomware"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to ransomware"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:44761",
+  "file": "mapped_chunk17.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Trojan.Reyptson ransomware download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Ransomware download detected, install not proven"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to ransomware"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to ransomware"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:44769",
+  "file": "mapped_chunk17.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Trojan.Silence inbound download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, infection not proven"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to exploit"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to exploit"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:45208",
+  "file": "mapped_chunk17.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Trojan.VEye2 remote access tool download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, installation not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:45209",
+  "file": "mapped_chunk17.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Trojan.VEye2 remote access tool download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, installation not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:45251",
+  "file": "mapped_chunk17.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Ransomware.Spider variant download attempt detected",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, install not proven"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to exploit"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to exploit"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:45252",
+  "file": "mapped_chunk17.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Ransomware.Spider variant download attempt detected",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, install not proven"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to exploit"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to exploit"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:45551",
+  "file": "mapped_chunk17.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Trojan.Velso ransomware download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Ransomware download detected, infection not proven"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to exploit"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to exploit"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:46268",
+  "file": "mapped_chunk17.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Downloader.Agent variant payload download attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, install not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious payload not blocked"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious payload not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:46270",
+  "file": "mapped_chunk17.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Downloader.Agent variant payload download attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, install not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious payload not blocked"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious payload not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:46407",
+  "file": "mapped_chunk17.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Bitvote miner kernel driver payload download attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, install not proven"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to kernel-level exploit"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to kernel-level exploit"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:46436",
+  "file": "mapped_chunk17.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Vbs.Downloader.Agent inbound connection",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Inbound connection from a downloader, infection not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Potential malware delivery not blocked"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Potential malware delivery not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:46437",
+  "file": "mapped_chunk17.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Vbs.Downloader.Agent inbound connection",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Inbound connection from a downloader, infection not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Potential malware delivery not blocked"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Potential malware delivery not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:46438",
+  "file": "mapped_chunk17.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Vbs.Downloader.Agent inbound connection",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Inbound connection from a downloader, infection not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Potential malware delivery not blocked"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Potential malware delivery not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:46742",
+  "file": "mapped_chunk17.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Trojan.Dropper malicious script download attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malicious script download detected, infection not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious script not blocked"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious script not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:47086",
+  "file": "mapped_chunk18.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Trojan.TYPEFRAME malware download attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, installation not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:47087",
+  "file": "mapped_chunk18.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Trojan.TYPEFRAME malware download attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, installation not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:47088",
+  "file": "mapped_chunk18.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Trojan.TYPEFRAME malware download attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, installation not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:47089",
+  "file": "mapped_chunk18.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Trojan.TYPEFRAME malware download attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, installation not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:47090",
+  "file": "mapped_chunk18.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Trojan.TYPEFRAME malware download attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, installation not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:47147",
+  "file": "mapped_chunk18.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Trojan.Ursnif malicious file download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, infection not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file download not blocked"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file download not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:47148",
+  "file": "mapped_chunk18.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Trojan.Ursnif malicious file download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, infection not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file download not blocked"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file download not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:47866",
+  "file": "mapped_chunk18.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-OTHER Html.Dropper.Xbash variant obfuscated powershell invocation",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Xbash malware detected, infection not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Obfuscated PowerShell commands not blocked"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Obfuscated PowerShell commands not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:47935",
+  "file": "mapped_chunk18.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Trojan.MSDownloader variant download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, installation not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:47936",
+  "file": "mapped_chunk18.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Trojan.MSDownloader variant download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, installation not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:48191",
+  "file": "mapped_chunk18.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Linux.Malware.Torii variant malicious file download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, install not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file transfer not encrypted"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file transfer not encrypted"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:48792",
+  "file": "mapped_chunk18.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Vbs.Trojan.Agent inbound payload download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Payload download detected, infection not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Payload not blocked by encryption or filtering"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Payload not blocked by encryption or filtering"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:48803",
+  "file": "mapped_chunk18.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-OTHER samsam.exe file name detected",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Ransomware file detected, infection not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Ransomware file name not blocked"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Ransomware file name not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:48812",
+  "file": "mapped_chunk18.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-OTHER Ransomware SamSam variant detected",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Ransomware download detected, infection not proven"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to SamSam"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to SamSam"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:48813",
+  "file": "mapped_chunk18.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-OTHER Ransomware SamSam variant detected",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Ransomware download detected, infection not proven"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to SamSam"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to SamSam"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:48814",
+  "file": "mapped_chunk18.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-OTHER Ransomware SamSam variant detected",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Ransomware download detected, infection not proven"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to SamSam"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to SamSam"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:49034",
+  "file": "mapped_chunk18.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Trojan.Qakbot malicious executable download attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, installation not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:49035",
+  "file": "mapped_chunk18.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Trojan.Qakbot malicious executable download attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, installation not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:49068",
+  "file": "mapped_chunk18.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Doc.Dropper GandCrab ramsomware download attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, installation not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:49069",
+  "file": "mapped_chunk18.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Doc.Dropper GandCrab ramsomware download attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, installation not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:49071",
+  "file": "mapped_chunk18.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-OTHER Win.Ransomware.Anatova variant detected",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Ransomware download detected, infection not proven"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to ransomware"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to ransomware"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:49331",
+  "file": "mapped_chunk18.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Trojan.Arescrypt malicious ransomware download attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Ransomware download detected, install not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:49332",
+  "file": "mapped_chunk18.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Trojan.Arescrypt malicious ransomware download attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Ransomware download detected, install not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:49596",
+  "file": "mapped_chunk18.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Trojan.GlobeImposter malicious executable download attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, install not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:49597",
+  "file": "mapped_chunk18.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Trojan.GlobeImposter malicious executable download attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, install not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:49676",
+  "file": "mapped_chunk18.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Ransomware.Lockergoga binary download attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Ransomware download detected, install not proven"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to ransomware"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to ransomware"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:49677",
+  "file": "mapped_chunk18.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Ransomware.Lockergoga binary download attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Ransomware download detected, install not proven"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to ransomware"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to ransomware"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:49678",
+  "file": "mapped_chunk18.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Ransomware.Lockergoga binary download attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Ransomware download detected, install not proven"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to ransomware"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to ransomware"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:49679",
+  "file": "mapped_chunk18.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Ransomware.Lockergoga binary download attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Ransomware download detected, install not proven"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to ransomware"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to ransomware"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:49680",
+  "file": "mapped_chunk18.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Ransomware.Lockergoga binary download attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Ransomware download detected, install not proven"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to ransomware"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to ransomware"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:50050",
+  "file": "mapped_chunk18.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Trojan.Pirpi malicious executable download attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, installation not proven"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to exploit"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to exploit"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:50051",
+  "file": "mapped_chunk18.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Trojan.Pirpi malicious executable download attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, installation not proven"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to exploit"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to exploit"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:50052",
+  "file": "mapped_chunk18.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Trojan.Pirpi malicious executable download attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, installation not proven"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to exploit"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to exploit"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:50053",
+  "file": "mapped_chunk18.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Trojan.Pirpi malicious executable download attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, installation not proven"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to exploit"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to exploit"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:50058",
+  "file": "mapped_chunk18.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Trojan.Filensfer malicious executable download attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, install not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:50059",
+  "file": "mapped_chunk18.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Trojan.Filensfer malicious executable download attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, install not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:50425",
+  "file": "mapped_chunk18.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Trojan.Buran malicious Buran ransomware download attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, installation not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:50426",
+  "file": "mapped_chunk18.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Trojan.Buran malicious Buran ransomware download attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, install not proven"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to Buran ransomware"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to Buran ransomware"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:50635",
+  "file": "mapped_chunk18.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Ransomware.Matrix variant download attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Ransomware download detected, installation not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:50636",
+  "file": "mapped_chunk18.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Ransomware.Matrix variant download attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Ransomware download detected, installation not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:51634",
+  "file": "mapped_chunk18.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Trojan.Ordinypt malicious executable download attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, install not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:51635",
+  "file": "mapped_chunk18.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Trojan.Ordinypt malicious executable download attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, install not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:52661",
+  "file": "mapped_chunk18.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-OTHER Linux.Downloader.CoinMiner variant bash script dropper",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CoinMiner dropper detected, infection not proven"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Possible insecure configuration allowing script execution"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Possible insecure configuration allowing script execution"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:300588",
+  "file": "mapped_chunk20.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Trojan.Redline malicious file download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, install not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:300589",
+  "file": "mapped_chunk20.json",
+  "problem": "10: reason contradicted the score",
+  "msg": "MALWARE-CNC Win.Trojan.Gozi malicious file download",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, install not proven"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ]
+ },
+ {
+  "rule": "snort:112:4",
+  "file": "mapped_chunk20.json",
+  "problem": "11: rule missing (only physical control returned)",
+  "msg": "attempted ARP cache overwrite attack",
+  "before": null,
+  "after": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "ARP cache overwrite attempt on LAN"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:38541",
+  "file": "mapped_chunk16.json",
+  "problem": "12: attack rule marked NA",
+  "msg": "INDICATOR-OBFUSCATION newline only separator evasion",
+  "before": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Obfuscation technique detected, no specific control violated"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Potential evasion attempt detected"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:38618",
+  "file": "mapped_chunk16.json",
+  "problem": "12: attack rule marked NA",
+  "msg": "INDICATOR-OBFUSCATION newline only separator evasion",
+  "before": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Obfuscation technique detected, no specific control violated"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Potential evasion attempt detected"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:38641",
+  "file": "mapped_chunk16.json",
+  "problem": "12: attack rule marked NA",
+  "msg": "INDICATOR-OBFUSCATION Invalid header line evasion attempt",
+  "before": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Packet decoder evasion attempt"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Potential evasion attempt detected"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:51034",
+  "file": "mapped_chunk18.json",
+  "problem": "12: attack rule marked NA",
+  "msg": "POLICY-OTHER IP option loose source routing attempt",
+  "before": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "IP options anomaly; no security meaning"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Source-routed packets reached the network"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:51036",
+  "file": "mapped_chunk18.json",
+  "problem": "12: attack rule marked NA",
+  "msg": "POLICY-OTHER IP option loose source routing attempt",
+  "before": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "IP options anomaly; no security meaning"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Source-routed packets reached the network"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:61199",
+  "file": "mapped_chunk19.json",
+  "problem": "12: attack rule marked NA",
+  "msg": "PROTOCOL-OTHER BGP EVPN MAC/IP Advertisement address length overflow attempt",
+  "before": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "BGP protocol anomaly detected"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "BGP overflow exploit attempt; success not shown"
+   },
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Attack traffic reached routing service"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:301051",
+  "file": "mapped_chunk20.json",
+  "problem": "12: attack rule marked NA",
+  "msg": "FILE-MULTIMEDIA Motion Spell GPAC ISOBMFF null pointer dereference attempt",
+  "before": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "File-type identification and malformed data"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Media file exploit attempt; success not shown"
+   },
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malicious file reached host"
+   }
+  ]
+ },
+ {
+  "rule": "snort:3:16343",
+  "file": "mapped_chunk20.json",
+  "problem": "12: attack rule marked NA",
+  "msg": "FILE-PDF PDF header obfuscation attempt",
+  "before": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "File type anomaly, no security control directly applicable"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Obfuscated PDF; possible malware delivery"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Suspicious file not filtered"
+   }
+  ]
+ },
+ {
+  "rule": "snort:3:31432",
+  "file": "mapped_chunk20.json",
+  "problem": "12: attack rule marked NA",
+  "msg": "PROTOCOL-OTHER TRUFFLEHUNTER SFVRT-1017 attack attempt",
+  "before": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "This rule is part of the TruffleHog project, which identifies sensitive data leaks. It does not directly map to ISO/IEC "
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware attack attempt; success not shown"
+   },
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Attack traffic reached network"
+   }
+  ]
+ },
+ {
+  "rule": "snort:125:7",
+  "file": "mapped_chunk20.json",
+  "problem": "13: encrypted session scored",
+  "msg": "FTP traffic encrypted",
+  "before": [
+   {
+    "control": "A.8.24",
+    "score": 0.5,
+    "reason": "FTP traffic encrypted, may bypass monitoring"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Encrypted session; content cannot be inspected"
+   }
+  ]
+ },
+ {
+  "rule": "snort:126:2",
+  "file": "mapped_chunk20.json",
+  "problem": "13: encrypted session scored",
+  "msg": "Telnet traffic encrypted",
+  "before": [
+   {
+    "control": "A.8.24",
+    "score": 0.5,
+    "reason": "Telnet traffic encrypted, typically indicating use of Telnet over SSL/TLS"
+   }
+  ],
+  "after": [
+   {
+    "control": null,
+    "score": "NA",
+    "reason": "Encrypted session; content cannot be inspected"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:38035",
+  "file": "mapped_chunk16.json",
+  "problem": "8: policy rule scored 0 / wrong controls",
+  "msg": "POLICY-OTHER PDF containing Launch key download detected",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "PDF with embedded Launch key downloaded"
+   },
+   {
+    "control": "A.8.12",
+    "score": 0.5,
+    "reason": "Potential data leakage via embedded content"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "PDF with auto-run action delivered"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Risky PDF not filtered"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:38036",
+  "file": "mapped_chunk16.json",
+  "problem": "8: policy rule scored 0 / wrong controls",
+  "msg": "POLICY-OTHER PDF containing Action key download detected",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "PDF with Action key downloaded, potential exploit"
+   },
+   {
+    "control": "A.8.12",
+    "score": 0.5,
+    "reason": "Sensitive data possibly leaked"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "PDF with auto-run action delivered"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Risky PDF not filtered"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:38042",
+  "file": "mapped_chunk16.json",
+  "problem": "8: policy rule scored 0 / wrong controls",
+  "msg": "POLICY-OTHER PDF containing Launch key download detected",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "PDF with embedded Launch key downloaded"
+   },
+   {
+    "control": "A.8.12",
+    "score": 0.5,
+    "reason": "Potential data leakage via embedded content"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "PDF with auto-run action delivered"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Risky PDF not filtered"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:38043",
+  "file": "mapped_chunk16.json",
+  "problem": "8: policy rule scored 0 / wrong controls",
+  "msg": "POLICY-OTHER PDF containing Action key download detected",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "PDF with Action key downloaded, potential exploit"
+   },
+   {
+    "control": "A.8.12",
+    "score": 0.5,
+    "reason": "Sensitive data possibly leaked"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "PDF with auto-run action delivered"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Risky PDF not filtered"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:44678",
+  "file": "mapped_chunk17.json",
+  "problem": "8: policy rule scored 0 / wrong controls",
+  "msg": "POLICY-OTHER NetSupport Manager RAT outbound connection detected",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "RAT outbound connection detected from infected host"
+   },
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "RAT traffic on network"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.5.10",
+    "score": 0.5,
+    "reason": "Remote admin tool in use; check it is approved"
+   },
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Remote management traffic on network"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:45266",
+  "file": "mapped_chunk17.json",
+  "problem": "8: policy rule scored 0 / wrong controls",
+  "msg": "POLICY-OTHER CoinHive Miner client detected",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CoinHive miner detected on host"
+   },
+   {
+    "control": "A.5.10",
+    "score": 0.5,
+    "reason": "Unacceptable use of resources"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Browser crypto-miner running"
+   },
+   {
+    "control": "A.5.10",
+    "score": 0.5,
+    "reason": "Unapproved use of computing resources"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:45268",
+  "file": "mapped_chunk17.json",
+  "problem": "8: policy rule scored 0 / wrong controls",
+  "msg": "POLICY-OTHER CoinHive Miner client detected",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CoinHive miner detected, host potentially compromised"
+   },
+   {
+    "control": "A.5.10",
+    "score": 0.5,
+    "reason": "Unacceptable use of resources"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Browser crypto-miner running"
+   },
+   {
+    "control": "A.5.10",
+    "score": 0.5,
+    "reason": "Unapproved use of computing resources"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:40278",
+  "file": "mapped_chunk17.json",
+  "problem": "2: same message, different answer",
+  "msg": "INDICATOR-SHELLCODE x86 OS agnostic dword additive feedback decoder",
+  "before": [
+   {
+    "control": "A.8.28",
+    "score": 0.5,
+    "reason": "Shellcode detected, potential exploit attempt"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Shellcode detected, potential compromise"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host may be vulnerable to exploitation"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:40279",
+  "file": "mapped_chunk17.json",
+  "problem": "2: same message, different answer",
+  "msg": "INDICATOR-SHELLCODE x86 OS agnostic dword additive feedback decoder",
+  "before": [
+   {
+    "control": "A.8.28",
+    "score": 0.5,
+    "reason": "Shellcode detected, potential exploit attempt"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Shellcode detected, potential compromise"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host may be vulnerable to exploitation"
+   }
+  ]
+ },
+ {
+  "rule": "snort:3:17775",
+  "file": "mapped_chunk20.json",
+  "problem": "2: same message, different answer",
+  "msg": "INDICATOR-SHELLCODE Shikata Ga Nai x86 polymorphic shellcode decoder detected",
+  "before": [
+   {
+    "control": "A.8.28",
+    "score": 0.5,
+    "reason": "Shellcode detected, exploit attempt visible"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host may be vulnerable to shellcode execution"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Shellcode detected, potential compromise"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to shellcode execution"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:41239",
+  "file": "mapped_chunk17.json",
+  "problem": "2: same message, different answer",
+  "msg": "INDICATOR-SHELLCODE BSD x86 reverse connect shell",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Reverse shell attempt detected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host may be vulnerable to shellcode execution"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.28",
+    "score": 0.5,
+    "reason": "Shellcode detected, attempt to establish reverse shell"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host may be vulnerable to shellcode execution"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:38024",
+  "file": "mapped_chunk16.json",
+  "problem": "2: same message, different answer",
+  "msg": "FILE-FLASH Adobe Flash file with large DefineBinaryData tag",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Heap overflow exploit attempt detected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Vulnerable Flash version in use"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.28",
+    "score": 0.5,
+    "reason": "Large DefineBinaryData tag may indicate exploit attempt"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Potential vulnerability in Flash file"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:38025",
+  "file": "mapped_chunk16.json",
+  "problem": "2: same message, different answer",
+  "msg": "FILE-FLASH Adobe Flash file with large DefineBinaryData tag",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Heap overflow exploit attempt detected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Vulnerable Flash version in use"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.28",
+    "score": 0.5,
+    "reason": "Large DefineBinaryData tag may indicate exploit attempt"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Potential vulnerability in Flash file"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:62673",
+  "file": "mapped_chunk19.json",
+  "problem": "2: same message, different answer",
+  "msg": "MALWARE-BACKDOOR Php.Webshell.Agent outbound connection attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Webshell activity detected from an infected host"
+   },
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Webshell accessible from the network"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Webshell outbound connection detected"
+   },
+   {
+    "control": "A.8.28",
+    "score": 0.5,
+    "reason": "Webshell code suggests insecure web app"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:65274",
+  "file": "mapped_chunk20.json",
+  "problem": "2: same message, different answer",
+  "msg": "MALWARE-BACKDOOR Php.Webshell.Agent outbound connection attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Webshell outbound connection detected"
+   },
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Webshell accessible from network"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Webshell outbound connection detected"
+   },
+   {
+    "control": "A.8.28",
+    "score": 0.5,
+    "reason": "Webshell code suggests insecure web app"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:58348",
+  "file": "mapped_extra.json",
+  "problem": "2: same message, different answer",
+  "msg": "MALWARE-OTHER Php.Webshell.Generic upload attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Webshell upload attempt detected"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Web server configuration may allow unauthorized uploads"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.28",
+    "score": 0.5,
+    "reason": "Webshell upload attempt to web app"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Web app may be vulnerable to code execution"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:58349",
+  "file": "mapped_extra.json",
+  "problem": "2: same message, different answer",
+  "msg": "MALWARE-OTHER Php.Webshell.Generic upload attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Webshell upload attempt detected"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Webshell could exploit server configuration"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.28",
+    "score": 0.5,
+    "reason": "Webshell upload attempt to web app"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Web app may be vulnerable to code execution"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:58351",
+  "file": "mapped_extra.json",
+  "problem": "2: same message, different answer",
+  "msg": "MALWARE-OTHER Php.Webshell.Generic upload attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Webshell upload attempt detected"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Web server configuration may allow unauthorized uploads"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.28",
+    "score": 0.5,
+    "reason": "Webshell upload attempt to web app"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Web app may be vulnerable to code execution"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:49954",
+  "file": "mapped_chunk18.json",
+  "problem": "2: same message, different answer",
+  "msg": "MALWARE-CNC Js.Trojan.Agent JS Sniffer compromised website",
+  "before": [
+   {
+    "control": "A.8.28",
+    "score": 0.5,
+    "reason": "JS Sniffer code detected on a webpage"
+   },
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Compromised website accessible from the network"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Compromised website serving JS Sniffer"
+   },
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Sensitive data theft attempt"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:49955",
+  "file": "mapped_chunk18.json",
+  "problem": "2: same message, different answer",
+  "msg": "MALWARE-CNC Js.Trojan.Agent JS Sniffer compromised website",
+  "before": [
+   {
+    "control": "A.8.28",
+    "score": 0.5,
+    "reason": "JS Sniffer code detected on a webpage"
+   },
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Compromised website accessible from the network"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Compromised website serving JS Sniffer"
+   },
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Sensitive data theft attempt"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:49957",
+  "file": "mapped_chunk18.json",
+  "problem": "2: same message, different answer",
+  "msg": "MALWARE-CNC Js.Trojan.Agent JS Sniffer compromised website",
+  "before": [
+   {
+    "control": "A.8.28",
+    "score": 0.5,
+    "reason": "JS Sniffer code detected on a webpage"
+   },
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Compromised website accessible from the network"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Compromised website serving JS Sniffer"
+   },
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Sensitive data theft attempt"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:54294",
+  "file": "mapped_chunk19.json",
+  "problem": "2: same message, different answer",
+  "msg": "MALWARE-CNC Win.Trojan.AZORult variant payload download attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware download attempt detected"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Configuration may allow such downloads"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Payload download attempt from infected host"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to AZORult"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:54295",
+  "file": "mapped_chunk19.json",
+  "problem": "2: same message, different answer",
+  "msg": "MALWARE-CNC Win.Trojan.AZORult variant payload download attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware download attempt detected"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Configuration may allow such downloads"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Payload download attempt from infected host"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to AZORult"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:50062",
+  "file": "mapped_chunk18.json",
+  "problem": "2: same message, different answer",
+  "msg": "MALWARE-CNC Win.Trojan.Filensfer malicious executable download attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware download detected, installation not confirmed"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not blocked"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:50063",
+  "file": "mapped_chunk18.json",
+  "problem": "2: same message, different answer",
+  "msg": "MALWARE-CNC Win.Trojan.Filensfer malicious executable download attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware download detected, installation not confirmed"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not blocked"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "CnC-linked malware traffic: host likely infected"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not filtered"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:50215",
+  "file": "mapped_chunk18.json",
+  "problem": "2: same message, different answer",
+  "msg": "MALWARE-CNC Win.Trojan.Reaver malicious executable download attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware download detected, installation not confirmed"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Possible configuration issue allowing malware downloads"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, installation not confirmed"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:50217",
+  "file": "mapped_chunk18.json",
+  "problem": "2: same message, different answer",
+  "msg": "MALWARE-CNC Win.Trojan.Reaver malicious executable download attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware download detected, installation not confirmed"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Possible configuration issue allowing malware downloads"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malware download detected, installation not confirmed"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Malicious file not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:57919",
+  "file": "mapped_chunk19.json",
+  "problem": "2: same message, different answer",
+  "msg": "MALWARE-CNC Osx.Trojan.Shlayer second stage download attempt",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Second stage malware download detected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely compromised, missing patches"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Second stage malware download detected"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely compromised, missing patches"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:52563",
+  "file": "mapped_chunk18.json",
+  "problem": "14: compromise shown but no 0",
+  "msg": "MALWARE-CNC Unix.Trojan.Mirai variant outbound Yachtcontrol webserver unauthenticated remote code execution attempt",
+  "before": [
+   {
+    "control": "A.8.28",
+    "score": 0.5,
+    "reason": "Mirai variant attempting code execution"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Web server vulnerability possibly exploited"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Local host spreading Mirai: infected"
+   },
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Attack traffic leaving the network"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:52564",
+  "file": "mapped_chunk18.json",
+  "problem": "14: compromise shown but no 0",
+  "msg": "MALWARE-CNC Unix.Trojan.Mirai variant outbound Yachtcontrol webserver unauthenticated remote code execution attempt",
+  "before": [
+   {
+    "control": "A.8.28",
+    "score": 0.5,
+    "reason": "Mirai variant attempting code execution"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Web server vulnerability possibly exploited"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Local host spreading Mirai: infected"
+   },
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Attack traffic leaving the network"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:65248",
+  "file": "mapped_chunk20.json",
+  "problem": "14: compromise shown but no 0",
+  "msg": "MALWARE-CNC Win.Backdoor.BadIIS javascript injection",
+  "before": [
+   {
+    "control": "A.8.28",
+    "score": 0.5,
+    "reason": "Malicious JavaScript injection detected"
+   },
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Web server compromised, serving malicious content"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "IIS backdoor injecting script: server compromised"
+   },
+   {
+    "control": "A.8.28",
+    "score": 0.5,
+    "reason": "Web server serving injected code"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:39585",
+  "file": "mapped_chunk16.json",
+  "problem": "15: attack attempt scored 1",
+  "msg": "SERVER-WEBAPP Google Chromecast factory reset attempt",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "Attempt to reset device, not necessarily malicious"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Unauthenticated device reset attempt"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Device reachable without access control"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:43604",
+  "file": "mapped_chunk17.json",
+  "problem": "2: same message, different answer",
+  "msg": "FILE-OTHER Schneider Electric ClearSCADA malicious OPF file",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Malicious file detected, but not confirmed installed"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Vulnerable configuration or software version in use"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Exploit attempt; success not shown"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Vulnerable configuration or software version"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:47867",
+  "file": "mapped_chunk18.json",
+  "problem": "2: same message, different answer",
+  "msg": "MALWARE-OTHER Html.Dropper.Xbash variant obfuscated powershell invocation",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Xbash malware detected, potential infection"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Obfuscated PowerShell commands not detected"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.23",
+    "score": 0.5,
+    "reason": "Obfuscated PowerShell commands not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:48804",
+  "file": "mapped_chunk18.json",
+  "problem": "2: same message, different answer",
+  "msg": "MALWARE-OTHER Ransomware SamSam variant detected",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Ransomware detected, infection confirmed"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to SamSam"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to SamSam"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:48805",
+  "file": "mapped_chunk18.json",
+  "problem": "2: same message, different answer",
+  "msg": "MALWARE-OTHER Ransomware SamSam variant detected",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Ransomware detected, infection confirmed"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to SamSam"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to SamSam"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:48806",
+  "file": "mapped_chunk18.json",
+  "problem": "2: same message, different answer",
+  "msg": "MALWARE-OTHER Ransomware SamSam variant detected",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Ransomware detected, infection confirmed"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to SamSam"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to SamSam"
+   }
+  ]
+ },
+ {
+  "rule": "snort:1:49070",
+  "file": "mapped_chunk18.json",
+  "problem": "2: same message, different answer",
+  "msg": "MALWARE-OTHER Win.Ransomware.Anatova variant detected",
+  "before": [
+   {
+    "control": "A.8.7",
+    "score": 0,
+    "reason": "Ransomware download detected, infection not confirmed"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to exploit"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.7",
+    "score": 0.5,
+    "reason": "Malware delivered; infection not shown"
+   },
+   {
+    "control": "A.8.8",
+    "score": 0.5,
+    "reason": "Host likely vulnerable to ransomware"
+   }
+  ]
+ },
+ {
+  "rule": "suricata:1:2000536",
+  "file": "mapped_chunk01.json",
+  "problem": "16: network scan scored 1",
+  "msg": "ET SCAN NMAP -sO",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "Nmap OS detection scan attempt"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Network scan reached hosts; not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "suricata:1:2000540",
+  "file": "mapped_chunk01.json",
+  "problem": "16: network scan scored 1",
+  "msg": "ET SCAN NMAP -sA (2)",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "Nmap ACK scan detected, no breach"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Network scan reached hosts; not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "suricata:1:2000543",
+  "file": "mapped_chunk01.json",
+  "problem": "16: network scan scored 1",
+  "msg": "ET SCAN NMAP -f -sF",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "Nmap stealth scan detected"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Network scan reached hosts; not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "suricata:1:2000544",
+  "file": "mapped_chunk01.json",
+  "problem": "16: network scan scored 1",
+  "msg": "ET SCAN NMAP -f -sN",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "Nmap stealth scan detected"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Network scan reached hosts; not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "suricata:1:2009583",
+  "file": "mapped_chunk02.json",
+  "problem": "16: network scan scored 1",
+  "msg": "ET SCAN NMAP -sS window 3072",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "Nmap stealth scan detected"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Network scan reached hosts; not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "suricata:1:2018489",
+  "file": "mapped_chunk03.json",
+  "problem": "16: network scan scored 1",
+  "msg": "ET SCAN NMAP OS Detection Probe",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "Nmap OS detection scan attempt"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Network scan reached hosts; not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "suricata:1:2100471",
+  "file": "mapped_chunk12.json",
+  "problem": "16: network scan scored 1",
+  "msg": "GPL SCAN icmpenum v1.1.1",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "ICMP enumeration scan detected"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Network scan reached hosts; not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "suricata:1:2100478",
+  "file": "mapped_chunk12.json",
+  "problem": "16: network scan scored 1",
+  "msg": "GPL SCAN Broadscan Smurf Scanner",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "Broad ICMP ping scan detected"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Network scan reached hosts; not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "suricata:1:2100628",
+  "file": "mapped_chunk12.json",
+  "problem": "16: network scan scored 1",
+  "msg": "GPL SCAN nmap TCP",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "Nmap scan detected, no breach"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Network scan reached hosts; not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "suricata:1:2100629",
+  "file": "mapped_chunk12.json",
+  "problem": "16: network scan scored 1",
+  "msg": "GPL SCAN nmap fingerprint attempt",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "Nmap scan detected, no breach"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Network scan reached hosts; not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "suricata:1:2101228",
+  "file": "mapped_chunk12.json",
+  "problem": "16: network scan scored 1",
+  "msg": "GPL SCAN nmap XMAS",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "Nmap XMAS scan detected"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Network scan reached hosts; not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "snort:116:401",
+  "file": "mapped_chunk20.json",
+  "problem": "16: network scan scored 1",
+  "msg": "Nmap XMAS attack detected",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "Scan attempt, no breach confirmed"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Possible network misconfiguration allowing scans"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Network scan reached hosts; not blocked"
+   },
+   {
+    "control": "A.8.9",
+    "score": 0.5,
+    "reason": "Possible network misconfiguration allowing scans"
+   }
+  ]
+ },
+ {
+  "rule": "snort:116:435",
+  "file": "mapped_chunk20.json",
+  "problem": "16: network scan scored 1",
+  "msg": "ICMP icmpenum v1.1.1",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "ICMP scan attempt only"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Network scan reached hosts; not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "snort:116:440",
+  "file": "mapped_chunk20.json",
+  "problem": "16: network scan scored 1",
+  "msg": "broadscan smurf scanner",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "ICMP smurf attack detected"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Network scan reached hosts; not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "snort:122:1",
+  "file": "mapped_chunk20.json",
+  "problem": "16: network scan scored 1",
+  "msg": "TCP portscan",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "Port scan attempt only"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Network scan reached hosts; not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "snort:122:2",
+  "file": "mapped_chunk20.json",
+  "problem": "16: network scan scored 1",
+  "msg": "TCP decoy portscan",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "Decoy portscan detected, no actual connection"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Network scan reached hosts; not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "snort:122:5",
+  "file": "mapped_chunk20.json",
+  "problem": "16: network scan scored 1",
+  "msg": "TCP filtered portscan",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "Filtered portscan detected"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Network scan reached hosts; not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "snort:122:6",
+  "file": "mapped_chunk20.json",
+  "problem": "16: network scan scored 1",
+  "msg": "TCP filtered decoy portscan",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "Decoy portscan detected, no connection established"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Network scan reached hosts; not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "snort:122:9",
+  "file": "mapped_chunk20.json",
+  "problem": "16: network scan scored 1",
+  "msg": "IP protocol scan",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "IP protocol scan detected"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Network scan reached hosts; not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "snort:122:10",
+  "file": "mapped_chunk20.json",
+  "problem": "16: network scan scored 1",
+  "msg": "IP decoy protocol scan",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "Decoy scan attempt only"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Network scan reached hosts; not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "snort:122:11",
+  "file": "mapped_chunk20.json",
+  "problem": "16: network scan scored 1",
+  "msg": "IP protocol sweep",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "IP protocol scan attempt only"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Network scan reached hosts; not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "snort:122:12",
+  "file": "mapped_chunk20.json",
+  "problem": "16: network scan scored 1",
+  "msg": "IP distributed protocol scan",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "Scan of multiple protocols, no breach"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Network scan reached hosts; not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "snort:122:13",
+  "file": "mapped_chunk20.json",
+  "problem": "16: network scan scored 1",
+  "msg": "IP filtered protocol scan",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "Filtered protocol scan detected"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Network scan reached hosts; not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "snort:122:14",
+  "file": "mapped_chunk20.json",
+  "problem": "16: network scan scored 1",
+  "msg": "IP filtered decoy protocol scan",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "Decoy protocol scan detected, no actual breach"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Network scan reached hosts; not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "snort:122:16",
+  "file": "mapped_chunk20.json",
+  "problem": "16: network scan scored 1",
+  "msg": "IP filtered distributed protocol scan",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "Filtered scan attempt detected"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Network scan reached hosts; not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "snort:122:18",
+  "file": "mapped_chunk20.json",
+  "problem": "16: network scan scored 1",
+  "msg": "UDP decoy portscan",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "Decoy portscan attempt only"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Network scan reached hosts; not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "snort:122:19",
+  "file": "mapped_chunk20.json",
+  "problem": "16: network scan scored 1",
+  "msg": "UDP portsweep",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "UDP port scan attempt only"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Network scan reached hosts; not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "snort:122:20",
+  "file": "mapped_chunk20.json",
+  "problem": "16: network scan scored 1",
+  "msg": "UDP distributed portscan",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "UDP portscan detected, no successful connections"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Network scan reached hosts; not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "snort:122:22",
+  "file": "mapped_chunk20.json",
+  "problem": "16: network scan scored 1",
+  "msg": "UDP filtered decoy portscan",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "Decoy portscan detected, no actual connection"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Network scan reached hosts; not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "snort:122:25",
+  "file": "mapped_chunk20.json",
+  "problem": "16: network scan scored 1",
+  "msg": "ICMP sweep",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "ICMP sweep detected, no successful connections"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Network scan reached hosts; not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "snort:122:26",
+  "file": "mapped_chunk20.json",
+  "problem": "16: network scan scored 1",
+  "msg": "ICMP filtered sweep",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "ICMP filtered port sweep detected"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Network scan reached hosts; not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "snort:122:23",
+  "file": "mapped_top.json",
+  "problem": "16: network scan scored 1",
+  "msg": "UDP filtered portsweep",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "UDP portsweep attempt only"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Network scan reached hosts; not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "snort:122:3",
+  "file": "mapped_top.json",
+  "problem": "16: network scan scored 1",
+  "msg": "TCP portsweep",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "Port scan attempt only"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Network scan reached hosts; not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "snort:122:7",
+  "file": "mapped_top.json",
+  "problem": "16: network scan scored 1",
+  "msg": "TCP filtered portsweep",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "Filtered portsweep detected"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Network scan reached hosts; not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "snort:122:21",
+  "file": "mapped_top.json",
+  "problem": "16: network scan scored 1",
+  "msg": "UDP filtered portscan",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "UDP portscan detected, no connection established"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Network scan reached hosts; not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "suricata:1:2000538",
+  "file": "mapped_top.json",
+  "problem": "16: network scan scored 1",
+  "msg": "ET SCAN NMAP -sA (1)",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "Nmap ACK scan detected, no breach"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Network scan reached hosts; not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "suricata:1:2100469",
+  "file": "mapped_top.json",
+  "problem": "16: network scan scored 1",
+  "msg": "GPL SCAN PING NMAP",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "Nmap ping scan detected"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Network scan reached hosts; not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "snort:116:434",
+  "file": "mapped_top.json",
+  "problem": "16: network scan scored 1",
+  "msg": "ICMP ping Nmap",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "Nmap ping scan detected"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Network scan reached hosts; not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "snort:122:15",
+  "file": "mapped_top.json",
+  "problem": "16: network scan scored 1",
+  "msg": "IP filtered protocol sweep",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "Filtered protocol scan detected"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Network scan reached hosts; not blocked"
+   }
+  ]
+ },
+ {
+  "rule": "snort:122:17",
+  "file": "mapped_top.json",
+  "problem": "16: network scan scored 1",
+  "msg": "UDP portscan",
+  "before": [
+   {
+    "control": "A.8.20",
+    "score": 1,
+    "reason": "UDP portscan detected"
+   }
+  ],
+  "after": [
+   {
+    "control": "A.8.20",
+    "score": 0.5,
+    "reason": "Network scan reached hosts; not blocked"
+   }
+  ]
+ }
+]

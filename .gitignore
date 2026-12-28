@@ -39,6 +39,6 @@ RAGStream/iso_rule_controls.db.tmp
 RAGStream/kaggle_iso/*.json
 RAGStream/kaggle_iso/*.csv
 RAGStream/kaggle_iso/upload/
-RAGStream/kaggle_iso/results/
+# results/ is committed on purpose: backup of the Foundation-Sec mappings (control ids, scores, short reasons only)
 RAGStream/kaggle_iso/*.db
 RAGStream/kaggle_iso/results_backup_*/
