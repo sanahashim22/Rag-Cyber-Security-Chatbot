@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { api } from '../api/client'
 import type { AlertEntry, IsoByControl, IsoControlAlert, IsoResult, IsoScore } from '../api/types'
@@ -60,37 +60,63 @@ export function reasonRows(data: IsoResult): ReasonRow[] {
 
 const Badge = ({ s }: { s: IsoScore }) => <span className={`iso-badge iso-${scoreClass(s)}`}>{scoreText(s)}</span>
 
-function RuleLine({ g }: { g: RuleGroup }) {
+/** Status mark for a control's final score: tick followed, dash partial, cross not followed. */
+export const STATUS_MARK: Record<string, string> = { '1': '\u2713', '0.5': '\u2013', '0': '\u2717', NA: 'N/A' }
+const Mark = ({ s }: { s: IsoScore }) => (
+  <span className={`iso-mark iso-${scoreClass(s)}`} title={SCORE_LABEL[String(s)]}>{STATUS_MARK[String(s)]}</span>
+)
+
+/** The alerts behind one control (or the N/A alerts), shown when the eye is clicked. */
+function DetailBox({ rows, c }: { rows: ReasonRow[]; c?: IsoByControl }) {
   return (
-    <div className="iso-rule-line">
-      <Badge s={g.score} /> <span>{g.message}</span> <span className="iso-rule">{g.rule}</span>
-      {g.count > 1 && <span className="small-muted"> ×{g.count}</span>}
+    <div className="iso-detail">
+      {c && (
+        <div className="small-muted" style={{ marginBottom: 6 }}>
+          Followed (1): <b>{c.followed}</b> · Partially (0.5): <b>{c.partial}</b> · Not followed (0): <b>{c.not_followed}</b>
+          {' '}· {c.total} alert{c.total === 1 ? '' : 's'}. The same rule seen many times is shown once with a count.
+        </div>
+      )}
+      <table className="data-table iso-table iso-reasons">
+        <thead>
+          <tr>
+            <th>Alert</th>
+            <th>Rule</th>
+            <th className="num">Alerts</th>
+            <th className="num">Score</th>
+            <th>Score reason</th>
+            <th>Rule description</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r, i) => (
+            <tr key={i}>
+              <td className="iso-alert">{r.message}</td>
+              <td className="iso-rule">{r.rule}</td>
+              <td className="num">{r.count}</td>
+              <td className="num"><Badge s={r.score} /></td>
+              <td>{r.reason}</td>
+              <td className="iso-desc">{r.description || <span className="small-muted">No description in the rule database</span>}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   )
 }
 
-/** Short lists are shown in the cell; longer ones in a dropdown. */
-function AlertsCell({ c }: { c: IsoByControl }) {
-  const groups = groupByRule(c.alerts)
-  if (groups.length <= 3) return <>{groups.map((g) => <RuleLine key={`${g.rule}|${g.score}`} g={g} />)}</>
+function EyeButton({ open, onClick }: { open: boolean; onClick: () => void }) {
   return (
-    <details className="iso-dropdown">
-      <summary>
-        {c.total} alert{c.total === 1 ? '' : 's'} · {groups.length} rules
-      </summary>
-      <div className="iso-dropdown-list">
-        {groups.map((g) => <RuleLine key={`${g.rule}|${g.score}`} g={g} />)}
-      </div>
-    </details>
+    <button type="button" className={`iso-eye${open ? ' open' : ''}`} onClick={onClick}
+      title={open ? 'Hide alerts' : 'Show alerts, score reasons and rule descriptions'} aria-expanded={open}>
+      {'\u{1F441}'}
+    </button>
   )
 }
-
-const Count = ({ n, kind }: { n: number; kind: string }) =>
-  n ? <span className={`iso-count iso-${kind}`}>{n}</span> : <span className="small-muted">0</span>
 
 export function IsoCompliance({ entries, filename, scoreLabel }: { entries: AlertEntry[]; filename: string; scoreLabel: string }) {
   const [downloading, setDownloading] = useState(false)
   const [downloadError, setDownloadError] = useState<string | null>(null)
+  const [open, setOpen] = useState<Record<string, boolean>>({})
 
   const { data, error, isLoading } = useQuery({
     queryKey: ['iso-compliance', entries],
@@ -116,6 +142,14 @@ export function IsoCompliance({ entries, filename, scoreLabel }: { entries: Aler
   }
 
   const reasons = reasonRows(data)
+  const byControl = new Map<string, ReasonRow[]>()
+  for (const r of reasons) {
+    const list = byControl.get(r.control)
+    if (list) list.push(r)
+    else byControl.set(r.control, [r])
+  }
+  const naRows = byControl.get('N/A') ?? []
+  const toggle = (k: string) => setOpen((o) => ({ ...o, [k]: !o[k] }))
 
   return (
     <>
@@ -133,37 +167,57 @@ export function IsoCompliance({ entries, filename, scoreLabel }: { entries: Aler
       <p className="small-muted" style={{ margin: '8px 0 0' }}>
         Foundation-Sec has mapped <b>{data.rules_model}</b> of the{' '}
         {data.rules_total} rule{data.rules_total === 1 ? '' : 's'} in these alerts.
+        {' '}{STATUS_MARK['1']} followed · {STATUS_MARK['0.5']} partially followed · {STATUS_MARK['0']} not followed.
+        {' '}Click {'\u{1F441}'} to see a control's alerts, score reasons and rule descriptions.
       </p>
 
-      {data.by_control.length ? (
+      {data.by_control.length || naRows.length ? (
         <div className="table-scroll tall" style={{ marginTop: 12 }}>
-          <table className="data-table iso-table">
+          <table className="data-table iso-table iso-compact">
             <thead>
               <tr>
-                <th className="num">#</th>
                 <th>Control</th>
-                <th className="num">Followed (1)</th>
-                <th className="num">Partially (0.5)</th>
-                <th className="num">Not followed (0)</th>
-                <th>Alerts using this control</th>
+                <th className="center">Status</th>
                 <th className="num">Final score</th>
               </tr>
             </thead>
             <tbody>
-              {data.by_control.map((c, i) => (
-                <tr key={c.control}>
-                  <td className="num row-num">{i + 1}</td>
-                  <td className="iso-ctrl"><b>{c.control}</b><div className="small-muted">{c.name}</div></td>
-                  <td className="num"><Count n={c.followed} kind="ok" /></td>
-                  <td className="num"><Count n={c.partial} kind="partial" /></td>
-                  <td className="num"><Count n={c.not_followed} kind="fail" /></td>
-                  <td><AlertsCell c={c} /></td>
-                  <td className="num"><Badge s={c.final} /></td>
-                </tr>
+              {data.by_control.map((c) => (
+                <Fragment key={c.control}>
+                  <tr>
+                    <td className="iso-ctrl">
+                      <div className="iso-ctrl-cell">
+                        <div><b>{c.control}</b><div className="small-muted">{c.name}</div></div>
+                        <EyeButton open={!!open[c.control]} onClick={() => toggle(c.control)} />
+                      </div>
+                    </td>
+                    <td className="center"><Mark s={c.final} /></td>
+                    <td className="num"><Badge s={c.final} /></td>
+                  </tr>
+                  {open[c.control] && (
+                    <tr className="iso-detail-row"><td colSpan={3}><DetailBox rows={byControl.get(c.control) ?? []} c={c} /></td></tr>
+                  )}
+                </Fragment>
               ))}
+              {naRows.length > 0 && (
+                <>
+                  <tr>
+                    <td className="iso-ctrl">
+                      <div className="iso-ctrl-cell">
+                        <div><b>N/A</b><div className="small-muted">{data.na} alert{data.na === 1 ? '' : 's'} with no control (left out of the score)</div></div>
+                        <EyeButton open={!!open['N/A']} onClick={() => toggle('N/A')} />
+                      </div>
+                    </td>
+                    <td className="center"><Mark s="NA" /></td>
+                    <td className="num"><span className="small-muted">—</span></td>
+                  </tr>
+                  {open['N/A'] && (
+                    <tr className="iso-detail-row"><td colSpan={3}><DetailBox rows={naRows} /></td></tr>
+                  )}
+                </>
+              )}
               <tr className="iso-total">
-                <td />
-                <td colSpan={5}>
+                <td colSpan={2}>
                   {scoreLabel}{' '}
                   <span className="small-muted">
                     (average of {data.by_control.length} control final score{data.by_control.length === 1 ? '' : 's'})
@@ -177,39 +231,6 @@ export function IsoCompliance({ entries, filename, scoreLabel }: { entries: Aler
       ) : (
         <p className="small-muted">No scored controls — every alert is N/A or not mapped yet.</p>
       )}
-
-      <SectionLabel>Score reasons</SectionLabel>
-      <p className="small-muted" style={{ marginTop: 0 }}>
-        The reason for each score, per control and alert, and what the rule itself detects (from the rule's own documentation). The same rule seen many times is shown once with a count.
-      </p>
-      <div className="table-scroll tall" style={{ marginTop: 6 }}>
-        <table className="data-table iso-table iso-reasons">
-          <thead>
-            <tr>
-              <th>Control</th>
-              <th>Alert</th>
-              <th>Rule</th>
-              <th className="num">Alerts</th>
-              <th className="num">Score</th>
-              <th>Score reason</th>
-              <th>Rule description</th>
-            </tr>
-          </thead>
-          <tbody>
-            {reasons.map((r, i) => (
-              <tr key={i}>
-                <td className="iso-ctrl"><b>{r.control}</b>{r.name && <div className="small-muted">{r.name}</div>}</td>
-                <td className="iso-alert">{r.message}</td>
-                <td className="iso-rule">{r.rule}</td>
-                <td className="num">{r.count}</td>
-                <td className="num"><Badge s={r.score} /></td>
-                <td>{r.reason}</td>
-                <td className="iso-desc">{r.description || <span className="small-muted">No description in the rule database</span>}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
 
       <div style={{ marginTop: 10 }}>
         <button onClick={download} disabled={downloading}>

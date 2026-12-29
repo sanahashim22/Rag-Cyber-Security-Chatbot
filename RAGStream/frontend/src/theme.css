@@ -764,3 +764,12 @@ details.expander .expander-body > * + * { margin-top: 14px; }
 .iso-dropdown-list { max-height: 260px; overflow-y: auto; padding: 6px 10px; border: 1px solid var(--border-card); border-radius: 8px; background: rgba(255, 255, 255, 0.02); }
 .iso-reasons td { font-size: 13px; }
 .iso-desc { min-width: 320px; max-width: 520px; color: var(--text-muted); }
+.iso-compact { width: auto; min-width: 460px; }
+.iso-compact th.center, .iso-compact td.center { text-align: center; }
+.iso-ctrl-cell { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.iso-mark { display: inline-block; min-width: 30px; font-size: 18px; font-weight: 800; line-height: 1; padding: 3px 6px; border-radius: 6px; border: 1px solid; text-align: center; }
+.iso-mark.iso-na { font-size: 11px; padding: 4px 6px; }
+.iso-eye { background: transparent; border: 1px solid var(--border-card); border-radius: 6px; padding: 2px 7px; cursor: pointer; font-size: 15px; line-height: 1.2; opacity: 0.75; }
+.iso-eye:hover, .iso-eye.open { opacity: 1; border-color: var(--accent-blue); background: rgba(88, 166, 255, 0.1); }
+.iso-detail-row > td { padding: 4px 8px 12px !important; background: rgba(255, 255, 255, 0.015); }
+.iso-detail { max-height: 460px; overflow: auto; max-width: 1400px; padding: 8px 10px; border: 1px solid var(--border-card); border-radius: 8px; }

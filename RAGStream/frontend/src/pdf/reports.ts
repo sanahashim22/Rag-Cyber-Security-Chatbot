@@ -5,7 +5,7 @@
 import { jsPDF } from 'jspdf'
 import { autoTable, type CellHookData, type RowInput, type UserOptions } from 'jspdf-autotable'
 import type { ClassificationResult, CountedValue, IsoResult, IsoScore, TopSignaturesResult } from '../api/types'
-import { ISO_INTRO, ISO_METHOD, groupByRule, pctText, reasonRows, scoreText } from '../components/IsoCompliance'
+import { ISO_INTRO, ISO_METHOD, pctText, reasonRows, scoreText } from '../components/IsoCompliance'
 import { formatPKT } from '../components/Common'
 import { PRIORITY_WORD, buildSlices, colorFor, pct } from '../components/EventClassification'
 import { ENGINE_COLORS, ENGINE_LABEL, ruleId, time } from '../components/TopSignatures'
@@ -382,51 +382,65 @@ export function isoCompliancePdf(data: IsoResult, scoreLabel: string, filename: 
   doc.text(clean(`Foundation-Sec has mapped ${data.rules_model} of the ${data.rules_total} rules in these alerts`), M, y + 14)
   y += 19
 
-  // per-control table: every rule using the control is listed (no dropdown in a PDF), however long
-  const alertsText = (c: IsoResult['by_control'][number]) =>
-    groupByRule(c.alerts).map((r) => `[${scoreText(r.score)}] ${r.message} (${r.rule})${r.count > 1 ? ` x${r.count}` : ''}`).join('\n')
-  if (data.by_control.length) {
+  // compact per-control table: control | status mark | final score (the alert details follow below)
+  // ZapfDingbats '4' = tick, '8' = cross; partial is a dash
+  const DING: Record<string, string> = { ok: '4', fail: '8' }
+  const statusCell = (s: IsoScore) => DING[isoKey(s)] ?? (isoKey(s) === 'partial' ? '-' : 'N/A')
+  const reasons = reasonRows(data)
+  const naRows = reasons.filter((r) => r.control === 'N/A')
+  const summary: { label: string; final: IsoScore | null }[] = [
+    ...data.by_control.map((c) => ({ label: `${c.control}\n${c.name}`, final: c.final as IsoScore })),
+    ...(naRows.length ? [{ label: `N/A\n${data.na} alerts with no control (left out of the score)`, final: null }] : []),
+  ]
+  if (summary.length) {
     y = table(doc, {
       startY: y,
-      head: [['#', 'Control', 'Followed', 'Partially', 'Not followed', 'Alerts using this control', 'Final']],
-      body: data.by_control.map((c, i) => [i + 1, clean(`${c.control}\n${c.name}`), c.followed, c.partial, c.not_followed,
-        clean(alertsText(c)), scoreText(c.final)]),
-      foot: [['', { content: clean(`${scoreLabel} (average of ${data.by_control.length} control final scores)`), colSpan: 5 }, pctText(data.score)]],
+      head: [['Control', 'Status', 'Final score']],
+      body: summary.map((r) => [clean(r.label), r.final == null ? 'N/A' : statusCell(r.final), r.final == null ? '-' : scoreText(r.final)]),
+      foot: [[{ content: clean(`${scoreLabel} (average of ${data.by_control.length} control final scores)`), colSpan: 2 }, pctText(data.score)]],
       showFoot: 'lastPage',
-      styles: { fontSize: 7.2 },
-      columnStyles: {
-        0: { halign: 'right', cellWidth: 7 }, 1: { cellWidth: 34 }, 2: { halign: 'right', cellWidth: 15 },
-        3: { halign: 'right', cellWidth: 15 }, 4: { halign: 'right', cellWidth: 17 }, 6: { halign: 'center', cellWidth: 13 },
-      },
+      tableWidth: 120,
+      styles: { fontSize: 8 },
+      columnStyles: { 0: { fontStyle: 'bold' }, 1: { halign: 'center', cellWidth: 18 }, 2: { halign: 'center', cellWidth: 22 } },
       didParseCell: (d: CellHookData) => {
         if (d.section !== 'body') return
-        const c = data.by_control[d.row.index]
-        if (!c) return
-        if (d.column.index === 6) { d.cell.styles.textColor = ISO_COLORS[isoKey(c.final)]; d.cell.styles.fontStyle = 'bold' }
-        if (d.column.index === 1) d.cell.styles.fontStyle = 'bold'
+        const r = summary[d.row.index]
+        if (!r || r.final == null || d.column.index === 0) return
+        d.cell.styles.textColor = ISO_COLORS[isoKey(r.final)]
+        d.cell.styles.fontStyle = 'bold'
+        if (d.column.index === 1 && DING[isoKey(r.final)]) { d.cell.styles.font = 'zapfdingbats'; d.cell.styles.fontStyle = 'normal'; d.cell.styles.fontSize = 11 }
       },
-    }) + 6
+    }) + 3
+    y = paragraph(doc, y, 'Status: tick = followed (1), dash = partially followed (0.5), cross = not followed (0).') + 3
   } else {
     y = paragraph(doc, y, 'No scored controls - every alert is N/A or not mapped yet.')
   }
 
-  // score reasons
-  y = heading(doc, y, 'Score reasons')
-  const reasons = reasonRows(data)
-  y = table(doc, {
+  // details per control (in the app these sit behind the eye button; a PDF shows them all)
+  y = heading(doc, y, 'Alerts and score reasons per control')
+  const detail = (rows: typeof reasons) => table(doc, {
     startY: y,
-    head: [['Control', 'Alert', 'Rule', 'Alerts', 'Score', 'Score reason', 'Rule description']],
-    body: reasons.map((r) => [r.control, clean(r.message), r.rule, r.count, scoreText(r.score), clean(r.reason), clean(r.description || '-')]),
+    head: [['Alert', 'Rule', 'Alerts', 'Score', 'Score reason', 'Rule description']],
+    body: rows.map((r) => [clean(r.message), r.rule, r.count, scoreText(r.score), clean(r.reason), clean(r.description || '-')]),
     styles: { fontSize: 6.6 },
     columnStyles: {
-      0: { cellWidth: 14, fontStyle: 'bold' }, 1: { cellWidth: 38 }, 2: { cellWidth: 24 },
-      3: { halign: 'right', cellWidth: 11 }, 4: { halign: 'center', cellWidth: 11 }, 5: { cellWidth: 30 },
+      0: { cellWidth: 40 }, 1: { cellWidth: 25 }, 2: { halign: 'right', cellWidth: 11 },
+      3: { halign: 'center', cellWidth: 11 }, 4: { cellWidth: 34 },
     },
     didParseCell: (d: CellHookData) => {
-      if (d.section !== 'body' || d.column.index !== 4) return
-      const r = reasons[d.row.index]
+      if (d.section !== 'body' || d.column.index !== 3) return
+      const r = rows[d.row.index]
       if (r) { d.cell.styles.textColor = ISO_COLORS[isoKey(r.score)]; d.cell.styles.fontStyle = 'bold' }
     },
   }) + 5
+  for (const c of data.by_control) {
+    y = heading(doc, y, `${c.control} ${c.name} - final score ${scoreText(c.final)}`, 9.5)
+    y = paragraph(doc, y, `Followed (1): ${c.followed} · Partially (0.5): ${c.partial} · Not followed (0): ${c.not_followed} · ${c.total} alerts`) + 1
+    y = detail(reasons.filter((r) => r.control === c.control))
+  }
+  if (naRows.length) {
+    y = heading(doc, y, `N/A - ${data.na} alerts with no control (left out of the score)`, 9.5)
+    y = detail(naRows)
+  }
   finish(doc, title, filename)
 }
