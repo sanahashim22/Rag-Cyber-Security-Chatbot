@@ -183,7 +183,7 @@ def parse(text):
         out.append({'control': ctrl, 'score': s, 'reason': str(c.get('reason', ''))[:120]})
     if any(c['score'] == 'NA' for c in out) and len(out) > 1:   # NA plus real controls: keep the real ones
         out = [c for c in out if c['score'] != 'NA']
-    return out[:3] or None
+    return out or None   # keep every control the model gives - no limit
 
 _PROVEN = re.compile(r'MALWARE-CNC|\bCNC\b|\bC2\b|check-?in|beacon|successful|exfil|ET MALWARE|ET TROJAN|ET PHISHING', re.I)
 
