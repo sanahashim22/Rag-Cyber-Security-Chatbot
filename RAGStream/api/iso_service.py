@@ -6,9 +6,10 @@ rule relates to and their stored scores (iso_rule_controls.json, see
 iso_mapping.py), the alert's Following %, and the average over all alerts.
 Pure lookup + math, no LLM.
 
-Following % of an alert = mean of its controls' scores x 100, N/A excluded.
-Alerts whose controls are all N/A, or that have no mapping, are left out of
-the total (not counted as 0).
+Per control: how many alerts scored it 1 / 0.5 / 0; its final score is the
+score most of those alerts gave (a tie goes to the lower score). The device
+score = average of the controls' final scores x 100. N/A and not-mapped
+alerts are left out (not counted as 0).
 """
 
 from __future__ import annotations
@@ -82,7 +83,34 @@ def assess(entries: List[Dict[str, Any]]) -> Dict[str, Any]:
         })
 
     scored_rows = [r for r in rows if r["status"] == "scored"]
-    score = round(sum(r["following"] for r in scored_rows) / len(scored_rows), 1) if scored_rows else None
+    alert_score = round(sum(r["following"] for r in scored_rows) / len(scored_rows), 1) if scored_rows else None
+
+    # per control: how many alerts gave it 1 / 0.5 / 0, and a final score by majority
+    # (the score most alerts gave; a tie goes to the lower score - the cautious choice)
+    per_control: Dict[str, Dict[str, Any]] = {}
+    for r in rows:
+        for c in r["controls"]:
+            if not c["control"] or c["score"] == iso_mapping.NA:
+                continue
+            pc = per_control.setdefault(c["control"], {
+                "control": c["control"], "name": names.get(c["control"], ""),
+                "followed": 0, "partial": 0, "not_followed": 0, "_alerts": {}})
+            pc[{1: "followed", 0.5: "partial", 0: "not_followed"}[c["score"]]] += 1
+            # same rule + score + reason seen again -> one entry with a count (keeps the response small)
+            a = pc["_alerts"].setdefault((r["rule"], c["score"], c["reason"]), {
+                "message": r["message"], "rule": r["rule"], "score": c["score"], "reason": c["reason"], "count": 0})
+            a["count"] += 1
+    by_control = []
+    for pc in per_control.values():
+        counts = [(pc["not_followed"], 0), (pc["partial"], 0.5), (pc["followed"], 1)]
+        top = max(n for n, _ in counts)
+        pc["final"] = next(s for n, s in counts if n == top)   # lowest score among the most common
+        pc["total"] = pc["followed"] + pc["partial"] + pc["not_followed"]
+        pc["alerts"] = sorted(pc.pop("_alerts").values(), key=lambda a: (-a["count"], a["rule"]))
+        by_control.append(pc)
+    by_control.sort(key=lambda pc: (pc["final"], -pc["total"], pc["control"]))
+    # device score = average of the controls' final scores
+    score = round(100.0 * sum(pc["final"] for pc in by_control) / len(by_control), 1) if by_control else None
 
     def _list(counter: Counter) -> List[Dict[str, Any]]:
         return [{"control": c, "name": names.get(c, ""), "alerts": n}
@@ -95,6 +123,8 @@ def assess(entries: List[Dict[str, Any]]) -> Dict[str, Any]:
         "not_mapped": sum(r["status"] == "not_mapped" for r in rows),
         "score": score,
         "not_following": None if score is None else round(100.0 - score, 1),
+        "alert_score": alert_score,
+        "by_control": by_control,
         "failed_controls": _list(failed),
         "partial_controls": _list(partial),
         "rows": rows,

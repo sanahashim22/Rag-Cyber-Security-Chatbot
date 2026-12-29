@@ -5,7 +5,7 @@
 import { jsPDF } from 'jspdf'
 import { autoTable, type CellHookData, type RowInput, type UserOptions } from 'jspdf-autotable'
 import type { ClassificationResult, CountedValue, IsoResult, IsoScore, TopSignaturesResult } from '../api/types'
-import { ISO_INTRO, pctText, scoreText } from '../components/IsoCompliance'
+import { ISO_INTRO, ISO_METHOD, groupByRule, pctText, reasonRows, scoreText } from '../components/IsoCompliance'
 import { formatPKT } from '../components/Common'
 import { PRIORITY_WORD, buildSlices, colorFor, pct } from '../components/EventClassification'
 import { ENGINE_COLORS, ENGINE_LABEL, ruleId, time } from '../components/TopSignatures'
@@ -371,65 +371,67 @@ const isoKey = (s: IsoScore) => (s === 'NA' ? 'na' : s === 1 ? 'ok' : s === 0.5 
 export function isoCompliancePdf(data: IsoResult, scoreLabel: string, filename: string) {
   const title = 'ISO/IEC 27001:2022 Compliance'
   let { doc, y } = startReport(title, data.total)
-  y = paragraph(doc, y,
-    ISO_INTRO + ' ' +
-    'Score per control: 1 followed, 0.5 partially followed, 0 not followed, N/A not applicable. An alert\'s Following % is ' +
-    'the average of its scored controls; N/A and not-mapped alerts are left out of the total.')
+  y = paragraph(doc, y, ISO_INTRO + ' ' + ISO_METHOD)
 
   // headline
   y += 2
   doc.setFont('helvetica', 'bold').setFontSize(13).setTextColor(...TEXT)
   doc.text(clean(`${scoreLabel}: ${pctText(data.score)}`), M, y + 4)
   doc.setFont('helvetica', 'normal').setFontSize(8.5).setTextColor(...MUTED)
-  doc.text(clean(`Alerts assessed ${data.total} · scored ${data.scored} · N/A ${data.na} · not mapped yet ${data.not_mapped}`), M, y + 9.5)
+  doc.text(clean(`Alerts assessed ${data.total} · scored ${data.scored} · N/A ${data.na} · not mapped yet ${data.not_mapped} · controls ${data.by_control.length}`), M, y + 9.5)
   doc.text(clean(`Foundation-Sec has mapped ${data.rules_model} of the ${data.rules_total} rules in these alerts`), M, y + 14)
   y += 19
 
-  // per-alert table
-  const controlsText = (r: IsoResult['rows'][number]) =>
-    r.status === 'not_mapped' ? 'Not mapped by Foundation-Sec yet'
-      : r.controls.map((c) => c.control ? `[${scoreText(c.score)}] ${c.control} ${c.name} - ${c.reason}` : `[N/A] ${c.reason}`).join('\n')
-  const pctCell = (r: IsoResult['rows'][number], v: number | null) => r.status === 'scored' ? pctText(v) : r.status === 'na' ? 'N/A' : '-'
+  // per-control table (a PDF has no dropdown: the first rules, then a count; the reasons table lists them all)
+  const SHOW = 6
+  const alertsText = (c: IsoResult['by_control'][number]) => {
+    const g = groupByRule(c.alerts)
+    const lines = g.slice(0, SHOW).map((r) => `[${scoreText(r.score)}] ${r.message}${r.count > 1 ? ` x${r.count}` : ''}`)
+    if (g.length > SHOW) lines.push(`+ ${g.length - SHOW} more rules (see reasons table)`)
+    return lines.join('\n')
+  }
+  if (data.by_control.length) {
+    y = table(doc, {
+      startY: y,
+      head: [['#', 'Control', 'Followed', 'Partially', 'Not followed', 'Alerts using this control', 'Final']],
+      body: data.by_control.map((c, i) => [i + 1, clean(`${c.control}\n${c.name}`), c.followed, c.partial, c.not_followed,
+        clean(alertsText(c)), scoreText(c.final)]),
+      foot: [['', { content: clean(`${scoreLabel} (average of ${data.by_control.length} control final scores)`), colSpan: 5 }, pctText(data.score)]],
+      showFoot: 'lastPage',
+      styles: { fontSize: 7.2 },
+      columnStyles: {
+        0: { halign: 'right', cellWidth: 7 }, 1: { cellWidth: 34 }, 2: { halign: 'right', cellWidth: 15 },
+        3: { halign: 'right', cellWidth: 15 }, 4: { halign: 'right', cellWidth: 17 }, 6: { halign: 'center', cellWidth: 13 },
+      },
+      didParseCell: (d: CellHookData) => {
+        if (d.section !== 'body') return
+        const c = data.by_control[d.row.index]
+        if (!c) return
+        if (d.column.index === 6) { d.cell.styles.textColor = ISO_COLORS[isoKey(c.final)]; d.cell.styles.fontStyle = 'bold' }
+        if (d.column.index === 1) d.cell.styles.fontStyle = 'bold'
+      },
+    }) + 6
+  } else {
+    y = paragraph(doc, y, 'No scored controls - every alert is N/A or not mapped yet.')
+  }
+
+  // what Foundation-Sec said
+  y = heading(doc, y, 'What Foundation-Sec said')
+  const reasons = reasonRows(data)
   y = table(doc, {
     startY: y,
-    head: [['#', 'Alert', 'Related controls', 'Not followed', 'Partially', 'Following', 'Not following']],
-    body: data.rows.map((r) => [r.index, clean(`${r.message}\n${r.rule}`), clean(controlsText(r)),
-      r.not_followed.join(', ') || '-', r.partially_followed.join(', ') || '-', pctCell(r, r.following), pctCell(r, r.not_following)]),
-    foot: [['', { content: clean(`${scoreLabel} (average of ${data.scored} scored alerts)`), colSpan: 4 }, pctText(data.score), pctText(data.not_following)]],
-    showFoot: 'lastPage',
-    styles: { fontSize: 7.2 },
+    head: [['Control', 'Alert', 'Rule', 'Alerts', 'Score', 'Foundation-Sec reason']],
+    body: reasons.map((r) => [r.control, clean(r.message), r.rule, r.count, scoreText(r.score), clean(r.reason)]),
+    styles: { fontSize: 7 },
     columnStyles: {
-      0: { halign: 'right', cellWidth: 7 }, 1: { cellWidth: 44 }, 3: { cellWidth: 17 }, 4: { cellWidth: 17 },
-      5: { halign: 'right', cellWidth: 16 }, 6: { halign: 'right', cellWidth: 16 },
+      0: { cellWidth: 16, fontStyle: 'bold' }, 1: { cellWidth: 52 }, 2: { cellWidth: 28 },
+      3: { halign: 'right', cellWidth: 12 }, 4: { halign: 'center', cellWidth: 12 },
     },
     didParseCell: (d: CellHookData) => {
-      if (d.section !== 'body' || d.column.index !== 2) return
-      const r = data.rows[d.row.index]
-      if (r?.controls.length === 1) d.cell.styles.textColor = ISO_COLORS[isoKey(r.controls[0].score)]
+      if (d.section !== 'body' || d.column.index !== 4) return
+      const r = reasons[d.row.index]
+      if (r) { d.cell.styles.textColor = ISO_COLORS[isoKey(r.score)]; d.cell.styles.fontStyle = 'bold' }
     },
-  }) + 6
-
-  y = heading(doc, y, 'Controls not followed')
-  if (data.failed_controls.length) {
-    y = table(doc, {
-      startY: y,
-      head: [['Control', 'Name', 'Alerts']],
-      body: data.failed_controls.map((c) => [c.control, clean(c.name), c.alerts]),
-      headStyles: { fillColor: ISO_COLORS.fail, textColor: 255, fontStyle: 'bold' },
-      columnStyles: { 0: { cellWidth: 20, fontStyle: 'bold' }, 2: { halign: 'right', cellWidth: 16 } },
-    }) + 5
-  } else {
-    y = paragraph(doc, y, 'None - no alert showed a control clearly failing.')
-  }
-  if (data.partial_controls.length) {
-    y = heading(doc, y, 'Controls partially followed', 10)
-    y = table(doc, {
-      startY: y,
-      head: [['Control', 'Name', 'Alerts']],
-      body: data.partial_controls.map((c) => [c.control, clean(c.name), c.alerts]),
-      headStyles: { fillColor: ISO_COLORS.partial, textColor: 255, fontStyle: 'bold' },
-      columnStyles: { 0: { cellWidth: 20, fontStyle: 'bold' }, 2: { halign: 'right', cellWidth: 16 } },
-    }) + 5
-  }
+  }) + 5
   finish(doc, title, filename)
 }

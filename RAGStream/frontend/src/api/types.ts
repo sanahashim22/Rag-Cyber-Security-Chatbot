@@ -312,13 +312,39 @@ export interface IsoControlCount {
   alerts: number
 }
 
+/** Alerts of one rule with the same score and reason, grouped with a count. */
+export interface IsoControlAlert {
+  message: string
+  rule: string
+  score: IsoScore
+  reason: string
+  count: number
+}
+
+/** One control across all alerts: counts per score and the majority final score. */
+export interface IsoByControl {
+  control: string
+  name: string
+  followed: number
+  partial: number
+  not_followed: number
+  total: number
+  /** score most alerts gave this control (a tie goes to the lower score) */
+  final: 0 | 0.5 | 1
+  alerts: IsoControlAlert[]
+}
+
 export interface IsoResult {
   total: number
   scored: number
   na: number
   not_mapped: number
+  /** device score: average of the controls' final scores, in % */
   score: number | null
   not_following: number | null
+  /** older per-alert average, kept for reference */
+  alert_score: number | null
+  by_control: IsoByControl[]
   failed_controls: IsoControlCount[]
   partial_controls: IsoControlCount[]
   rows: IsoRow[]
