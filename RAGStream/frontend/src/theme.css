@@ -763,3 +763,4 @@ details.expander .expander-body > * + * { margin-top: 14px; }
 .iso-dropdown[open] summary { margin-bottom: 6px; }
 .iso-dropdown-list { max-height: 260px; overflow-y: auto; padding: 6px 10px; border: 1px solid var(--border-card); border-radius: 8px; background: rgba(255, 255, 255, 0.02); }
 .iso-reasons td { font-size: 13px; }
+.iso-desc { min-width: 320px; max-width: 520px; color: var(--text-muted); }

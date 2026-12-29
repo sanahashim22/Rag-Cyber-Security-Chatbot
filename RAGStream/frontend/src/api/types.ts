@@ -351,6 +351,8 @@ export interface IsoResult {
   /** distinct rules in these alerts / how many of them Foundation-Sec has mapped */
   rules_total: number
   rules_model: number
+  /** what each rule detects, from its own documentation (Talos / Suricata / Snort built-in), keyed by rule */
+  descriptions: Record<string, string>
   mapped_by: string
   source: string
 }

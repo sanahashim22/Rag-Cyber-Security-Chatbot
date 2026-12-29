@@ -415,12 +415,12 @@ export function isoCompliancePdf(data: IsoResult, scoreLabel: string, filename: 
   const reasons = reasonRows(data)
   y = table(doc, {
     startY: y,
-    head: [['Control', 'Alert', 'Rule', 'Alerts', 'Score', 'Foundation-Sec reason']],
-    body: reasons.map((r) => [r.control, clean(r.message), r.rule, r.count, scoreText(r.score), clean(r.reason)]),
-    styles: { fontSize: 7 },
+    head: [['Control', 'Alert', 'Rule', 'Alerts', 'Score', 'Foundation-Sec reason', 'Rule description']],
+    body: reasons.map((r) => [r.control, clean(r.message), r.rule, r.count, scoreText(r.score), clean(r.reason), clean(r.description || '-')]),
+    styles: { fontSize: 6.6 },
     columnStyles: {
-      0: { cellWidth: 16, fontStyle: 'bold' }, 1: { cellWidth: 52 }, 2: { cellWidth: 28 },
-      3: { halign: 'right', cellWidth: 12 }, 4: { halign: 'center', cellWidth: 12 },
+      0: { cellWidth: 14, fontStyle: 'bold' }, 1: { cellWidth: 38 }, 2: { cellWidth: 24 },
+      3: { halign: 'right', cellWidth: 11 }, 4: { halign: 'center', cellWidth: 11 }, 5: { cellWidth: 30 },
     },
     didParseCell: (d: CellHookData) => {
       if (d.section !== 'body' || d.column.index !== 4) return

@@ -14,13 +14,72 @@ alerts are left out (not counted as 0).
 
 from __future__ import annotations
 
+import sqlite3
 from collections import Counter
+from contextlib import closing
 from typing import Any, Dict, List
 
+import intel_lookup
 import iso_db_mapping
 import iso_mapping
 
 from .classification_service import _resolve
+
+
+def _describe(details: Dict[str, Any] | None) -> str:
+    """One readable paragraph from the rule's own documentation (Talos, Suricata or Snort built-in)."""
+    if not details:
+        return ""
+    if "talos_documentation" in details:
+        t = details["talos_documentation"]
+        parts = [t.get("description", "")]
+        if t.get("impact"):
+            parts.append(f"Impact: {t['impact']}")
+        vuln = (t.get("vulnerability") or {}).get("description")
+        if vuln and vuln not in parts[0]:
+            parts.append(f"Vulnerability: {vuln}")
+        if t.get("cves"):
+            parts.append("CVE: " + ", ".join(t["cves"]))
+        return " ".join(p.strip() for p in parts if p and p.strip())
+    if "snort_documentation" in details:
+        d = details["snort_documentation"]
+        return d.get("description") or d.get("raised_by") or ""
+    if "suricata_rule" in details:
+        r = details["suricata_rule"]
+        cls = r.get("class") or {}
+        parts = []
+        if cls.get("description"):
+            parts.append(f"{cls['description']} ({r.get('category') or 'Suricata'} rule).")
+        for key, label in (("signature_severity", "Severity"), ("confidence", "Confidence"),
+                           ("malware_family", "Malware family"), ("attack_target", "Target"),
+                           ("affected_product", "Affects")):
+            if r.get(key) and r[key] != "Any":
+                parts.append(f"{label}: {r[key]}.")
+        if r.get("cves"):
+            parts.append("CVE: " + ", ".join(r["cves"]) + ".")
+        if r.get("attack_tactics") or r.get("attack_techniques"):
+            parts.append("MITRE ATT&CK: " + ", ".join((r.get("attack_tactics") or []) + (r.get("attack_techniques") or [])) + ".")
+        return " ".join(parts)
+    return ""
+
+
+def rule_descriptions(keys: List[str]) -> Dict[str, str]:
+    """What each rule detects, from intel.db (opened read-only)."""
+    out: Dict[str, str] = {}
+    db = iso_db_mapping.INTEL_DB
+    if not db.exists():
+        return out
+    with closing(sqlite3.connect(f"file:{db}?mode=ro", uri=True)) as conn:
+        conn.row_factory = sqlite3.Row
+        for key in keys:
+            try:
+                engine, gid, sid = key.split(":")
+                text = _describe(intel_lookup.rule_details(conn, f"{engine}_signature:{gid}:{sid}:0"))
+            except Exception:
+                text = ""
+            if text:
+                out[key] = text
+    return out
 
 
 def assess(entries: List[Dict[str, Any]]) -> Dict[str, Any]:
@@ -131,6 +190,8 @@ def assess(entries: List[Dict[str, Any]]) -> Dict[str, Any]:
         "sources": dict(sources),
         # distinct rules in these alerts, and how many of them Foundation-Sec has mapped
         "rules_total": len(keys),
+        # what each rule detects (the rule's own documentation), keyed by rule
+        "descriptions": rule_descriptions(sorted(k for k in keys if k)),
         "rules_model": sum(1 for k in keys if k in db_rows),
         "mapped_by": iso_db_mapping.MODEL_NAME,
         "source": m.get("source", ""),

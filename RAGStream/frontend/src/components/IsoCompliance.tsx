@@ -35,7 +35,7 @@ export function groupByRule(alerts: IsoControlAlert[]): RuleGroup[] {
 }
 
 /** One row per alert per control, with Foundation-Sec's reason (N/A alerts at the end). */
-export interface ReasonRow { control: string; name: string; message: string; rule: string; score: IsoScore; reason: string; count: number }
+export interface ReasonRow { control: string; name: string; message: string; rule: string; score: IsoScore; reason: string; count: number; description: string }
 export function reasonRows(data: IsoResult): ReasonRow[] {
   const out: ReasonRow[] = []
   const seen = new Map<string, ReasonRow>()
@@ -44,7 +44,8 @@ export function reasonRows(data: IsoResult): ReasonRow[] {
     const prev = seen.get(k)
     if (prev) prev.count += a.count
     else {
-      const row = { control, name, message: a.message, rule: a.rule, score: a.score, reason: a.reason, count: a.count }
+      const row = { control, name, message: a.message, rule: a.rule, score: a.score, reason: a.reason, count: a.count,
+        description: data.descriptions?.[a.rule] ?? '' }
       seen.set(k, row)
       out.push(row)
     }
@@ -179,7 +180,7 @@ export function IsoCompliance({ entries, filename, scoreLabel }: { entries: Aler
 
       <SectionLabel>What Foundation-Sec said</SectionLabel>
       <p className="small-muted" style={{ marginTop: 0 }}>
-        Foundation-Sec's reason for each score, per control and alert. The same rule seen many times is shown once with a count.
+        Foundation-Sec's reason for each score, per control and alert, and what the rule itself detects (from the rule's own documentation). The same rule seen many times is shown once with a count.
       </p>
       <div className="table-scroll tall" style={{ marginTop: 6 }}>
         <table className="data-table iso-table iso-reasons">
@@ -191,6 +192,7 @@ export function IsoCompliance({ entries, filename, scoreLabel }: { entries: Aler
               <th className="num">Alerts</th>
               <th className="num">Score</th>
               <th>Foundation-Sec reason</th>
+              <th>Rule description</th>
             </tr>
           </thead>
           <tbody>
@@ -202,6 +204,7 @@ export function IsoCompliance({ entries, filename, scoreLabel }: { entries: Aler
                 <td className="num">{r.count}</td>
                 <td className="num"><Badge s={r.score} /></td>
                 <td>{r.reason}</td>
+                <td className="iso-desc">{r.description || <span className="small-muted">No description in the rule database</span>}</td>
               </tr>
             ))}
           </tbody>
