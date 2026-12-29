@@ -53,8 +53,7 @@ def _describe(details: Dict[str, Any] | None) -> str:
         parts = []
         if cls.get("description"):
             parts.append(f"{cls['description']} ({r.get('category') or 'Suricata'} rule).")
-        for key, label in (("signature_severity", "Severity"), ("confidence", "Confidence"),
-                           ("malware_family", "Malware family"), ("attack_target", "Target"),
+        for key, label in (("malware_family", "Malware family"), ("attack_target", "Target"),
                            ("affected_product", "Affects")):
             if r.get(key) and r[key] != "Any":
                 parts.append(f"{label}: {r[key]}.")
