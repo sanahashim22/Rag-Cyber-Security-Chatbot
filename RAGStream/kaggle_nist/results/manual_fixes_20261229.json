@@ -1,0 +1,588 @@
+{
+ "date": "2026-12-29",
+ "part": "top",
+ "note": "hand corrections of Foundation-Sec NIST mapping",
+ "fixes": {
+  "snort:1:449": {
+   "before": null,
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "ICMP TTL exceeded; normal housekeeping"
+    }
+   ]
+  },
+  "snort:1:410": {
+   "before": [
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "Fragmented packet indicates potential attack"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "ICMP time exceeded; normal housekeeping"
+    }
+   ]
+  },
+  "suricata:1:2030340": {
+   "before": [
+    {
+     "subcategory": "PR.PS-02",
+     "score": 0,
+     "reason": "Exploit attempt against unpatched GnuTLS"
+    },
+    {
+     "subcategory": "ID.RA-01",
+     "score": 0.5,
+     "reason": "Vulnerability in network service"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": "PR.PS-02",
+     "score": 0.5,
+     "reason": "GnuTLS flaw seen; success not proven"
+    },
+    {
+     "subcategory": "ID.RA-01",
+     "score": 0.5,
+     "reason": "Vulnerable GnuTLS on the network"
+    }
+   ]
+  },
+  "suricata:1:2072832": {
+   "before": [
+    {
+     "subcategory": "PR.PS-06",
+     "score": 0,
+     "reason": "Java4Shell exploit attempt detected"
+    },
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "Attack traffic reached the web server"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": "PR.PS-06",
+     "score": 0.5,
+     "reason": "Java4Shell exploit seen; success not proven"
+    },
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "Attack traffic reached the web server"
+    }
+   ]
+  },
+  "snort:1:886": {
+   "before": [
+    {
+     "subcategory": "PR.PS-06",
+     "score": 0,
+     "reason": "Exploit attempt against vulnerable web app"
+    },
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "Attack traffic reached the web server"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": "PR.PS-06",
+     "score": 0.5,
+     "reason": "phf exploit probe reached web app"
+    },
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "Attack traffic reached the web server"
+    }
+   ]
+  },
+  "suricata:1:2022930": {
+   "before": [
+    {
+     "subcategory": "PR.PS-02",
+     "score": 0,
+     "reason": "Buffer overflow exploit attempt on unpatched software"
+    },
+    {
+     "subcategory": "ID.RA-01",
+     "score": 0.5,
+     "reason": "Vulnerable software detected on network"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": "PR.PS-02",
+     "score": 0.5,
+     "reason": "Overflow exploit seen; success not proven"
+    },
+    {
+     "subcategory": "ID.RA-01",
+     "score": 0.5,
+     "reason": "Vulnerable software detected on network"
+    }
+   ]
+  },
+  "snort:119:228": {
+   "before": [
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "Insecure HTTP request/response sequence"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "HTTP protocol anomaly"
+    }
+   ]
+  },
+  "snort:119:279": {
+   "before": [
+    {
+     "subcategory": "PR.PS-06",
+     "score": 0.5,
+     "reason": "Insecure HTTP request structure detected"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "HTTP protocol anomaly"
+    }
+   ]
+  },
+  "snort:119:260": {
+   "before": [
+    {
+     "subcategory": "PR.PS-01",
+     "score": 0.5,
+     "reason": "Insecure HTTP configuration detected"
+    },
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "Incomplete data transfer"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "HTTP protocol anomaly"
+    }
+   ]
+  },
+  "snort:119:8": {
+   "before": [
+    {
+     "subcategory": "PR.PS-01",
+     "score": 0.5,
+     "reason": "Insecure configuration detected in HTTP request"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "HTTP normalisation anomaly"
+    }
+   ]
+  },
+  "suricata:1:2002948": {
+   "before": [
+    {
+     "subcategory": "PR.PS-02",
+     "score": 0.5,
+     "reason": "Windows update from external source detected"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": "PR.PS-02",
+     "score": 1,
+     "reason": "Windows patching in progress"
+    }
+   ]
+  },
+  "suricata:1:2002949": {
+   "before": [
+    {
+     "subcategory": "PR.PS-02",
+     "score": 0.5,
+     "reason": "Windows Update detected, patching activity"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": "PR.PS-02",
+     "score": 1,
+     "reason": "Windows patching in progress"
+    }
+   ]
+  },
+  "suricata:1:2003394": {
+   "before": [
+    {
+     "subcategory": "PR.AA-01",
+     "score": 0.5,
+     "reason": "Suspicious user agent indicates potential compromise"
+    },
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "Malicious user agent traffic not blocked"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": "PR.PS-05",
+     "score": 0.5,
+     "reason": "Likely spyware user agent seen"
+    },
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "Suspicious user agent not blocked"
+    }
+   ]
+  },
+  "snort:1:402": {
+   "before": [
+    {
+     "subcategory": "PR.IR-04",
+     "score": 0.5,
+     "reason": "Port unreachable indicates potential DoS attempt"
+    },
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "Attack traffic reached the network"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": "PR.IR-01",
+     "score": 1,
+     "reason": "Normal port unreachable message"
+    }
+   ]
+  },
+  "snort:1:401": {
+   "before": [
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "Network unreachable scan detected"
+    },
+    {
+     "subcategory": "ID.RA-03",
+     "score": 0.5,
+     "reason": "Internal network mapping attempt"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": "PR.IR-01",
+     "score": 1,
+     "reason": "Normal network unreachable message"
+    }
+   ]
+  },
+  "suricata:1:2026774": {
+   "before": [
+    {
+     "subcategory": "PR.DS-02",
+     "score": 0.5,
+     "reason": "DoT request indicates data in transit protected"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "DoT can bypass DNS filtering"
+    }
+   ]
+  },
+  "suricata:1:2047866": {
+   "before": [
+    {
+     "subcategory": "PR.DS-02",
+     "score": 0.5,
+     "reason": "DoH can bypass DNS filtering"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "DoH can bypass DNS filtering"
+    }
+   ]
+  },
+  "suricata:1:2027671": {
+   "before": [
+    {
+     "subcategory": "PR.DS-02",
+     "score": 0.5,
+     "reason": "DoH traffic detected, data in transit protected?"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "DoH can bypass DNS filtering"
+    }
+   ]
+  },
+  "suricata:1:2060505": {
+   "before": [
+    {
+     "subcategory": "PR.DS-02",
+     "score": 0.5,
+     "reason": "TLS SNI indicates data in transit protected by Discord's encryption"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "Discord traffic not blocked"
+    }
+   ]
+  },
+  "suricata:1:2060504": {
+   "before": [
+    {
+     "subcategory": "PR.DS-02",
+     "score": 0.5,
+     "reason": "Discord traffic protected in transit"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "Discord traffic not blocked"
+    }
+   ]
+  },
+  "suricata:1:2071408": {
+   "before": [
+    {
+     "subcategory": "PR.DS-02",
+     "score": 0.5,
+     "reason": "HTTPS used for CDN traffic"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "Github CDN domain accessed, not necessarily malicious"
+    }
+   ]
+  },
+  "suricata:1:2060162": {
+   "before": [
+    {
+     "subcategory": "PR.DS-02",
+     "score": 0.5,
+     "reason": "TLS SNI indicates data in transit to Microsoft cloud"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": "PR.IR-01",
+     "score": 1,
+     "reason": "Normal Microsoft cloud service traffic"
+    }
+   ]
+  },
+  "suricata:1:2060161": {
+   "before": [
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "Legitimate Microsoft domain queried"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": "PR.IR-01",
+     "score": 1,
+     "reason": "Normal Microsoft cloud service traffic"
+    }
+   ]
+  },
+  "snort:1:254": {
+   "before": [
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "Spoofed DNS response detected"
+    },
+    {
+     "subcategory": "ID.RA-01",
+     "score": 0.5,
+     "reason": "Potential vulnerability in DNS configuration"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "Suspicious DNS response seen"
+    }
+   ]
+  },
+  "snort:1:24303": {
+   "before": [
+    {
+     "subcategory": "ID.AM-03",
+     "score": 0.5,
+     "reason": "Unexpected multicast flow detected"
+    },
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "ICMPv6 traffic not filtered"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "Ordinary IPv6 multicast housekeeping"
+    }
+   ]
+  },
+  "snort:1:24301": {
+   "before": [
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "MLD query reached network, not blocked"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "Ordinary IPv6 multicast housekeeping"
+    }
+   ]
+  },
+  "suricata:1:2059172": {
+   "before": [
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "DNS query response indicates network configuration"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": "PR.IR-01",
+     "score": 1,
+     "reason": "Normal DNS response"
+    }
+   ]
+  },
+  "suricata:1:2035190": {
+   "before": [
+    {
+     "subcategory": "PR.DS-02",
+     "score": 0.5,
+     "reason": "TLS connection using Let's Encrypt certificate"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "Free-certificate site, often abused, not filtered"
+    }
+   ]
+  },
+  "suricata:1:2035191": {
+   "before": [
+    {
+     "subcategory": "PR.DS-02",
+     "score": 0.5,
+     "reason": "TLS connection using Let's Encrypt certificate"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "Free-certificate site, often abused, not filtered"
+    }
+   ]
+  },
+  "suricata:1:2035192": {
+   "before": [
+    {
+     "subcategory": "PR.DS-02",
+     "score": 0.5,
+     "reason": "Valid encryption used but not necessarily secure"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "Free-certificate site, often abused, not filtered"
+    }
+   ]
+  },
+  "suricata:1:2035193": {
+   "before": [
+    {
+     "subcategory": "PR.DS-02",
+     "score": 0.5,
+     "reason": "Valid encryption used but certificate type noted"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "Free-certificate site, often abused, not filtered"
+    }
+   ]
+  },
+  "suricata:1:2031231": {
+   "before": [
+    {
+     "subcategory": "PR.DS-02",
+     "score": 0.5,
+     "reason": "ZeroSSL certificate used for data in transit"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "Free-certificate site, often abused, not filtered"
+    }
+   ]
+  }
+ }
+}

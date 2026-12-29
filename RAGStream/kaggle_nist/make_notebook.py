@@ -174,7 +174,8 @@ def messages(rule, retry_note=None):
     msgs.append({'role': 'user', 'content': rule_text(rule) + (f'\n\n{retry_note}' if retry_note else '')})
     return msgs
 
-def parse(text):
+def parse(text, final=False):
+    """final=True (the retry): an answer with only Govern/Respond/Recover/physical outcomes becomes NA."""
     m = re.search(r'\{.*\}', text, re.S)
     if not m:
         return None
@@ -185,7 +186,7 @@ def parse(text):
     items = obj.get('subcategories', obj.get('controls', []))
     if not isinstance(items, list):
         return None
-    out, seen = [], set()
+    out, seen, dropped = [], set(), False
     for c in items:
         if not isinstance(c, dict):
             return None
@@ -201,6 +202,7 @@ def parse(text):
                 return None
             s = 0.5 if s == 0.5 else int(s)
         if sub and org_only(sub):
+            dropped = True
             continue  # organisation-process outcome: not something a network alert shows
         if sub in seen:
             continue
@@ -208,21 +210,29 @@ def parse(text):
         out.append({'subcategory': sub, 'score': s, 'reason': str(c.get('reason', ''))[:120]})
     if any(c['score'] == 'NA' for c in out) and len(out) > 1:   # NA plus real ones: keep the real ones
         out = [c for c in out if c['score'] != 'NA']
+    if not out and dropped and final:   # only org-level outcomes picked twice: nothing a network alert shows
+        return [{'subcategory': None, 'score': 'NA', 'reason': 'No network-related outcome for this alert'}]
     return out or None   # keep every subcategory the model gives - no limit
 
 _PROVEN = re.compile(r'MALWARE-CNC|\bCNC\b|\bC2\b|check-?in|beacon|successful|exfil|ET MALWARE|ET TROJAN|ET PHISHING', re.I)
 
+# vulnerability / coding outcomes: an exploit seen on the wire does not prove it worked
+VULN = {'PR.PS-02', 'PR.PS-06', 'ID.RA-01'}
+
 def guard(rule, res):
     """'attempt' rules only show an attack was tried: a 0 becomes 0.5 unless the rule shows infection/success.
+    PR.PS-02 / PR.PS-06 / ID.RA-01 are never 0 unless the rule shows infection/success.
     Helper rules that never alert (noalert) are NA."""
     if 'noalert' in (rule.get('rule_text') or ''):
         return [{'subcategory': None, 'score': 'NA', 'reason': 'Helper rule; sets a flag, never alerts'}]
     msg = rule.get('msg') or ''  # a few rules have no message
     text = msg + ' ' + str(rule.get('category') or '')
-    if 'attempt' in msg.lower() and not _PROVEN.search(text) and rule.get('classtype') != 'trojan-activity':
-        for c in res:
-            if c['score'] == 0:
-                c['score'] = 0.5
+    said = bool(_PROVEN.search(text))   # the rule's own words show infection/success
+    proven = said or rule.get('classtype') == 'trojan-activity'
+    attempt = 'attempt' in msg.lower()
+    for c in res:
+        if c['score'] == 0 and ((attempt and not proven) or (c['subcategory'] in VULN and not said)):
+            c['score'] = 0.5
     return res
 
 def ask_batch(rules, retry_note=None):
@@ -264,7 +274,7 @@ for b in range(0, len(todo), BATCH):
     if bad:  # one retry for answers that weren't valid JSON / used unknown or org-only IDs
         for r, text in zip(bad, ask_batch(bad, RETRY)):
             raw_log[r['key']] = text
-            res = parse(text)
+            res = parse(text, final=True)
             if res is None:
                 failed.append(r['key'])
             else:

@@ -42,3 +42,4 @@ RAGStream/kaggle_iso/upload/
 # results/ is committed on purpose: backup of the Foundation-Sec mappings (control ids, scores, short reasons only)
 RAGStream/kaggle_iso/*.db
 RAGStream/kaggle_iso/results_backup_*/
+RAGStream/kaggle_nist/results_backup_*/
