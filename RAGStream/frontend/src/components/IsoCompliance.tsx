@@ -178,9 +178,9 @@ export function IsoCompliance({ entries, filename, scoreLabel }: { entries: Aler
         <p className="small-muted">No scored controls — every alert is N/A or not mapped yet.</p>
       )}
 
-      <SectionLabel>What Foundation-Sec said</SectionLabel>
+      <SectionLabel>Score reasons</SectionLabel>
       <p className="small-muted" style={{ marginTop: 0 }}>
-        Foundation-Sec's reason for each score, per control and alert, and what the rule itself detects (from the rule's own documentation). The same rule seen many times is shown once with a count.
+        The reason for each score, per control and alert, and what the rule itself detects (from the rule's own documentation). The same rule seen many times is shown once with a count.
       </p>
       <div className="table-scroll tall" style={{ marginTop: 6 }}>
         <table className="data-table iso-table iso-reasons">
@@ -191,7 +191,7 @@ export function IsoCompliance({ entries, filename, scoreLabel }: { entries: Aler
               <th>Rule</th>
               <th className="num">Alerts</th>
               <th className="num">Score</th>
-              <th>Foundation-Sec reason</th>
+              <th>Score reason</th>
               <th>Rule description</th>
             </tr>
           </thead>

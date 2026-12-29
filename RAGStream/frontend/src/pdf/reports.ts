@@ -410,12 +410,12 @@ export function isoCompliancePdf(data: IsoResult, scoreLabel: string, filename: 
     y = paragraph(doc, y, 'No scored controls - every alert is N/A or not mapped yet.')
   }
 
-  // what Foundation-Sec said
-  y = heading(doc, y, 'What Foundation-Sec said')
+  // score reasons
+  y = heading(doc, y, 'Score reasons')
   const reasons = reasonRows(data)
   y = table(doc, {
     startY: y,
-    head: [['Control', 'Alert', 'Rule', 'Alerts', 'Score', 'Foundation-Sec reason', 'Rule description']],
+    head: [['Control', 'Alert', 'Rule', 'Alerts', 'Score', 'Score reason', 'Rule description']],
     body: reasons.map((r) => [r.control, clean(r.message), r.rule, r.count, scoreText(r.score), clean(r.reason), clean(r.description || '-')]),
     styles: { fontSize: 6.6 },
     columnStyles: {
