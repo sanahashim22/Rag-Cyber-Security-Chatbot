@@ -382,14 +382,9 @@ export function isoCompliancePdf(data: IsoResult, scoreLabel: string, filename: 
   doc.text(clean(`Foundation-Sec has mapped ${data.rules_model} of the ${data.rules_total} rules in these alerts`), M, y + 14)
   y += 19
 
-  // per-control table (a PDF has no dropdown: the first rules, then a count; the reasons table lists them all)
-  const SHOW = 6
-  const alertsText = (c: IsoResult['by_control'][number]) => {
-    const g = groupByRule(c.alerts)
-    const lines = g.slice(0, SHOW).map((r) => `[${scoreText(r.score)}] ${r.message}${r.count > 1 ? ` x${r.count}` : ''}`)
-    if (g.length > SHOW) lines.push(`+ ${g.length - SHOW} more rules (see reasons table)`)
-    return lines.join('\n')
-  }
+  // per-control table: every rule using the control is listed (no dropdown in a PDF), however long
+  const alertsText = (c: IsoResult['by_control'][number]) =>
+    groupByRule(c.alerts).map((r) => `[${scoreText(r.score)}] ${r.message} (${r.rule})${r.count > 1 ? ` x${r.count}` : ''}`).join('\n')
   if (data.by_control.length) {
     y = table(doc, {
       startY: y,
