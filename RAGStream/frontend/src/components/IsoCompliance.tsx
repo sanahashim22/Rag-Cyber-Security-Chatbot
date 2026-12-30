@@ -11,14 +11,11 @@ export const scoreText = (s: IsoScore) => (s === 'NA' ? 'N/A' : String(s))
 const scoreClass = (s: IsoScore) => (s === 'NA' ? 'na' : s === 1 ? 'ok' : s === 0.5 ? 'partial' : 'fail')
 /** How the controls were found - shared by the tab and its PDF. */
 export const ISO_INTRO =
-  'Each alert\'s rule is looked up in two one-time mappings of IDS rules, made rule by rule by Foundation-Sec-8B-Instruct ' +
-  '(run on Kaggle): ISO/IEC 27001:2022 Annex A controls and NIST CSF 2.0 Subcategories. A rule not mapped yet is shown ' +
-  'as not mapped and left out of the total.'
+  'Foundation-Sec-8B-Instruct maps each alert\'s rule to ISO 27001 Annex A controls and NIST CSF 2.0 subcategories.'
 /** How the per-control and device scores are worked out - shared by the tab and its PDF. */
 export const ISO_METHOD =
-  'Score per alert: 1 followed, 0.5 partially followed, 0 not followed, N/A not applicable. A control\'s (or subcategory\'s) ' +
-  'final score is the score most of its alerts gave (a tie goes to the lower score). The device score is the average of ' +
-  'all final scores; N/A and not-mapped alerts are left out.'
+  'Score: 1 followed, 0.5 partial, 0 not followed. Final score = most common score (tie \u2192 lower); ' +
+  'device score = average of final scores. N/A and unmapped alerts are left out.'
 
 /** The two frameworks in this tab: the ISO result is the response itself, NIST is under .nist */
 export interface Framework { key: 'iso' | 'nist'; title: string; unit: string; units: string; data: IsoResult; scoreLabel: string }
