@@ -104,7 +104,7 @@ Give "NA" for:
 
 Score each chosen subcategory by what the alert shows about that outcome:
 1    = outcome achieved: normal/informational traffic, or the traffic was blocked/dropped
-0.5  = outcome partly achieved: an attempt or weakness reached the network but no damage is shown - port/host scans, exploit/overflow/injection/DoS attempts, brute-force attempts, insecure protocol, exposed service, policy-violating app, adware/PUP, "possible ..." detections, a malware download with no sign it ran
+0.5  = outcome partly achieved: an attempt or weakness reached the network but no damage is shown - port/host scans, exploit/overflow/injection/DoS attempts, brute-force attempts, insecure protocol, exposed service, policy-violating app, adware/PUP (even its CnC check-in), "possible ..." detections, JA3 / threat-hunting hints, a phishing landing page or "possible phishing" with no sign data was sent, an exploit seen inbound (unless the message says it succeeded), a malware download with no sign it ran
 0    = outcome not achieved: the alert itself proves the attack worked or a host is compromised - malware CnC/C2 traffic, check-in, beacon, malware user-agent, second/third-stage download by an infected host, successful phish, data exfiltration
 An "attempt" only shows it was tried: 0.5, never 0.
 "NA" = the rule relates to no subcategory - then "subcategory" is null
@@ -170,6 +170,10 @@ EXAMPLES = [
      [S('PR.IR-04', 0.5, 'Flood attempt reached the network'), S('PR.IR-01', 0.5, 'Flood traffic not filtered')]),
     ({'key': 'suricata:1:2008643', 'msg': 'ET USER_AGENTS Suspicious User-Agent Detected (Downloader1.2)', 'category': 'ET USER_AGENTS', 'classtype': 'trojan-activity', 'severity': 'Major'},
      [S('PR.PS-05', 0.5, 'Suspicious downloader user-agent; malware possible'), S('PR.IR-01', 0.5, 'Suspicious traffic not blocked')]),
+    ({'key': 'suricata:1:2024704', 'msg': 'ET PHISHING Apple Phishing Landing M2 Sep 14 2017', 'category': 'ET PHISHING', 'classtype': 'social-engineering', 'severity': 'Minor'},
+     [S('PR.AT-01', 0.5, 'Phishing page reached; no data sent shown'), S('PR.AA-01', 0.5, 'Credentials at risk; theft not proven')]),
+    ({'key': 'suricata:1:2030336', 'msg': 'ET EXPLOIT VMware Spring Cloud Directory Traversal (CVE-2020-5405)', 'category': 'ET EXPLOIT', 'classtype': 'attempted-admin', 'severity': 'Major'},
+     [S('PR.PS-02', 0.5, 'Exploit attempt against possibly unpatched server'), S('PR.IR-01', 0.5, 'Exploit traffic reached the server')]),
     ({'key': 'suricata:1:2500038', 'msg': 'ET COMPROMISED Known Compromised or Hostile Host Traffic group 20', 'classtype': 'misc-attack'},
      [S('PR.IR-01', 0.5, 'Traffic from known-bad host not blocked')]),
 ]

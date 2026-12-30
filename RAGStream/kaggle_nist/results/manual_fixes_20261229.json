@@ -610,6 +610,19 @@
     }
    ],
    "date": "2026-12-30"
+  },
+  "suricata:1:2025319": {
+   "part": "chunk04",
+   "date": "2026-12-30",
+   "before": null,
+   "after": [
+    {
+     "subcategory": "PR.DS-02",
+     "score": 0.5,
+     "reason": "Abnormal certificate field in TLS session"
+    }
+   ],
+   "why": "Model chose PR.DS-09, which is not a CSF 2.0 subcategory, so the rule was left unmapped"
   }
  }
 }

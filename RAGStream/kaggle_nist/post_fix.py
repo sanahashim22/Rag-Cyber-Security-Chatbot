@@ -7,6 +7,8 @@ Adds what the notebook cannot see: helper rules (flowbits "noalert") from the ID
 kaggle_iso/ids_rules.db (read-only) - the intel.db chunk files carry no rule text.
 Backs the original up to results_backup_<date>/ (local only) and logs every change to
 results/auto_fixes_<date>.json. Running it twice changes nothing the second time.
+Hand fixes in results/manual_fixes_*.json that name this part ("part" on the fix, else the file's "part")
+are put back last, so restoring a backup and re-running never loses them.
 """
 import argparse, datetime, json, shutil, sqlite3, sys
 from contextlib import closing
@@ -28,6 +30,14 @@ def helper_keys():
     with closing(sqlite3.connect(f"file:{IDS_INDEX.as_posix()}?mode=ro", uri=True)) as db:
         return {f"{e}:{g or 1}:{s}" for e, g, s in db.execute(
             "SELECT engine, gid, sid FROM rules WHERE rule_text LIKE '%noalert%'")}
+
+
+def manual_fixes(part):
+    out = {}
+    for f in sorted(RESULTS.glob("manual_fixes_*.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        out.update({k: v["after"] for k, v in d.get("fixes", {}).items() if v.get("part", d.get("part")) == part})
+    return out
 
 
 def main():
@@ -62,6 +72,10 @@ def main():
                 for c in changed:
                     k = c.split(" ", 1)[1] if c.startswith(("PR.", "ID.")) else c
                     counts[k] = counts.get(k, 0) + 1
+        for key, after in manual_fixes(part).items():
+            if mapped.get(key) != after:
+                mapped[key] = after
+                counts["hand fix"] = counts.get("hand fix", 0) + 1
         if counts:
             backup.mkdir(exist_ok=True)
             if not (backup / path.name).exists():

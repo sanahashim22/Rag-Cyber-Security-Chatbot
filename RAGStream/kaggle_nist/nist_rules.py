@@ -24,6 +24,17 @@ _RUNNING = re.compile(r'downloader|downloading|secondary|(second|2nd|third|3rd)[
                       r'|instruction|command|module|plugin|infection|infected|controller|\bbot\b|update', re.I)
 # a webshell answering / being driven on the server = the server is already compromised (an upload attempt is not)
 _WEBSHELL = re.compile(r'web ?shell', re.I)
+# ET writes domains as "name .tld" inside brackets: words there ("download .site .club") are not rule words
+_DOMAIN_PAREN = re.compile(r'\([^)]*\s\.[^)]*\)')
+# phishing page reached / possible phishing: the user has not been shown to give anything away
+_PHISH_PAGE = re.compile(r'phish', re.I)
+_PHISH_SOFT = re.compile(r'landing|possible|suspicious', re.I)
+_PHISH_DONE = re.compile(r'success|\bPOST\b|submit|exfil', re.I)
+# exploit seen on the wire, unless the words show it worked or left something behind
+_EXPLOIT_CATS = ('ET EXPLOIT', 'ET WEB_SPECIFIC_APPS')
+_EXPLOIT_DONE = re.compile(r'success|web ?shell|backdoor|\bCNC\b|\bC&C\b|\bC2\b|beacon|check-?in', re.I)
+# fingerprint / threat-hunting rules: hints, not proof
+_HINT_CATS = ('ET JA3', 'ET HUNTING')
 
 
 def guard(rule, res):
@@ -38,8 +49,15 @@ def guard(rule, res):
     attempt = 'attempt' in msg.lower()
     low = msg.lower()
     webshell = bool(_WEBSHELL.search(msg)) and not re.search(r'upload|attempt|possible|potential|suspicious', low)
-    delivery = (bool(_DELIVERY.search(msg)) or (msg.startswith('ET EXPLOIT_KIT') and re.search(r'\bjar\b', low))) \
-        and not _RUNNING.search(msg)
+    cat = str(rule.get('category') or '') or ' '.join(msg.split()[:2])
+    plain = _DOMAIN_PAREN.sub('', msg)
+    delivery = (bool(_DELIVERY.search(plain)) or (msg.startswith('ET EXPLOIT_KIT') and re.search(r'\bjar\b', low))) \
+        and not _RUNNING.search(msg) and not webshell   # a webshell on the server is already a compromise
+    phish_page = bool(_PHISH_PAGE.search(msg)) and bool(_PHISH_SOFT.search(msg)) and not _PHISH_DONE.search(msg)
+    cat = cat.split()[0] + ' ' + cat.split()[1] if len(cat.split()) > 1 else cat   # exact: 'ET EXPLOIT' is not 'ET EXPLOIT_KIT'
+    exploit = cat in _EXPLOIT_CATS and not _EXPLOIT_DONE.search(msg)
+    hint = cat in _HINT_CATS and 'success' not in low
+    adware = cat == 'ET ADWARE_PUP'
 
     # user-agent rules: about malware / unwanted software on the host (PR.PS-05), not credentials (PR.AA-01)
     if 'user-agent' in low or 'user agent' in low:
@@ -71,6 +89,22 @@ def guard(rule, res):
             if c['subcategory'] == 'PR.PS-05' and 'download' in low:
                 c['reason'] = 'Malware download seen; run not proven'
             changed.append(f"{c['subcategory']} attempt/exploit 0 -> 0.5")
+        if c['score'] == 0 and phish_page:
+            c['score'] = 0.5
+            c['reason'] = {'PR.AT-01': 'Phishing page reached; no data sent shown',
+                           'PR.AA-01': 'Credentials at risk; theft not proven'}.get(c['subcategory'], c['reason'])
+            changed.append('phishing page 0 -> 0.5')
+        if c['score'] == 0 and exploit:
+            c['score'] = 0.5
+            changed.append('exploit attempt 0 -> 0.5')
+        if c['score'] == 0 and hint:
+            c['score'] = 0.5
+            changed.append('JA3/hunting hint 0 -> 0.5')
+        if c['score'] == 0 and adware:
+            c['score'] = 0.5
+            if c['subcategory'] == 'PR.PS-05':
+                c['reason'] = 'Adware/PUP running; not a compromise'
+            changed.append('adware 0 -> 0.5')
         if c['score'] == 0 and msg.startswith(_BAD_IP_LIST):
             c['score'] = 0.5
             c['reason'] = 'Traffic from known-bad host not blocked'
