@@ -16,6 +16,14 @@ VULN = {'PR.PS-02', 'PR.PS-06', 'ID.RA-01'}
 _BAD_IP_LIST = ('ET COMPROMISED', 'ET DROP', 'ET CINS', 'ET DSHIELD', 'ET TOR')
 # chat / P2P / games: policy-violating apps, never "normal"
 _POLICY_APP = ('ET CHAT', 'ET P2P', 'ET GAMES')
+# malware delivered to a host (download, exploit-kit JAR, executable disguised as an image...): no sign it ran
+_DELIVERY = re.compile(r'\bdownload(?!er|ing)|\bdeliver|executable sent|\bdropper\b', re.I)
+# ...unless the words show the malware is already running on the host
+_RUNNING = re.compile(r'downloader|downloading|secondary|(second|2nd|third|3rd)[ -]?stage|stage ?2|site ?list|config'
+                      r'|MALWARE-CNC|\bCNC\b|\bC&C\b|\bC2\b|check-?in|beacon|exfil|successful'
+                      r'|instruction|command|module|plugin|infection|infected|controller|\bbot\b|update', re.I)
+# a webshell answering / being driven on the server = the server is already compromised (an upload attempt is not)
+_WEBSHELL = re.compile(r'web ?shell', re.I)
 
 
 def guard(rule, res):
@@ -29,6 +37,9 @@ def guard(rule, res):
     said = bool(_PROVEN.search(msg + ' ' + str(rule.get('category') or '')))
     attempt = 'attempt' in msg.lower()
     low = msg.lower()
+    webshell = bool(_WEBSHELL.search(msg)) and not re.search(r'upload|attempt|possible|potential|suspicious', low)
+    delivery = (bool(_DELIVERY.search(msg)) or (msg.startswith('ET EXPLOIT_KIT') and re.search(r'\bjar\b', low))) \
+        and not _RUNNING.search(msg)
 
     # user-agent rules: about malware / unwanted software on the host (PR.PS-05), not credentials (PR.AA-01)
     if 'user-agent' in low or 'user agent' in low:
@@ -50,7 +61,12 @@ def guard(rule, res):
                     changed.append('suspicious user-agent 0 -> 0.5')
 
     for c in res:
-        if c['score'] == 0 and ((attempt and not said) or (c['subcategory'] in VULN and not said)):
+        if c['score'] == 0 and delivery:
+            c['score'] = 0.5
+            if c['subcategory'] == 'PR.PS-05':
+                c['reason'] = 'Malware delivered; run not proven'
+            changed.append('delivered malware 0 -> 0.5')
+        if c['score'] == 0 and ((attempt and not said) or (c['subcategory'] in VULN and not said and not webshell)):
             c['score'] = 0.5
             if c['subcategory'] == 'PR.PS-05' and 'download' in low:
                 c['reason'] = 'Malware download seen; run not proven'
@@ -63,4 +79,11 @@ def guard(rule, res):
             c['score'] = 0.5
             c['reason'] = 'Policy-violating app traffic not blocked'
             changed.append('chat/P2P/games 1 -> 0.5')
+    if webshell and res and not any(c['score'] == 0 for c in res):
+        scored = [c for c in res if c['score'] != 'NA']
+        if scored:
+            c = next((x for x in scored if x['subcategory'] == 'PR.PS-06'), scored[0])
+            c['score'] = 0
+            c['reason'] = 'Webshell active on server: server compromised'
+            changed.append('webshell 0.5 -> 0')
     return res, changed
