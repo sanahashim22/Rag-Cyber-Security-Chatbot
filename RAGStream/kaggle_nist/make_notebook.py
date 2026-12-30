@@ -10,6 +10,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SUBCATS = json.loads((HERE.parent / "nist_csf_subcategories.json").read_text(encoding="utf-8"))["subcategories"]
+# the rule-based safety net, shared with post_fix.py (its imports are already in the notebook)
+RULES_SRC = (HERE / "nist_rules.py").read_text(encoding="utf-8").split("import re\n", 1)[1].strip()
 
 MD = """# NIST CSF 2.0 mapping of IDS rules with Foundation-Sec-8B-Instruct
 
@@ -88,10 +90,11 @@ All CSF 2.0 Subcategories (use only these IDs):
 {SUBCAT_LINES}
 
 Choose EVERY subcategory that an alert from this rule gives real evidence about - usually 2, sometimes 1 or 3:
-- the subcategory for the threat itself: malware/unwanted software PR.PS-05, unpatched software/exploit PR.PS-02, insecure code (SQL injection, XSS) PR.PS-06, authentication/brute force PR.AA-03, credentials PR.AA-01, access rights PR.AA-05, weak/no encryption or data leaving PR.DS-02, stored data exposed PR.DS-01, insecure configuration PR.PS-01, phishing/social engineering PR.AT-01, DoS/flooding PR.IR-04
+- the subcategory for the threat itself: malware/unwanted software PR.PS-05, unpatched software/exploit PR.PS-02, insecure code (SQL injection, XSS) PR.PS-06, authentication/brute force PR.AA-03, credentials PR.AA-01, access rights PR.AA-05, weak/no encryption or data leaving PR.DS-02, stored data exposed PR.DS-01, insecure configuration PR.PS-01, phishing/social engineering PR.AT-01, DoS/flooding PR.IR-04, malware or suspicious user-agent PR.PS-05 (not PR.AA-01)
 - plus the subcategory for how it got through or what it exposes: network not protected/filtered PR.IR-01, unknown or unapproved software/devices ID.AM-02/ID.AM-01, unexpected network flows ID.AM-03, vulnerable asset ID.RA-01, tampered software ID.RA-09
 Use only 1 when only one really applies. Do not add DE.CM-01 (network monitoring) or DE.AE-02 to every rule - the IDS seeing the alert is not evidence about the organisation's outcome.
 Never use Govern (GV), Respond (RS), Recover (RC), Improvement (ID.IM) or physical subcategories (PR.AA-06, PR.IR-02, DE.CM-02) - a single network alert shows nothing about them.
+Traffic from a blocklisted / known-compromised IP (ET COMPROMISED, DROP, CINS, DShield) = PR.IR-01 0.5: it reached the network, it does not prove a local infection.
 
 Give "NA" for:
 - packet decoder, TCP stream and protocol-normalisation anomalies (bad header lengths, TCP window/timestamp/reset problems, truncated or oversized HTTP fields, out-of-order TLS hellos, QUIC decrypt failures)
@@ -165,6 +168,10 @@ EXAMPLES = [
      [S('PR.PS-02', 0.5, 'Outdated Java version in use'), S('ID.AM-02', 0.5, 'Unmanaged old software on host')]),
     ({'key': 'suricata:1:2019404', 'msg': 'ET DOS Potential Tsunami SYN Flood Denial Of Service Attempt', 'category': 'ET DOS', 'classtype': 'attempted-dos', 'severity': 'Major'},
      [S('PR.IR-04', 0.5, 'Flood attempt reached the network'), S('PR.IR-01', 0.5, 'Flood traffic not filtered')]),
+    ({'key': 'suricata:1:2008643', 'msg': 'ET USER_AGENTS Suspicious User-Agent Detected (Downloader1.2)', 'category': 'ET USER_AGENTS', 'classtype': 'trojan-activity', 'severity': 'Major'},
+     [S('PR.PS-05', 0.5, 'Suspicious downloader user-agent; malware possible'), S('PR.IR-01', 0.5, 'Suspicious traffic not blocked')]),
+    ({'key': 'suricata:1:2500038', 'msg': 'ET COMPROMISED Known Compromised or Hostile Host Traffic group 20', 'classtype': 'misc-attack'},
+     [S('PR.IR-01', 0.5, 'Traffic from known-bad host not blocked')]),
 ]
 
 def messages(rule, retry_note=None):
@@ -214,26 +221,7 @@ def parse(text, final=False):
         return [{'subcategory': None, 'score': 'NA', 'reason': 'No network-related outcome for this alert'}]
     return out or None   # keep every subcategory the model gives - no limit
 
-_PROVEN = re.compile(r'MALWARE-CNC|\bCNC\b|\bC2\b|check-?in|beacon|successful|exfil|ET MALWARE|ET TROJAN|ET PHISHING', re.I)
-
-# vulnerability / coding outcomes: an exploit seen on the wire does not prove it worked
-VULN = {'PR.PS-02', 'PR.PS-06', 'ID.RA-01'}
-
-def guard(rule, res):
-    """'attempt' rules only show an attack was tried: a 0 becomes 0.5 unless the rule shows infection/success.
-    PR.PS-02 / PR.PS-06 / ID.RA-01 are never 0 unless the rule shows infection/success.
-    Helper rules that never alert (noalert) are NA."""
-    if 'noalert' in (rule.get('rule_text') or ''):
-        return [{'subcategory': None, 'score': 'NA', 'reason': 'Helper rule; sets a flag, never alerts'}]
-    msg = rule.get('msg') or ''  # a few rules have no message
-    text = msg + ' ' + str(rule.get('category') or '')
-    said = bool(_PROVEN.search(text))   # the rule's own words show infection/success
-    proven = said or rule.get('classtype') == 'trojan-activity'
-    attempt = 'attempt' in msg.lower()
-    for c in res:
-        if c['score'] == 0 and ((attempt and not proven) or (c['subcategory'] in VULN and not said)):
-            c['score'] = 0.5
-    return res
+__NIST_RULES__
 
 def ask_batch(rules, retry_note=None):
     convs = [messages(r, retry_note) for r in rules]
@@ -270,7 +258,7 @@ for b in range(0, len(todo), BATCH):
         if res is None:
             bad.append(r)
         else:
-            done[r['key']] = guard(r, res)
+            done[r['key']] = guard(r, res)[0]
     if bad:  # one retry for answers that weren't valid JSON / used unknown or org-only IDs
         for r, text in zip(bad, ask_batch(bad, RETRY)):
             raw_log[r['key']] = text
@@ -278,7 +266,7 @@ for b in range(0, len(todo), BATCH):
             if res is None:
                 failed.append(r['key'])
             else:
-                done[r['key']] = guard(r, res)
+                done[r['key']] = guard(r, res)[0]
     save_json(done, OUT)
     save_json(raw_log, RAW)
     n = b + len(batch)
@@ -313,7 +301,7 @@ def cell(kind, src):
 
 
 nb = {
-    "cells": [cell("markdown", MD)] + [cell(k, s) for k, s in CELLS],
+    "cells": [cell("markdown", MD)] + [cell(k, s.replace("__NIST_RULES__", RULES_SRC)) for k, s in CELLS],
     "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
                  "language_info": {"name": "python"},
                  "kaggle": {"accelerator": "nvidiaTeslaT4", "isInternetEnabled": True}},
