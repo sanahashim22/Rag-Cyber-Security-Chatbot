@@ -1,10 +1,9 @@
 """
 iso_service.py
 --------------
-"ISO Compliance" tab: for each alert, the ISO/IEC 27001:2022 controls its
-rule relates to and their stored scores (iso_rule_controls.json, see
-iso_mapping.py), the alert's Following %, and the average over all alerts.
-Pure lookup + math, no LLM.
+"Compliance" tab: for each alert, the ISO/IEC 27001:2022 Annex A controls and the
+NIST CSF 2.0 Subcategories its rule relates to, with the scores Foundation-Sec-8B-Instruct
+gave them (kaggle_iso/results, kaggle_nist/results). Pure lookup + math, no LLM at run time.
 
 Per control: how many alerts scored it 1 / 0.5 / 0; its final score is the
 score most of those alerts gave (a tie goes to the lower score). The device
@@ -25,6 +24,7 @@ from typing import Any, Dict, List, Tuple
 import intel_lookup
 import iso_db_mapping
 import iso_mapping
+import nist_db_mapping
 
 from .classification_service import _resolve
 
@@ -214,23 +214,18 @@ def rule_descriptions(keys: List[str], messages: Dict[str, str] | None = None) -
     return out
 
 
-def assess(entries: List[Dict[str, Any]]) -> Dict[str, Any]:
-    """Only Foundation-Sec-8B-Instruct's per-rule mapping (kaggle_iso/results) is used;
-    a rule it hasn't mapped yet is "not_mapped" and left out of the score."""
-    m = iso_mapping.mapping()
-    names = m["controls"]
+def _alert(entry: Any) -> Dict[str, Any]:
+    a = entry.get("alert", entry) if isinstance(entry, dict) else {}
+    return a if isinstance(a, dict) else {}
+
+
+def _framework(entries: List[Any], keys: set, db_rows: Dict[str, List[Dict[str, Any]]],
+               names: Dict[str, str]) -> Dict[str, Any]:
+    """One framework's assessment (ISO controls or NIST subcategories - same maths for both)."""
     rows: List[Dict[str, Any]] = []
     failed: Counter = Counter()
     sources: Counter = Counter()
     partial: Counter = Counter()
-
-    def _alert(entry: Any) -> Dict[str, Any]:
-        a = entry.get("alert", entry) if isinstance(entry, dict) else {}
-        return a if isinstance(a, dict) else {}
-
-    # one batched query for every rule that isn't hand-mapped
-    keys = {iso_mapping.rule_key(a.get("engine"), a.get("gid"), a.get("sid")) for a in map(_alert, entries)}
-    db_rows = iso_db_mapping.lookup_many(sorted(keys))
 
     for i, entry in enumerate(entries, start=1):
         alert = entry.get("alert", entry) if isinstance(entry, dict) else {}
@@ -322,9 +317,31 @@ def assess(entries: List[Dict[str, Any]]) -> Dict[str, Any]:
         "sources": dict(sources),
         # distinct rules in these alerts, and how many of them Foundation-Sec has mapped
         "rules_total": len(keys),
-        # what each rule detects (the rule's own documentation), keyed by rule
-        "descriptions": rule_descriptions(sorted(k for k in keys if k), {r["rule"]: r["message"] for r in rows}),
         "rules_model": sum(1 for k in keys if k in db_rows),
         "mapped_by": iso_db_mapping.MODEL_NAME,
+    }
+
+
+def assess(entries: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """ISO/IEC 27001:2022 Annex A controls and NIST CSF 2.0 Subcategories for the same alerts.
+    Only Foundation-Sec-8B-Instruct's per-rule mappings are used (kaggle_iso/results and
+    kaggle_nist/results); a rule it hasn't mapped yet is "not_mapped" and left out of the score.
+    The ISO result is the top level (as before); the NIST one is under "nist"."""
+    m = iso_mapping.mapping()
+    keys = {iso_mapping.rule_key(a.get("engine"), a.get("gid"), a.get("sid")) for a in map(_alert, entries)}
+    ordered = sorted(keys)
+
+    iso = _framework(entries, keys, iso_db_mapping.lookup_many(ordered), m["controls"])
+    nist = _framework(entries, keys, nist_db_mapping.lookup_many(ordered), nist_db_mapping.subcategories())
+    # per-alert rows are only needed for the N/A list - keep the NIST part small
+    nist["rows"] = [r for r in nist["rows"] if r["status"] == "na"]
+
+    return {
+        **iso,
+        "framework": "ISO/IEC 27001:2022 Annex A",
+        "unit": "control",
         "source": m.get("source", ""),
+        "nist": {**nist, "framework": "NIST CSF 2.0", "unit": "subcategory", "source": "NIST Cybersecurity Framework (CSF) 2.0"},
+        # what each rule detects (the rule's own documentation), keyed by rule - shared by both frameworks
+        "descriptions": rule_descriptions([k for k in ordered if k], {r["rule"]: r["message"] for r in iso["rows"]}),
     }

@@ -5,7 +5,7 @@
 import { jsPDF } from 'jspdf'
 import { autoTable, type CellHookData, type RowInput, type UserOptions } from 'jspdf-autotable'
 import type { ClassificationResult, CountedValue, IsoResult, IsoScore, TopSignaturesResult } from '../api/types'
-import { ISO_INTRO, ISO_METHOD, pctText, reasonRows, scoreText } from '../components/IsoCompliance'
+import { ISO_INTRO, ISO_METHOD, frameworks, pctText, reasonRows, scoreText } from '../components/IsoCompliance'
 import { formatPKT } from '../components/Common'
 import { PRIORITY_WORD, buildSlices, colorFor, pct } from '../components/EventClassification'
 import { ENGINE_COLORS, ENGINE_LABEL, ruleId, time } from '../components/TopSignatures'
@@ -361,86 +361,97 @@ export function topSignaturesPdf(data: TopSignaturesResult, filename: string) {
   finish(doc, title, filename)
 }
 
-// ---------------------------------------------------------- ISO Compliance
+// ---------------------------------------------------------- Compliance (ISO + NIST)
 
 const ISO_COLORS: Record<string, [number, number, number]> = {
   ok: [46, 160, 67], partial: [214, 140, 0], fail: [215, 58, 58], na: [120, 128, 140],
 }
 const isoKey = (s: IsoScore) => (s === 'NA' ? 'na' : s === 1 ? 'ok' : s === 0.5 ? 'partial' : 'fail')
 
-export function isoCompliancePdf(data: IsoResult, scoreLabel: string, filename: string) {
-  const title = 'ISO/IEC 27001:2022 Compliance'
-  let { doc, y } = startReport(title, data.total)
+export function isoCompliancePdf(full: IsoResult, scoreLabel: string, filename: string) {
+  const title = 'Compliance: ISO/IEC 27001:2022 and NIST CSF 2.0'
+  let { doc, y } = startReport(title, full.total)
   y = paragraph(doc, y, ISO_INTRO + ' ' + ISO_METHOD)
+  const descriptions = full.descriptions ?? {}
+  const fws = frameworks(full, scoreLabel)
 
-  // headline
+  // headline: both device scores
   y += 2
-  doc.setFont('helvetica', 'bold').setFontSize(13).setTextColor(...TEXT)
-  doc.text(clean(`${scoreLabel}: ${pctText(data.score)}`), M, y + 4)
-  doc.setFont('helvetica', 'normal').setFontSize(8.5).setTextColor(...MUTED)
-  doc.text(clean(`Alerts assessed ${data.total} · scored ${data.scored} · N/A ${data.na} · not mapped yet ${data.not_mapped} · controls ${data.by_control.length}`), M, y + 9.5)
-  doc.text(clean(`Foundation-Sec has mapped ${data.rules_model} of the ${data.rules_total} rules in these alerts`), M, y + 14)
-  y += 19
+  doc.setFont('helvetica', 'bold').setFontSize(12).setTextColor(...TEXT)
+  fws.forEach((fw, i) => doc.text(clean(`${fw.scoreLabel}: ${pctText(fw.data.score)}`), M, y + 4 + i * 6))
+  y += 4 + fws.length * 6
+  y = paragraph(doc, y, 'Status: tick = followed (1), dash = partially followed (0.5), cross = not followed (0).') + 2
 
-  // compact per-control table: control | status mark | final score (the alert details follow below)
   // ZapfDingbats '4' = tick, '8' = cross; partial is a dash
   const DING: Record<string, string> = { ok: '4', fail: '8' }
   const statusCell = (s: IsoScore) => DING[isoKey(s)] ?? (isoKey(s) === 'partial' ? '-' : 'N/A')
-  const reasons = reasonRows(data)
-  const naRows = reasons.filter((r) => r.control === 'N/A')
-  const summary: { label: string; final: IsoScore | null }[] = [
-    ...data.by_control.map((c) => ({ label: `${c.control}\n${c.name}`, final: c.final as IsoScore })),
-    ...(naRows.length ? [{ label: `N/A\n${data.na} alerts with no control (left out of the score)`, final: null }] : []),
-  ]
-  if (summary.length) {
-    y = table(doc, {
-      startY: y,
-      head: [['Control', 'Status', 'Final score']],
-      body: summary.map((r) => [clean(r.label), r.final == null ? 'N/A' : statusCell(r.final), r.final == null ? '-' : scoreText(r.final)]),
-      foot: [[{ content: clean(`${scoreLabel} (average of ${data.by_control.length} control final scores)`), colSpan: 2 }, pctText(data.score)]],
-      showFoot: 'lastPage',
-      tableWidth: 120,
-      styles: { fontSize: 8 },
-      columnStyles: { 0: { fontStyle: 'bold' }, 1: { halign: 'center', cellWidth: 18 }, 2: { halign: 'center', cellWidth: 22 } },
-      didParseCell: (d: CellHookData) => {
-        if (d.section !== 'body') return
-        const r = summary[d.row.index]
-        if (!r || r.final == null || d.column.index === 0) return
-        d.cell.styles.textColor = ISO_COLORS[isoKey(r.final)]
-        d.cell.styles.fontStyle = 'bold'
-        if (d.column.index === 1 && DING[isoKey(r.final)]) { d.cell.styles.font = 'zapfdingbats'; d.cell.styles.fontStyle = 'normal'; d.cell.styles.fontSize = 11 }
-      },
-    }) + 3
-    y = paragraph(doc, y, 'Status: tick = followed (1), dash = partially followed (0.5), cross = not followed (0).') + 3
-  } else {
-    y = paragraph(doc, y, 'No scored controls - every alert is N/A or not mapped yet.')
-  }
 
-  // details per control (in the app these sit behind the eye button; a PDF shows them all)
-  y = heading(doc, y, 'Alerts and score reasons per control')
-  const detail = (rows: typeof reasons) => table(doc, {
-    startY: y,
-    head: [['Alert', 'Rule', 'Alerts', 'Score', 'Score reason', 'Rule description']],
-    body: rows.map((r) => [clean(r.message), r.rule, r.count, scoreText(r.score), clean(r.reason), clean(r.description || '-')]),
-    styles: { fontSize: 6.6 },
-    columnStyles: {
-      0: { cellWidth: 40 }, 1: { cellWidth: 25 }, 2: { halign: 'right', cellWidth: 11 },
-      3: { halign: 'center', cellWidth: 11 }, 4: { cellWidth: 34 },
-    },
-    didParseCell: (d: CellHookData) => {
-      if (d.section !== 'body' || d.column.index !== 3) return
-      const r = rows[d.row.index]
-      if (r) { d.cell.styles.textColor = ISO_COLORS[isoKey(r.score)]; d.cell.styles.fontStyle = 'bold' }
-    },
-  }) + 5
-  for (const c of data.by_control) {
-    y = heading(doc, y, `${c.control} ${c.name} - final score ${scoreText(c.final)}`, 9.5)
-    y = paragraph(doc, y, `Followed (1): ${c.followed} · Partially (0.5): ${c.partial} · Not followed (0): ${c.not_followed} · ${c.total} alerts`) + 1
-    y = detail(reasons.filter((r) => r.control === c.control))
-  }
-  if (naRows.length) {
-    y = heading(doc, y, `N/A - ${data.na} alerts with no control (left out of the score)`, 9.5)
-    y = detail(naRows)
+  for (const fw of fws) {
+    const data = fw.data
+    const Unit = fw.unit[0].toUpperCase() + fw.unit.slice(1)
+    y = heading(doc, y + 2, fw.title, 13)
+    doc.setFont('helvetica', 'normal').setFontSize(8.5).setTextColor(...MUTED)
+    y = ensure(doc, y, 10)
+    doc.text(clean(`Alerts assessed ${data.total} · scored ${data.scored} · N/A ${data.na} · not mapped yet ${data.not_mapped} · ${fw.units.toLowerCase()} ${data.by_control.length}`), M, y + 3)
+    doc.text(clean(`Foundation-Sec has mapped ${data.rules_model} of the ${data.rules_total} rules in these alerts`), M, y + 7.5)
+    y += 11
+
+    // compact table: control | status mark | final score (the alert details follow below)
+    const reasons = reasonRows(data, descriptions)
+    const naRows = reasons.filter((r) => r.control === 'N/A')
+    const summary: { label: string; final: IsoScore | null }[] = [
+      ...data.by_control.map((c) => ({ label: `${c.control}\n${c.name}`, final: c.final as IsoScore })),
+      ...(naRows.length ? [{ label: `N/A\n${data.na} alerts with no ${fw.unit} (left out of the score)`, final: null }] : []),
+    ]
+    if (summary.length) {
+      y = table(doc, {
+        startY: y,
+        head: [[Unit, 'Status', 'Final score']],
+        body: summary.map((r) => [clean(r.label), r.final == null ? 'N/A' : statusCell(r.final), r.final == null ? '-' : scoreText(r.final)]),
+        foot: [[{ content: clean(`${fw.scoreLabel} (average of ${data.by_control.length} ${fw.unit} final scores)`), colSpan: 2 }, pctText(data.score)]],
+        showFoot: 'lastPage',
+        tableWidth: 120,
+        styles: { fontSize: 8 },
+        columnStyles: { 0: { fontStyle: 'bold' }, 1: { halign: 'center', cellWidth: 18 }, 2: { halign: 'center', cellWidth: 22 } },
+        didParseCell: (d: CellHookData) => {
+          if (d.section !== 'body') return
+          const r = summary[d.row.index]
+          if (!r || r.final == null || d.column.index === 0) return
+          d.cell.styles.textColor = ISO_COLORS[isoKey(r.final)]
+          d.cell.styles.fontStyle = 'bold'
+          if (d.column.index === 1 && DING[isoKey(r.final)]) { d.cell.styles.font = 'zapfdingbats'; d.cell.styles.fontStyle = 'normal'; d.cell.styles.fontSize = 11 }
+        },
+      }) + 5
+    } else {
+      y = paragraph(doc, y, `No scored ${fw.units.toLowerCase()} - every alert is N/A or not mapped yet.`)
+    }
+
+    // details per control / subcategory (in the app these sit behind the eye button; a PDF shows them all)
+    y = heading(doc, y, `${fw.title}: alerts and score reasons per ${fw.unit}`, 10.5)
+    const detail = (rows: typeof reasons) => table(doc, {
+      startY: y,
+      head: [['Alert', 'Rule', 'Alerts', 'Score', 'Score reason', 'Rule description']],
+      body: rows.map((r) => [clean(r.message), r.rule, r.count, scoreText(r.score), clean(r.reason), clean(r.description || '-')]),
+      styles: { fontSize: 6.6 },
+      columnStyles: {
+        0: { cellWidth: 40 }, 1: { cellWidth: 25 }, 2: { halign: 'right', cellWidth: 11 },
+        3: { halign: 'center', cellWidth: 11 }, 4: { cellWidth: 34 },
+      },
+      didParseCell: (d: CellHookData) => {
+        if (d.section !== 'body' || d.column.index !== 3) return
+        const r = rows[d.row.index]
+        if (r) { d.cell.styles.textColor = ISO_COLORS[isoKey(r.score)]; d.cell.styles.fontStyle = 'bold' }
+      },
+    }) + 5
+    for (const c of data.by_control) {
+      y = heading(doc, y, `${c.control} ${c.name} - final score ${scoreText(c.final)}`, 9.5)
+      y = paragraph(doc, y, `Followed (1): ${c.followed} · Partially (0.5): ${c.partial} · Not followed (0): ${c.not_followed} · ${c.total} alerts`) + 1
+      y = detail(reasons.filter((r) => r.control === c.control))
+    }
+    if (naRows.length) {
+      y = heading(doc, y, `N/A - ${data.na} alerts with no ${fw.unit} (left out of the score)`, 9.5)
+      y = detail(naRows)
+    }
   }
   finish(doc, title, filename)
 }

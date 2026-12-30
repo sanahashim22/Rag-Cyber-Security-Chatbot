@@ -583,6 +583,33 @@
      "reason": "Free-certificate site, often abused, not filtered"
     }
    ]
+  },
+  "snort:3:65537": {
+   "before": [
+    {
+     "subcategory": "PR.PS-05",
+     "score": 0.5,
+     "reason": "Attack attempt on a specific vulnerability"
+    },
+    {
+     "subcategory": "ID.RA-01",
+     "score": 0.5,
+     "reason": "Vulnerable service reached and exploited"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": "PR.PS-02",
+     "score": 0.5,
+     "reason": "Exploit attempt on a known vulnerability"
+    },
+    {
+     "subcategory": "ID.RA-01",
+     "score": 0.5,
+     "reason": "Vulnerable service reached by exploit"
+    }
+   ],
+   "date": "2026-12-30"
   }
  }
 }

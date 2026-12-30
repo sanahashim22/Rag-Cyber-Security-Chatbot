@@ -30,7 +30,7 @@ export function SingleModelPanel({
   onBusyChange: (busy: boolean) => void
   collapseSignal?: number
   onModelChange?: (model: string) => void
-  /** Label of the average in the ISO Compliance tab ("Device ISO control score" in the Devices window). */
+  /** Label of the ISO average in the Compliance tab ("Device ISO control score" in the Devices window). */
   isoScoreLabel?: string
 }) {
   const [model, setModel] = useState(models[0])
@@ -159,7 +159,7 @@ export function SingleModelPanel({
               { key: 'analysis', label: '🧩 Analysis' },
               { key: 'classification', label: '🥧 Event Classification' },
               { key: 'signatures', label: '📊 Top Signatures' },
-              { key: 'iso', label: '🛡️ ISO Compliance' },
+              { key: 'iso', label: '🛡️ Compliance (ISO · NIST)' },
             ]}
           />
           {tab === 'ranking' && (
@@ -186,7 +186,7 @@ export function SingleModelPanel({
             <EventClassification entries={ranEntries} filename="event_classification.pdf" />
           )}
           {tab === 'signatures' && <TopSignatures entries={ranEntries} filename="top_signatures.pdf" />}
-          {tab === 'iso' && <IsoCompliance entries={ranEntries} filename="iso_compliance.pdf" scoreLabel={isoScoreLabel} />}
+          {tab === 'iso' && <IsoCompliance entries={ranEntries} filename="compliance_iso_nist.pdf" scoreLabel={isoScoreLabel} />}
           {tab === 'timing' && (
             <TimingView
               processed={result.processed}

@@ -352,7 +352,13 @@ export interface IsoResult {
   rules_total: number
   rules_model: number
   /** what each rule detects, from its own documentation (Talos / Suricata / Snort built-in), keyed by rule */
-  descriptions: Record<string, string>
+  descriptions?: Record<string, string>
   mapped_by: string
   source: string
+  /** "ISO/IEC 27001:2022 Annex A" or "NIST CSF 2.0" */
+  framework?: string
+  /** "control" (ISO) or "subcategory" (NIST) */
+  unit?: string
+  /** the same alerts assessed against NIST CSF 2.0 Subcategories (only its N/A rows are sent) */
+  nist?: IsoResult
 }
