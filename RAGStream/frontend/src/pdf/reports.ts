@@ -371,16 +371,16 @@ const isoKey = (s: IsoScore) => (s === 'NA' ? 'na' : s === 1 ? 'ok' : s === 0.5 
 export function isoCompliancePdf(full: IsoResult, scoreLabel: string, filename: string) {
   const title = 'Compliance: ISO/IEC 27001:2022 and NIST CSF 2.0'
   let { doc, y } = startReport(title, full.total)
-  y = paragraph(doc, y, ISO_INTRO + ' ' + ISO_METHOD)
+  y = paragraph(doc, y, ISO_INTRO + ' ' + ISO_METHOD, 10)
   const descriptions = full.descriptions ?? {}
   const fws = frameworks(full, scoreLabel)
 
   // headline: both device scores
   y += 2
-  doc.setFont('helvetica', 'bold').setFontSize(12).setTextColor(...TEXT)
-  fws.forEach((fw, i) => doc.text(clean(`${fw.scoreLabel}: ${pctText(fw.data.score)}`), M, y + 4 + i * 6))
-  y += 4 + fws.length * 6
-  y = paragraph(doc, y, 'Status: tick = followed (1), dash = partially followed (0.5), cross = not followed (0).') + 2
+  doc.setFont('helvetica', 'bold').setFontSize(13.5).setTextColor(...TEXT)
+  fws.forEach((fw, i) => doc.text(clean(`${fw.scoreLabel}: ${pctText(fw.data.score)}`), M, y + 5 + i * 7))
+  y += 5 + fws.length * 7
+  y = paragraph(doc, y, 'Status: tick = followed (1), dash = partially followed (0.5), cross = not followed (0).', 10) + 2
 
   // ZapfDingbats '4' = tick, '8' = cross; partial is a dash
   const DING: Record<string, string> = { ok: '4', fail: '8' }
@@ -389,12 +389,12 @@ export function isoCompliancePdf(full: IsoResult, scoreLabel: string, filename: 
   for (const fw of fws) {
     const data = fw.data
     const Unit = fw.unit[0].toUpperCase() + fw.unit.slice(1)
-    y = heading(doc, y + 2, fw.title, 13)
-    doc.setFont('helvetica', 'normal').setFontSize(8.5).setTextColor(...MUTED)
-    y = ensure(doc, y, 10)
-    doc.text(clean(`Alerts assessed ${data.total} · scored ${data.scored} · N/A ${data.na} · not mapped yet ${data.not_mapped} · ${fw.units.toLowerCase()} ${data.by_control.length}`), M, y + 3)
-    doc.text(clean(`Foundation-Sec has mapped ${data.rules_model} of the ${data.rules_total} rules in these alerts`), M, y + 7.5)
-    y += 11
+    y = heading(doc, y + 3, fw.title, 15)
+    doc.setFont('helvetica', 'normal').setFontSize(10).setTextColor(...MUTED)
+    y = ensure(doc, y, 12)
+    doc.text(clean(`Alerts assessed ${data.total} · scored ${data.scored} · N/A ${data.na} · not mapped yet ${data.not_mapped} · ${fw.units.toLowerCase()} ${data.by_control.length}`), M, y + 3.5)
+    doc.text(clean(`Foundation-Sec has mapped ${data.rules_model} of the ${data.rules_total} rules in these alerts`), M, y + 9)
+    y += 13
 
     // compact table: control | status mark | final score (the alert details follow below)
     const reasons = reasonRows(data, descriptions)
@@ -410,32 +410,32 @@ export function isoCompliancePdf(full: IsoResult, scoreLabel: string, filename: 
         body: summary.map((r) => [clean(r.label), r.final == null ? 'N/A' : statusCell(r.final), r.final == null ? '-' : scoreText(r.final)]),
         foot: [[{ content: clean(`${fw.scoreLabel} (average of ${data.by_control.length} ${fw.unit} final scores)`), colSpan: 2 }, pctText(data.score)]],
         showFoot: 'lastPage',
-        tableWidth: 120,
-        styles: { fontSize: 8 },
-        columnStyles: { 0: { fontStyle: 'bold' }, 1: { halign: 'center', cellWidth: 18 }, 2: { halign: 'center', cellWidth: 22 } },
+        tableWidth: 160,
+        styles: { fontSize: 10, cellPadding: 2 },
+        columnStyles: { 0: { fontStyle: 'bold' }, 1: { halign: 'center', cellWidth: 22 }, 2: { halign: 'center', cellWidth: 26 } },
         didParseCell: (d: CellHookData) => {
           if (d.section !== 'body') return
           const r = summary[d.row.index]
           if (!r || r.final == null || d.column.index === 0) return
           d.cell.styles.textColor = ISO_COLORS[isoKey(r.final)]
           d.cell.styles.fontStyle = 'bold'
-          if (d.column.index === 1 && DING[isoKey(r.final)]) { d.cell.styles.font = 'zapfdingbats'; d.cell.styles.fontStyle = 'normal'; d.cell.styles.fontSize = 11 }
+          if (d.column.index === 1 && DING[isoKey(r.final)]) { d.cell.styles.font = 'zapfdingbats'; d.cell.styles.fontStyle = 'normal'; d.cell.styles.fontSize = 13 }
         },
       }) + 5
     } else {
-      y = paragraph(doc, y, `No scored ${fw.units.toLowerCase()} - every alert is N/A or not mapped yet.`)
+      y = paragraph(doc, y, `No scored ${fw.units.toLowerCase()} - every alert is N/A or not mapped yet.`, 10)
     }
 
     // details per control / subcategory (in the app these sit behind the eye button; a PDF shows them all)
-    y = heading(doc, y, `${fw.title}: alerts and score reasons per ${fw.unit}`, 10.5)
+    y = heading(doc, y, `${fw.title}: alerts and score reasons per ${fw.unit}`, 12.5)
     const detail = (rows: typeof reasons) => table(doc, {
       startY: y,
       head: [['Alert', 'Rule', 'Alerts', 'Score', 'Score reason', 'Rule description']],
       body: rows.map((r) => [clean(r.message), r.rule, r.count, scoreText(r.score), clean(r.reason), clean(r.description || '-')]),
-      styles: { fontSize: 6.6 },
+      styles: { fontSize: 8.4, cellPadding: 1.6 },
       columnStyles: {
-        0: { cellWidth: 40 }, 1: { cellWidth: 25 }, 2: { halign: 'right', cellWidth: 11 },
-        3: { halign: 'center', cellWidth: 11 }, 4: { cellWidth: 34 },
+        0: { cellWidth: 40 }, 1: { cellWidth: 27 }, 2: { halign: 'right', cellWidth: 13 },
+        3: { halign: 'center', cellWidth: 13 }, 4: { cellWidth: 40 },
       },
       didParseCell: (d: CellHookData) => {
         if (d.section !== 'body' || d.column.index !== 3) return
@@ -444,12 +444,12 @@ export function isoCompliancePdf(full: IsoResult, scoreLabel: string, filename: 
       },
     }) + 5
     for (const c of data.by_control) {
-      y = heading(doc, y, `${c.control} ${c.name} - final score ${scoreText(c.final)}`, 9.5)
-      y = paragraph(doc, y, `Followed (1): ${c.followed} · Partially (0.5): ${c.partial} · Not followed (0): ${c.not_followed} · ${c.total} alerts`) + 1
+      y = heading(doc, y, `${c.control} ${c.name} - final score ${scoreText(c.final)}`, 11)
+      y = paragraph(doc, y, `Followed (1): ${c.followed} · Partially (0.5): ${c.partial} · Not followed (0): ${c.not_followed} · ${c.total} alerts`, 9.5) + 1
       y = detail(reasons.filter((r) => r.control === c.control))
     }
     if (naRows.length) {
-      y = heading(doc, y, `N/A - ${data.na} alerts with no ${fw.unit} (left out of the score)`, 9.5)
+      y = heading(doc, y, `N/A - ${data.na} alerts with no ${fw.unit} (left out of the score)`, 11)
       y = detail(naRows)
     }
   }

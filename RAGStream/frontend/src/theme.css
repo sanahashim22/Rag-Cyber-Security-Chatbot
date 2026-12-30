@@ -775,25 +775,29 @@ details.expander .expander-body > * + * { margin-top: 14px; }
 .iso-detail { max-height: 460px; overflow: auto; max-width: 1400px; padding: 8px 10px; border: 1px solid var(--border-card); border-radius: 8px; }
 
 /* Compliance tab: ISO (left) and NIST (right) side by side; stacked on narrow screens */
-.cmp-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; margin-top: 12px; align-items: start; }
+.cmp-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-top: 14px; align-items: start; }
 @media (max-width: 1100px) { .cmp-grid { grid-template-columns: minmax(0, 1fr); } }
-.cmp-panel { min-width: 0; border: 1px solid var(--border-card); border-radius: 10px; padding: 10px 12px; background: rgba(255, 255, 255, 0.015); }
+.cmp-panel { min-width: 0; border: 1px solid var(--border-card); border-radius: 10px; padding: 12px 14px; background: rgba(255, 255, 255, 0.015); }
 .cmp-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-.cmp-head h3 { margin: 0; font-size: 15px; color: var(--text-strong); }
-.cmp-score { font-size: 18px; font-weight: 800; color: var(--accent-blue); font-variant-numeric: tabular-nums; }
-.cmp-chips { margin-top: 6px; }
-.cmp-chips .stat-chip { font-size: 11.5px; padding: 2px 8px; }
-.cmp-note { margin: 6px 0 8px; font-size: 12px; }
+.cmp-head h3 { margin: 0; font-size: 17px; color: var(--text-strong); }
+.cmp-score { font-size: 20px; font-weight: 800; color: var(--accent-blue); font-variant-numeric: tabular-nums; }
+.cmp-chips { margin-top: 8px; }
+.cmp-note { margin: 8px 0 10px; font-size: 13.5px; }
 .cmp-panel .iso-compact { width: 100%; min-width: 0; }
-.cmp-panel .iso-table td { padding: 7px 9px; }
-.cmp-panel .iso-ctrl { min-width: 0; font-size: 13px; }
-.cmp-panel .iso-ctrl .small-muted { font-size: 11.5px; }
-.cmp-panel .iso-mark { font-size: 15px; min-width: 26px; }
-/* the eye box opens inside the panel: smaller text, scrolls sideways within the panel */
-.cmp-panel .iso-detail { max-width: none; font-size: 11.5px; padding: 6px 8px; }
-.cmp-panel .iso-detail .small-muted { font-size: 11px; }
-.cmp-panel .iso-reasons td, .cmp-panel .iso-reasons th { font-size: 11px; padding: 5px 7px; }
-.cmp-panel .iso-alert { min-width: 140px; }
-.cmp-panel .iso-rule { font-size: 10.5px; }
-.cmp-panel .iso-desc { min-width: 200px; max-width: 320px; }
-.cmp-panel .iso-badge { min-width: 24px; font-size: 10px; padding: 0 4px; }
+.cmp-panel .iso-table td { padding: 10px 12px; }
+.cmp-panel .iso-ctrl { min-width: 0; font-size: 14.5px; }
+.cmp-panel .iso-ctrl .small-muted { font-size: 13px; }
+/* the eye box opens inside the panel: everything wraps so nothing is cut at the right edge */
+.cmp-panel .iso-detail-row > td { padding: 4px 12px 12px 8px !important; }
+.cmp-panel .iso-detail { max-width: 100%; box-sizing: border-box; font-size: 13px; padding: 8px 14px 8px 10px; overflow-x: hidden; }
+.cmp-panel .iso-detail .small-muted { font-size: 12.5px; }
+.cmp-panel .iso-reasons { table-layout: fixed; width: 100%; overflow: visible; }
+.cmp-panel .iso-reasons td, .cmp-panel .iso-reasons th { font-size: 12.5px; padding: 7px 8px; white-space: normal; overflow-wrap: anywhere; word-break: normal; }
+.cmp-panel .iso-reasons th:nth-child(1) { width: 22%; }
+.cmp-panel .iso-reasons th:nth-child(2) { width: 15%; }
+.cmp-panel .iso-reasons th:nth-child(3) { width: 9%; }
+.cmp-panel .iso-reasons th:nth-child(4) { width: 9%; }
+.cmp-panel .iso-reasons th:nth-child(5) { width: 20%; }
+.cmp-panel .iso-alert, .cmp-panel .iso-desc { min-width: 0; max-width: none; }
+.cmp-panel .iso-rule { font-size: 11.5px; white-space: normal; overflow-wrap: anywhere; }
+.cmp-download { margin-top: 26px; padding-top: 4px; }

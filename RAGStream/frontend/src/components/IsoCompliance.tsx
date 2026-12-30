@@ -268,7 +268,7 @@ export function IsoCompliance({ entries, filename, scoreLabel }: { entries: Aler
         {fws.map((fw) => <FrameworkPanel key={fw.key} fw={fw} descriptions={descriptions} />)}
       </div>
 
-      <div style={{ marginTop: 10 }}>
+      <div className="cmp-download">
         <button onClick={download} disabled={downloading}>
           {downloading ? 'Preparing…' : '⬇ Download compliance report (.pdf)'}
         </button>
