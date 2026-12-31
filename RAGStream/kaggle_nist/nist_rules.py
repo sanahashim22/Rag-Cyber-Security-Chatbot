@@ -35,6 +35,9 @@ _C2_SESSION = re.compile(r'(Havoc|Sliver).*Certificate Observed|Shell Prompt Out
 # exploit seen on the wire, unless the words show it worked or left something behind
 _EXPLOIT_CATS = ('ET EXPLOIT', 'ET WEB_SPECIFIC_APPS')
 _EXPLOIT_DONE = re.compile(r'success|web ?shell|backdoor|\bCNC\b|\bC&C\b|\bC2\b|beacon|check-?in', re.I)
+# exploit-kit / skimmer / TDS site looked up or visited: a hacked site was reached, infection not shown
+_EK_VISIT = re.compile(r'Domain|DNS|TLS SNI|Skimmer|TDS|Landing|Redirect', re.I)
+_EK_DONE = re.compile(r'\bCnC\b|\bC2\b|\bC&C\b|check-?in|beacon|payload|succ?ess|exfil', re.I)
 # fingerprint / threat-hunting rules: hints, not proof
 _HINT_CATS = ('ET JA3', 'ET HUNTING')
 
@@ -58,8 +61,9 @@ def guard(rule, res):
     phish_page = bool(_PHISH_PAGE.search(msg)) and bool(_PHISH_SOFT.search(msg)) and not _PHISH_DONE.search(msg)
     cat = cat.split()[0] + ' ' + cat.split()[1] if len(cat.split()) > 1 else cat   # exact: 'ET EXPLOIT' is not 'ET EXPLOIT_KIT'
     exploit = cat in _EXPLOIT_CATS and not _EXPLOIT_DONE.search(msg)
-    hint = cat in _HINT_CATS and 'success' not in low
+    hint = cat in _HINT_CATS and 'success' not in low and not webshell
     adware = cat == 'ET ADWARE_PUP'
+    ek_visit = cat == 'ET EXPLOIT_KIT' and bool(_EK_VISIT.search(msg)) and not _EK_DONE.search(msg)
 
     # user-agent rules: about malware / unwanted software on the host (PR.PS-05), not credentials (PR.AA-01)
     if 'user-agent' in low or 'user agent' in low:
@@ -99,6 +103,11 @@ def guard(rule, res):
         if c['score'] == 0 and exploit:
             c['score'] = 0.5
             changed.append('exploit attempt 0 -> 0.5')
+        if c['score'] == 0 and ek_visit:
+            c['score'] = 0.5
+            if c['subcategory'] == 'PR.PS-05':
+                c['reason'] = 'Hacked/exploit-kit site reached; infection not shown'
+            changed.append('exploit-kit site visit 0 -> 0.5')
         if c['score'] == 0 and hint:
             c['score'] = 0.5
             changed.append('JA3/hunting hint 0 -> 0.5')
