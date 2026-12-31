@@ -1,0 +1,818 @@
+{
+ "chunk06": {
+  "suricata:1:2036504": {
+   "msg": "ET INFO F5 BIG-IP Exposed REST API GET (flowbit set)",
+   "changes": [
+    "helper rule -> NA"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "Exposed API endpoint detected"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "Helper rule; sets a flag, never alerts"
+    }
+   ]
+  },
+  "suricata:1:2036877": {
+   "msg": "ET WEB_CLIENT [TW] WEBDAV UA",
+   "changes": [
+    "helper rule -> NA"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.AA-03",
+     "score": 0.5,
+     "reason": "WebDAV access attempt; authentication not proven"
+    },
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "WebDAV traffic reached the server"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "Helper rule; sets a flag, never alerts"
+    }
+   ]
+  },
+  "suricata:1:2037239": {
+   "msg": "ET MALWARE MSIL/PSW.Agent.SUD Zipped Data Exfil (set)",
+   "changes": [
+    "helper rule -> NA"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.DS-01",
+     "score": 0,
+     "reason": "Data exfiltration attempt detected"
+    },
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "Exfiltration traffic not blocked"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "Helper rule; sets a flag, never alerts"
+    }
+   ]
+  },
+  "suricata:1:2037958": {
+   "msg": "ET JA3 Hash - DeimosC2 Agent Activity (set)",
+   "changes": [
+    "helper rule -> NA"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.PS-05",
+     "score": 0.5,
+     "reason": "Potential malware C2 traffic detected"
+    },
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "C2 traffic not blocked"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "Helper rule; sets a flag, never alerts"
+    }
+   ]
+  },
+  "suricata:1:2038591": {
+   "msg": "ET HUNTING Possible Obfuscator io JavaScript Obfuscation Exclusion",
+   "changes": [
+    "helper rule -> NA"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.PS-06",
+     "score": 0.5,
+     "reason": "Obfuscated JavaScript may indicate malicious intent"
+    },
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "Obfuscated traffic reached the network"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "Helper rule; sets a flag, never alerts"
+    }
+   ]
+  },
+  "suricata:1:2039122": {
+   "msg": "ET MALWARE Win32/RM3Loader Activity (set)",
+   "changes": [
+    "helper rule -> NA"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.PS-05",
+     "score": 0,
+     "reason": "Malware loader activity detected"
+    },
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "Malware traffic not blocked"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "Helper rule; sets a flag, never alerts"
+    }
+   ]
+  },
+  "suricata:1:2041646": {
+   "msg": "ET EXPLOIT Xiongmai/HiSilicon DVR - OpenTelnet Inbound - Possilbe CVE-2020-22253 Attempt",
+   "changes": [
+    "helper rule -> NA"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.PS-02",
+     "score": 0.5,
+     "reason": "Exploit attempt against DVR software"
+    },
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "Exploit traffic reached the device"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "Helper rule; sets a flag, never alerts"
+    }
+   ]
+  }
+ },
+ "chunk07": {
+  "suricata:1:2044066": {
+   "msg": "ET MALWARE Win32/Kumquat Loader Activity (Connect)",
+   "changes": [
+    "helper rule -> NA"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.PS-05",
+     "score": 0,
+     "reason": "Kumquat Loader traffic from infected host"
+    },
+    {
+     "subcategory": "PR.PS-02",
+     "score": 0.5,
+     "reason": "Host likely missing patch for exploited vulnerability"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "Helper rule; sets a flag, never alerts"
+    }
+   ]
+  },
+  "suricata:1:2044347": {
+   "msg": "ET MALWARE NimPlant Register Activity (GET)",
+   "changes": [
+    "helper rule -> NA"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.PS-05",
+     "score": 0,
+     "reason": "Malware CnC GET request detected"
+    },
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "Malware traffic not blocked"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "Helper rule; sets a flag, never alerts"
+    }
+   ]
+  },
+  "suricata:1:2044449": {
+   "msg": "ET RETIRED Parallax CnC Activity M18 (set)",
+   "changes": [
+    "helper rule -> NA"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.PS-05",
+     "score": 0,
+     "reason": "Malware CnC traffic detected"
+    },
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "CnC traffic not blocked"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "Helper rule; sets a flag, never alerts"
+    }
+   ]
+  },
+  "suricata:1:2045638": {
+   "msg": "ET MALWARE FSB Snake CnC Activity Outbound via TCP (AA23-129A) M1",
+   "changes": [
+    "helper rule -> NA"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.PS-05",
+     "score": 0,
+     "reason": "Malware CnC traffic detected"
+    },
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "CnC traffic not blocked"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "Helper rule; sets a flag, never alerts"
+    }
+   ]
+  },
+  "suricata:1:2045639": {
+   "msg": "ET MALWARE FSB Snake CnC Activity Outbound via TCP (AA23-129A) M2",
+   "changes": [
+    "helper rule -> NA"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.PS-05",
+     "score": 0,
+     "reason": "Malware CnC traffic detected"
+    },
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "CnC traffic not blocked"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "Helper rule; sets a flag, never alerts"
+    }
+   ]
+  },
+  "suricata:1:2045640": {
+   "msg": "ET MALWARE FSB Snake CnC Activity Inbound via TCP (AA23-129A) M1",
+   "changes": [
+    "helper rule -> NA"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.PS-05",
+     "score": 0,
+     "reason": "Malware CnC traffic detected"
+    },
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "CnC traffic not blocked"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "Helper rule; sets a flag, never alerts"
+    }
+   ]
+  },
+  "suricata:1:2045641": {
+   "msg": "ET MALWARE FSB Snake CnC Activity Inbound via TCP (AA23-129A) M2",
+   "changes": [
+    "helper rule -> NA"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.PS-05",
+     "score": 0,
+     "reason": "Malware CnC traffic detected"
+    },
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "CnC traffic not blocked"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "Helper rule; sets a flag, never alerts"
+    }
+   ]
+  },
+  "suricata:1:2045642": {
+   "msg": "ET MALWARE FSB Snake CnC Activity Inbound via TCP (AA23-129A) M3",
+   "changes": [
+    "helper rule -> NA"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.PS-05",
+     "score": 0,
+     "reason": "Malware CnC traffic detected"
+    },
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "CnC traffic not blocked"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "Helper rule; sets a flag, never alerts"
+    }
+   ]
+  },
+  "suricata:1:2046618": {
+   "msg": "ET MALWARE Suspected Kimsuky Related Activity (set)",
+   "changes": [
+    "helper rule -> NA"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.PS-05",
+     "score": 0,
+     "reason": "Malware activity detected, infection not proven"
+    },
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "Malware traffic not blocked"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "Helper rule; sets a flag, never alerts"
+    }
+   ]
+  },
+  "suricata:1:2046907": {
+   "msg": "ET MALWARE NanoCore RAT Keepalive 1",
+   "changes": [
+    "helper rule -> NA"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.PS-05",
+     "score": 0,
+     "reason": "NanoCore RAT keepalive traffic from infected host"
+    },
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "RAT traffic not blocked"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "Helper rule; sets a flag, never alerts"
+    }
+   ]
+  },
+  "suricata:1:2046908": {
+   "msg": "ET MALWARE NanoCore RAT Keepalive 2",
+   "changes": [
+    "helper rule -> NA"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.PS-05",
+     "score": 0,
+     "reason": "NanoCore RAT keepalive traffic from infected host"
+    },
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "RAT traffic not blocked"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "Helper rule; sets a flag, never alerts"
+    }
+   ]
+  },
+  "suricata:1:2046912": {
+   "msg": "ET MALWARE NanoCore RAT Keepalive 3",
+   "changes": [
+    "helper rule -> NA"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.PS-05",
+     "score": 0,
+     "reason": "NanoCore RAT keepalive traffic from infected host"
+    },
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "RAT traffic not blocked"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "Helper rule; sets a flag, never alerts"
+    }
+   ]
+  },
+  "suricata:1:2046913": {
+   "msg": "ET MALWARE NanoCore RAT Keepalive 4",
+   "changes": [
+    "helper rule -> NA"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.PS-05",
+     "score": 0,
+     "reason": "NanoCore RAT keepalive traffic from infected host"
+    },
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "RAT traffic not blocked"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "Helper rule; sets a flag, never alerts"
+    }
+   ]
+  },
+  "suricata:1:2047032": {
+   "msg": "ET MALWARE Suspected Donot Group Related Activity (POST)",
+   "changes": [
+    "helper rule -> NA"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.PS-05",
+     "score": 0,
+     "reason": "Malware activity detected, infection not proven"
+    },
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "Malware traffic not blocked"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "Helper rule; sets a flag, never alerts"
+    }
+   ]
+  },
+  "suricata:1:2047945": {
+   "msg": "ET MALWARE Win32/Bumblebee Loader Checkin Activity (set)",
+   "changes": [
+    "helper rule -> NA"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.PS-05",
+     "score": 0,
+     "reason": "Bumblebee Loader check-in from infected host"
+    },
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "Malware C2 traffic not blocked"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "Helper rule; sets a flag, never alerts"
+    }
+   ]
+  },
+  "suricata:1:2048389": {
+   "msg": "ET EXPLOIT Suspected Exim External Auth Overflow (CVE-2023-4115) set",
+   "changes": [
+    "helper rule -> NA"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.PS-02",
+     "score": 0.5,
+     "reason": "Exploit attempt; successful compromise likely"
+    },
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "Exploit traffic reached the server"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "Helper rule; sets a flag, never alerts"
+    }
+   ]
+  }
+ },
+ "chunk08": {
+  "suricata:1:2049096": {
+   "msg": "ET EXPLOIT Possible Atlassian Confluence Improper Authentication Validation Exploitation Attempt set (CVE-2023-22518)",
+   "changes": [
+    "helper rule -> NA"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.PS-02",
+     "score": 0.5,
+     "reason": "Exploit attempt; vulnerability not proven to be present"
+    },
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "Exploit traffic reached the server"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "Helper rule; sets a flag, never alerts"
+    }
+   ]
+  },
+  "suricata:1:2049231": {
+   "msg": "ET MALWARE Latrodectus Alive Request (GET)",
+   "changes": [
+    "helper rule -> NA"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.PS-05",
+     "score": 0,
+     "reason": "Latrodectus malware communication detected"
+    },
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "Malware traffic not blocked"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "Helper rule; sets a flag, never alerts"
+    }
+   ]
+  },
+  "suricata:1:2049314": {
+   "msg": "ET WEB_CLIENT PROPFIND Method Xbit Set",
+   "changes": [
+    "helper rule -> NA"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "Web client using potentially risky method"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "Helper rule; sets a flag, never alerts"
+    }
+   ]
+  },
+  "suricata:1:2049698": {
+   "msg": "ET MALWARE Win32/Spyder CnC Checkin",
+   "changes": [
+    "helper rule -> NA"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.PS-05",
+     "score": 0,
+     "reason": "Infected host communicating with CnC server"
+    },
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "CnC traffic not blocked"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "Helper rule; sets a flag, never alerts"
+    }
+   ]
+  },
+  "suricata:1:2049799": {
+   "msg": "ET MALWARE Malicious Loader Related Activity (GET)",
+   "changes": [
+    "helper rule -> NA"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.PS-05",
+     "score": 0,
+     "reason": "Malicious loader activity detected"
+    },
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "Malicious GET request reached the network"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "Helper rule; sets a flag, never alerts"
+    }
+   ]
+  },
+  "suricata:1:2049898": {
+   "msg": "ET MALWARE Suspected Generic PHP Backdoor Activity M1",
+   "changes": [
+    "helper rule -> NA"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.PS-06",
+     "score": 0.5,
+     "reason": "Potential backdoor activity detected"
+    },
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "Backdoor traffic not blocked"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "Helper rule; sets a flag, never alerts"
+    }
+   ]
+  },
+  "suricata:1:2049899": {
+   "msg": "ET MALWARE Suspected Generic PHP Backdoor Activity M2",
+   "changes": [
+    "helper rule -> NA"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.PS-06",
+     "score": 0.5,
+     "reason": "Potential backdoor activity detected"
+    },
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "Backdoor traffic not blocked"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "Helper rule; sets a flag, never alerts"
+    }
+   ]
+  },
+  "suricata:1:2052523": {
+   "msg": "ET MALWARE AutoIt3.exe Downloaded via Powershell",
+   "changes": [
+    "helper rule -> NA"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.PS-05",
+     "score": 0.5,
+     "reason": "Malware delivered; run not proven"
+    },
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "Malware download attempt not blocked"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "Helper rule; sets a flag, never alerts"
+    }
+   ]
+  },
+  "suricata:1:2053705": {
+   "msg": "ET EXPLOIT [TW] Possible MSXMLHTTP Request",
+   "changes": [
+    "helper rule -> NA"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.PS-06",
+     "score": 0.5,
+     "reason": "Potential exploit attempt via MSXMLHTTP"
+    },
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "Exploit traffic reached the network"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "Helper rule; sets a flag, never alerts"
+    }
+   ]
+  },
+  "suricata:1:2054405": {
+   "msg": "ET INFO HTTP GET for JPG File (flowbit set)",
+   "changes": [
+    "helper rule -> NA"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.DS-02",
+     "score": 0.5,
+     "reason": "HTTP GET for image file over HTTP"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "Helper rule; sets a flag, never alerts"
+    }
+   ]
+  }
+ }
+}
