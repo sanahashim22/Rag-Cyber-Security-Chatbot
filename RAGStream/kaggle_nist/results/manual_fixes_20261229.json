@@ -623,6 +623,19 @@
     }
    ],
    "why": "Model chose PR.DS-09, which is not a CSF 2.0 subcategory, so the rule was left unmapped"
+  },
+  "suricata:1:2042881": {
+   "part": "chunk07",
+   "date": "2026-12-31",
+   "before": null,
+   "after": [
+    {
+     "subcategory": "ID.AM-02",
+     "score": 0.5,
+     "reason": "Remote management software installed; not approved"
+    }
+   ],
+   "why": "Model chose PR.SC-05, which is not a CSF 2.0 subcategory, so the rule was left unmapped"
   }
  }
 }

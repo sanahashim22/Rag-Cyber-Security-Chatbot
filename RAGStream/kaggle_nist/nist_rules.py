@@ -28,8 +28,10 @@ _WEBSHELL = re.compile(r'web ?shell', re.I)
 _DOMAIN_PAREN = re.compile(r'\([^)]*\s\.[^)]*\)')
 # phishing page reached / possible phishing: the user has not been shown to give anything away
 _PHISH_PAGE = re.compile(r'phish', re.I)
-_PHISH_SOFT = re.compile(r'landing|possible|suspicious', re.I)
-_PHISH_DONE = re.compile(r'success|\bPOST\b|submit|exfil', re.I)
+_PHISH_SOFT = re.compile(r'landing|possible|suspicious|DNS Query|DNS Lookup|TLS SNI|HTTP HOST|Domain|Redirect', re.I)
+_PHISH_DONE = re.compile(r'succ?ess|\bPOST\b|submit|exfil|\bCnC\b|\bC2\b|\bC&C\b|Netwire', re.I)   # ET sometimes writes "Sucessful"
+# the alert itself shows a live session with an attacker's C2 server / an attacker shell
+_C2_SESSION = re.compile(r'(Havoc|Sliver).*Certificate Observed|Shell Prompt Outbound', re.I)
 # exploit seen on the wire, unless the words show it worked or left something behind
 _EXPLOIT_CATS = ('ET EXPLOIT', 'ET WEB_SPECIFIC_APPS')
 _EXPLOIT_DONE = re.compile(r'success|web ?shell|backdoor|\bCNC\b|\bC&C\b|\bC2\b|beacon|check-?in', re.I)
@@ -113,6 +115,13 @@ def guard(rule, res):
             c['score'] = 0.5
             c['reason'] = 'Policy-violating app traffic not blocked'
             changed.append('chat/P2P/games 1 -> 0.5')
+    if _C2_SESSION.search(msg) and res and not any(c['score'] == 0 for c in res):
+        scored = [c for c in res if c['score'] != 'NA']
+        if scored:
+            c = next((x for x in scored if x['subcategory'] == 'PR.PS-05'), scored[0])
+            c['score'] = 0
+            c['reason'] = 'Live session with attacker C2/shell'
+            changed.append('C2 session 0.5 -> 0')
     if webshell and res and not any(c['score'] == 0 for c in res):
         scored = [c for c in res if c['score'] != 'NA']
         if scored:
