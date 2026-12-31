@@ -87306,5 +87306,876 @@
     }
    ]
   }
+ },
+ "chunk09": {
+  "suricata:1:2055649": {
+   "msg": "ET HUNTING Byte-order mark UTF-7",
+   "changes": [
+    "helper rule -> NA"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.DS-02",
+     "score": 0.5,
+     "reason": "Potential encoding anomaly detected"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "Helper rule; sets a flag, never alerts"
+    }
+   ]
+  },
+  "suricata:1:2057160": {
+   "msg": "ET MALWARE Win32/BugSleep CnC Checkin",
+   "changes": [
+    "helper rule -> NA"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.PS-05",
+     "score": 0,
+     "reason": "Infected host communicating with CnC server"
+    },
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "CnC traffic not blocked"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "Helper rule; sets a flag, never alerts"
+    }
+   ]
+  },
+  "suricata:1:2057736": {
+   "msg": "ET HUNTING Win32/BROOXML Document Fingerprint",
+   "changes": [
+    "helper rule -> NA"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.PS-05",
+     "score": 0.5,
+     "reason": "Malware document detected; infection not proven"
+    },
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "Malicious document traffic not blocked"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "Helper rule; sets a flag, never alerts"
+    }
+   ]
+  },
+  "suricata:1:2059170": {
+   "msg": "ET WEB_SPECIFIC_APPS Ivanti Connect Secure VPN IF-T/TLS HTTP Request",
+   "changes": [
+    "helper rule -> NA"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "Potential malicious activity detected on VPN"
+    },
+    {
+     "subcategory": "PR.PS-01",
+     "score": 0.5,
+     "reason": "Insecure configuration or exploit attempt"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "Helper rule; sets a flag, never alerts"
+    }
+   ]
+  },
+  "suricata:1:2059284": {
+   "msg": "ET INFO Windows Update/Microsoft FP Flowbit M2",
+   "changes": [
+    "helper rule -> NA"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.DS-02",
+     "score": 1,
+     "reason": "Legitimate Windows Update traffic"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "Helper rule; sets a flag, never alerts"
+    }
+   ]
+  },
+  "suricata:1:2059285": {
+   "msg": "ET INFO Windows Update/Microsoft FP Flowbit M3",
+   "changes": [
+    "helper rule -> NA"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.DS-02",
+     "score": 1,
+     "reason": "Legitimate Windows Update traffic"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "Helper rule; sets a flag, never alerts"
+    }
+   ]
+  },
+  "suricata:1:2059288": {
+   "msg": "ET INFO Windows Update/Microsoft FP Flowbit M4",
+   "changes": [
+    "helper rule -> NA"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.DS-02",
+     "score": 1,
+     "reason": "Legitimate Windows Update traffic"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "Helper rule; sets a flag, never alerts"
+    }
+   ]
+  },
+  "suricata:1:2059710": {
+   "msg": "ET WEB_SPECIFIC_APPS Next.js Forced Caching via x-now-route-matches HTTP Header (CVE-2024-46982)",
+   "changes": [
+    "helper rule -> NA"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.PS-06",
+     "score": 0.5,
+     "reason": "Exploit attempt against Next.js application"
+    },
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "Attack traffic reached the web server"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "Helper rule; sets a flag, never alerts"
+    }
+   ]
+  }
+ },
+ "chunk10": {
+  "suricata:1:2060763": {
+   "msg": "ET PHISHING TA453 Domain in TLS SNI",
+   "changes": [
+    "phishing page 0 -> 0.5"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.AA-01",
+     "score": 0,
+     "reason": "Phishing attempt detected; credentials exposed"
+    },
+    {
+     "subcategory": "PR.DS-02",
+     "score": 0.5,
+     "reason": "Phishing site using TLS; data in transit not encrypted"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": "PR.AA-01",
+     "score": 0.5,
+     "reason": "Credentials at risk; theft not proven"
+    },
+    {
+     "subcategory": "PR.DS-02",
+     "score": 0.5,
+     "reason": "Phishing site using TLS; data in transit not encrypted"
+    }
+   ]
+  },
+  "suricata:1:2060764": {
+   "msg": "ET PHISHING TA453 Domain in TLS SNI",
+   "changes": [
+    "phishing page 0 -> 0.5"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.AA-01",
+     "score": 0,
+     "reason": "Phishing attempt detected; credentials at risk"
+    },
+    {
+     "subcategory": "PR.DS-02",
+     "score": 0.5,
+     "reason": "Potential data exfiltration via phishing"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": "PR.AA-01",
+     "score": 0.5,
+     "reason": "Credentials at risk; theft not proven"
+    },
+    {
+     "subcategory": "PR.DS-02",
+     "score": 0.5,
+     "reason": "Potential data exfiltration via phishing"
+    }
+   ]
+  },
+  "suricata:1:2060765": {
+   "msg": "ET PHISHING TA453 Domain in TLS SNI",
+   "changes": [
+    "phishing page 0 -> 0.5"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.AA-01",
+     "score": 0,
+     "reason": "Phishing attempt detected; credentials at risk"
+    },
+    {
+     "subcategory": "PR.DS-02",
+     "score": 0.5,
+     "reason": "Phishing site using TLS; data in transit not encrypted securely"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": "PR.AA-01",
+     "score": 0.5,
+     "reason": "Credentials at risk; theft not proven"
+    },
+    {
+     "subcategory": "PR.DS-02",
+     "score": 0.5,
+     "reason": "Phishing site using TLS; data in transit not encrypted securely"
+    }
+   ]
+  },
+  "suricata:1:2060766": {
+   "msg": "ET PHISHING TA453 Domain in TLS SNI",
+   "changes": [
+    "phishing page 0 -> 0.5"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.AA-01",
+     "score": 0,
+     "reason": "Phishing attempt detected; credentials exposed"
+    },
+    {
+     "subcategory": "PR.DS-02",
+     "score": 0.5,
+     "reason": "Phishing site using TLS; data in transit not encrypted"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": "PR.AA-01",
+     "score": 0.5,
+     "reason": "Credentials at risk; theft not proven"
+    },
+    {
+     "subcategory": "PR.DS-02",
+     "score": 0.5,
+     "reason": "Phishing site using TLS; data in transit not encrypted"
+    }
+   ]
+  },
+  "suricata:1:2060767": {
+   "msg": "ET PHISHING TA453 Domain in TLS SNI",
+   "changes": [
+    "phishing page 0 -> 0.5"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.AA-01",
+     "score": 0,
+     "reason": "Phishing attempt detected; credentials exposed"
+    },
+    {
+     "subcategory": "PR.DS-02",
+     "score": 0.5,
+     "reason": "Phishing site using TLS; data in transit not encrypted"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": "PR.AA-01",
+     "score": 0.5,
+     "reason": "Credentials at risk; theft not proven"
+    },
+    {
+     "subcategory": "PR.DS-02",
+     "score": 0.5,
+     "reason": "Phishing site using TLS; data in transit not encrypted"
+    }
+   ]
+  },
+  "suricata:1:2060768": {
+   "msg": "ET PHISHING TA453 Domain in TLS SNI",
+   "changes": [
+    "phishing page 0 -> 0.5"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.AA-01",
+     "score": 0,
+     "reason": "Phishing attempt detected; credentials exposed"
+    },
+    {
+     "subcategory": "PR.DS-02",
+     "score": 0.5,
+     "reason": "Phishing site using TLS; data in transit not encrypted"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": "PR.AA-01",
+     "score": 0.5,
+     "reason": "Credentials at risk; theft not proven"
+    },
+    {
+     "subcategory": "PR.DS-02",
+     "score": 0.5,
+     "reason": "Phishing site using TLS; data in transit not encrypted"
+    }
+   ]
+  },
+  "suricata:1:2060769": {
+   "msg": "ET PHISHING TA453 Domain in TLS SNI",
+   "changes": [
+    "phishing page 0 -> 0.5"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.AA-01",
+     "score": 0,
+     "reason": "Phishing attempt detected; credentials at risk"
+    },
+    {
+     "subcategory": "PR.DS-02",
+     "score": 0.5,
+     "reason": "Potential data exfiltration via phishing"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": "PR.AA-01",
+     "score": 0.5,
+     "reason": "Credentials at risk; theft not proven"
+    },
+    {
+     "subcategory": "PR.DS-02",
+     "score": 0.5,
+     "reason": "Potential data exfiltration via phishing"
+    }
+   ]
+  },
+  "suricata:1:2060770": {
+   "msg": "ET PHISHING TA453 Domain in TLS SNI",
+   "changes": [
+    "phishing page 0 -> 0.5"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.AA-01",
+     "score": 0,
+     "reason": "Phishing attempt with potential credential theft"
+    },
+    {
+     "subcategory": "PR.DS-02",
+     "score": 0.5,
+     "reason": "Potential insecure TLS connection"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": "PR.AA-01",
+     "score": 0.5,
+     "reason": "Credentials at risk; theft not proven"
+    },
+    {
+     "subcategory": "PR.DS-02",
+     "score": 0.5,
+     "reason": "Potential insecure TLS connection"
+    }
+   ]
+  },
+  "suricata:1:2060771": {
+   "msg": "ET PHISHING TA453 Domain in TLS SNI",
+   "changes": [
+    "phishing page 0 -> 0.5"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.AA-01",
+     "score": 0,
+     "reason": "Phishing attempt with potential credential theft"
+    },
+    {
+     "subcategory": "PR.DS-02",
+     "score": 0.5,
+     "reason": "Potential insecure TLS connection"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": "PR.AA-01",
+     "score": 0.5,
+     "reason": "Credentials at risk; theft not proven"
+    },
+    {
+     "subcategory": "PR.DS-02",
+     "score": 0.5,
+     "reason": "Potential insecure TLS connection"
+    }
+   ]
+  },
+  "suricata:1:2060772": {
+   "msg": "ET PHISHING TA453 Domain in TLS SNI",
+   "changes": [
+    "phishing page 0 -> 0.5"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.AA-01",
+     "score": 0,
+     "reason": "Phishing attempt with TLS SNI; credentials exposed"
+    },
+    {
+     "subcategory": "PR.DS-02",
+     "score": 0.5,
+     "reason": "Phishing site using TLS; data in transit not encrypted properly"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": "PR.AA-01",
+     "score": 0.5,
+     "reason": "Credentials at risk; theft not proven"
+    },
+    {
+     "subcategory": "PR.DS-02",
+     "score": 0.5,
+     "reason": "Phishing site using TLS; data in transit not encrypted properly"
+    }
+   ]
+  },
+  "suricata:1:2060773": {
+   "msg": "ET PHISHING TA453 Domain in TLS SNI",
+   "changes": [
+    "phishing page 0 -> 0.5"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.AA-01",
+     "score": 0,
+     "reason": "Phishing attempt with potential credential theft"
+    },
+    {
+     "subcategory": "PR.DS-02",
+     "score": 0.5,
+     "reason": "Potential insecure TLS connection"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": "PR.AA-01",
+     "score": 0.5,
+     "reason": "Credentials at risk; theft not proven"
+    },
+    {
+     "subcategory": "PR.DS-02",
+     "score": 0.5,
+     "reason": "Potential insecure TLS connection"
+    }
+   ]
+  },
+  "suricata:1:2060774": {
+   "msg": "ET PHISHING TA453 Domain in TLS SNI",
+   "changes": [
+    "phishing page 0 -> 0.5"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.AA-01",
+     "score": 0,
+     "reason": "Phishing attempt with TLS SNI; credentials exposed"
+    },
+    {
+     "subcategory": "PR.DS-02",
+     "score": 0.5,
+     "reason": "Phishing site using TLS; data in transit not encrypted properly"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": "PR.AA-01",
+     "score": 0.5,
+     "reason": "Credentials at risk; theft not proven"
+    },
+    {
+     "subcategory": "PR.DS-02",
+     "score": 0.5,
+     "reason": "Phishing site using TLS; data in transit not encrypted properly"
+    }
+   ]
+  },
+  "suricata:1:2060775": {
+   "msg": "ET PHISHING TA453 Domain in TLS SNI",
+   "changes": [
+    "phishing page 0 -> 0.5"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.AA-01",
+     "score": 0,
+     "reason": "Phishing attempt with TLS SNI; credentials exposed"
+    },
+    {
+     "subcategory": "PR.DS-02",
+     "score": 0.5,
+     "reason": "Phishing site using TLS; data in transit not encrypted properly"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": "PR.AA-01",
+     "score": 0.5,
+     "reason": "Credentials at risk; theft not proven"
+    },
+    {
+     "subcategory": "PR.DS-02",
+     "score": 0.5,
+     "reason": "Phishing site using TLS; data in transit not encrypted properly"
+    }
+   ]
+  },
+  "suricata:1:2060776": {
+   "msg": "ET PHISHING TA453 Domain in TLS SNI",
+   "changes": [
+    "phishing page 0 -> 0.5"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.AA-01",
+     "score": 0,
+     "reason": "Phishing attempt with TLS SNI; credentials exposed"
+    },
+    {
+     "subcategory": "PR.DS-02",
+     "score": 0.5,
+     "reason": "Phishing site using TLS; data in transit not encrypted properly"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": "PR.AA-01",
+     "score": 0.5,
+     "reason": "Credentials at risk; theft not proven"
+    },
+    {
+     "subcategory": "PR.DS-02",
+     "score": 0.5,
+     "reason": "Phishing site using TLS; data in transit not encrypted properly"
+    }
+   ]
+  },
+  "suricata:1:2061453": {
+   "msg": "ET PHISHING Observed Credit Card Skimmer Domain (italicfonts .org) in TLS SNI",
+   "changes": [
+    "phishing page 0 -> 0.5"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.DS-02",
+     "score": 0,
+     "reason": "Credit card skimmer detected; data theft confirmed"
+    },
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "Phishing site traffic not blocked"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": "PR.DS-02",
+     "score": 0.5,
+     "reason": "Credit card skimmer detected; data theft confirmed"
+    },
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "Phishing site traffic not blocked"
+    }
+   ]
+  },
+  "suricata:1:2063447": {
+   "msg": "ET PHISHING Tycoon2FA Phish Redirected Decoy Page 2025-07-14, EduVision",
+   "changes": [
+    "phishing page 0 -> 0.5",
+    "phishing page 0 -> 0.5"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.AT-01",
+     "score": 0,
+     "reason": "User likely interacted with phishing page"
+    },
+    {
+     "subcategory": "PR.AA-01",
+     "score": 0,
+     "reason": "Credentials potentially stolen"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": "PR.AT-01",
+     "score": 0.5,
+     "reason": "Phishing page reached; no data sent shown"
+    },
+    {
+     "subcategory": "PR.AA-01",
+     "score": 0.5,
+     "reason": "Credentials at risk; theft not proven"
+    }
+   ]
+  },
+  "suricata:1:2063448": {
+   "msg": "ET PHISHING Tycoon2FA Phish Redirected Decoy Page 2025-07-14, Portfolio Agency",
+   "changes": [
+    "phishing page 0 -> 0.5",
+    "phishing page 0 -> 0.5"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.AT-01",
+     "score": 0,
+     "reason": "User likely interacted with phishing page"
+    },
+    {
+     "subcategory": "PR.AA-01",
+     "score": 0,
+     "reason": "Credentials potentially stolen"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": "PR.AT-01",
+     "score": 0.5,
+     "reason": "Phishing page reached; no data sent shown"
+    },
+    {
+     "subcategory": "PR.AA-01",
+     "score": 0.5,
+     "reason": "Credentials at risk; theft not proven"
+    }
+   ]
+  },
+  "suricata:1:2063449": {
+   "msg": "ET PHISHING Tycoon2FA Phish Redirected Decoy Page 2025-07-14, Generic",
+   "changes": [
+    "phishing page 0 -> 0.5",
+    "phishing page 0 -> 0.5"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.AT-01",
+     "score": 0,
+     "reason": "Phishing page reached; credentials submitted"
+    },
+    {
+     "subcategory": "PR.AA-01",
+     "score": 0,
+     "reason": "Credentials exposed to phishers"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": "PR.AT-01",
+     "score": 0.5,
+     "reason": "Phishing page reached; no data sent shown"
+    },
+    {
+     "subcategory": "PR.AA-01",
+     "score": 0.5,
+     "reason": "Credentials at risk; theft not proven"
+    }
+   ]
+  },
+  "suricata:1:2064917": {
+   "msg": "ET HUNTING Request for Webshell in .well-known directory",
+   "changes": [
+    "JA3/hunting hint 0 -> 0.5",
+    "webshell 0.5 -> 0"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.PS-06",
+     "score": 0,
+     "reason": "Webshell active on server: server compromised"
+    },
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "Malicious request reached web server"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": "PR.PS-06",
+     "score": 0,
+     "reason": "Webshell active on server: server compromised"
+    },
+    {
+     "subcategory": "PR.IR-01",
+     "score": 0.5,
+     "reason": "Malicious request reached web server"
+    }
+   ]
+  },
+  "suricata:1:2065759": {
+   "msg": "ET PHISHING Roblox Phish Redirect 2025-11-12",
+   "changes": [
+    "phishing page 0 -> 0.5",
+    "phishing page 0 -> 0.5"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.AT-01",
+     "score": 0,
+     "reason": "Phishing attempt detected; user interaction needed"
+    },
+    {
+     "subcategory": "PR.AA-01",
+     "score": 0,
+     "reason": "Potential credential theft"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": "PR.AT-01",
+     "score": 0.5,
+     "reason": "Phishing page reached; no data sent shown"
+    },
+    {
+     "subcategory": "PR.AA-01",
+     "score": 0.5,
+     "reason": "Credentials at risk; theft not proven"
+    }
+   ]
+  },
+  "suricata:1:2065924": {
+   "msg": "ET PHISHING Common Credential Theft Redirect Page",
+   "changes": [
+    "phishing page 0 -> 0.5",
+    "phishing page 0 -> 0.5"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.AT-01",
+     "score": 0,
+     "reason": "User likely redirected to phishing page"
+    },
+    {
+     "subcategory": "PR.AA-01",
+     "score": 0,
+     "reason": "Credentials potentially stolen"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": "PR.AT-01",
+     "score": 0.5,
+     "reason": "Phishing page reached; no data sent shown"
+    },
+    {
+     "subcategory": "PR.AA-01",
+     "score": 0.5,
+     "reason": "Credentials at risk; theft not proven"
+    }
+   ]
+  },
+  "suricata:1:2066323": {
+   "msg": "ET PHISHING TA446 PHP Redirect",
+   "changes": [
+    "phishing page 0 -> 0.5",
+    "phishing page 0 -> 0.5"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.AT-01",
+     "score": 0,
+     "reason": "Phishing attempt detected; user interaction likely"
+    },
+    {
+     "subcategory": "PR.AA-01",
+     "score": 0,
+     "reason": "Credentials potentially stolen"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": "PR.AT-01",
+     "score": 0.5,
+     "reason": "Phishing page reached; no data sent shown"
+    },
+    {
+     "subcategory": "PR.AA-01",
+     "score": 0.5,
+     "reason": "Credentials at risk; theft not proven"
+    }
+   ]
+  },
+  "suricata:1:2066500": {
+   "msg": "ET INFO MongoDB SASL Authentication Detected",
+   "changes": [
+    "helper rule -> NA"
+   ],
+   "before": [
+    {
+     "subcategory": "PR.DS-02",
+     "score": 0.5,
+     "reason": "Sensitive MongoDB authentication traffic detected"
+    }
+   ],
+   "after": [
+    {
+     "subcategory": null,
+     "score": "NA",
+     "reason": "Helper rule; sets a flag, never alerts"
+    }
+   ]
+  }
  }
 }
